@@ -2,17 +2,17 @@
 
 **Report submission:** 13 January 2027 · **Defense:** 20 January 2027
 
-Legend: ✅ done · 🟡 in progress · ⬜ not started · Last updated: 25 November 2026
+Legend: ✅ done · 🟡 in progress · ⬜ not started · Last updated: 29 November 2026
 
 ## Pipeline roles (Persons 2–5)
 
 | Milestone | Person 2 — Data | Person 3 — NLP | Person 4 — Topic Detection | Person 5 — Trend Analysis |
 |---|---|---|---|---|
 | **1. Common foundation** | ✅ RSS direction set; 4 sources × 5 categories (20 feeds) finalized | 🟡 Vietnamese processing approach finalized | 🟡 TF-IDF + cosine proposed as baseline | 🟡 Scoring factors identified; formula not finalized |
-| **2. Sample outputs** | 🟡 Interim sample of 2,396 articles in [samples](samples/) (24 Nov); final export after the trial | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
+| **2. Sample outputs** | 🟡 Interim sample of 2,396 articles in [samples](samples/) (24 Nov); final export of the trial articles still to be added | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
 | **3. Core features** | ✅ Read RSS, normalize, deduplicate: built in [collector](../collector/README.md) (20 feeds, 15-minute polling, SQLite) | ⬜ Segment words, extract keywords, label clusters | ⬜ Group articles on the same event; keep cluster IDs across runs | ⬜ Rank topics, handle new topics, store score history |
 | **4. Integration** | ⬜ Feed normalized articles into the pipeline | ⬜ Return keywords and topic labels | ⬜ Return clusters and representative articles | ⬜ Return ranking table and chart data |
-| **5. Testing** | ✅ Collector tests cover broken feeds, missing dates, duplicates (36 tests) | ⬜ Check for overly generic or out-of-context keywords | ⬜ Check for wrongly merged or wrongly split events | ⬜ Compare against ranking by article count only |
+| **5. Testing** | ✅ Collector tests cover broken feeds, missing dates, duplicates (38 tests) | ⬜ Check for overly generic or out-of-context keywords | ⬜ Check for wrongly merged or wrongly split events | ⬜ Compare against ranking by article count only |
 | **6. Git / handover** | ✅ Collector and guide for adding sources are in the [collector README](../collector/README.md) | ⬜ NLP module with input/output examples | ⬜ Clustering module and evaluation results | ⬜ Formula, experiment results and how to re-run |
 
 ## Lead, backend and frontend (Persons 1, 6, 7)
@@ -33,7 +33,7 @@ Added on 16 November 2026 after the source list and the prototype inconsistencie
 | Person | Tasks |
 |---|---|
 | **1 — Lead & Integration** | ⬜ Orchestration keeps running when a feed fails and records the run as "Hoàn thành một phần" |
-| **2 — Data** | 🟡 Run the 7-day trial on all 20 feeds: running since 21 Nov 15:47, expected end 28 Nov 15:47; the machine was off at times, so completion is judged as 7 calendar days with polls and the real coverage is reported<br>✅ Map each source's category names to the 5 shared categories |
+| **2 — Data** | ✅ Run the 7-day trial on all 20 feeds: 21–28 Nov, complete for all 20 feeds, average coverage 95.4% ([results](FEED_TRIAL.md))<br>✅ Map each source's category names to the 5 shared categories |
 | **3 — NLP** | ⬜ Process title + RSS description as the input text (no full article text unless the trial shows it is needed) |
 | **4 — Topic Detection** | ⬜ Keep `topic_id` stable across runs (required by the URL scheme)<br>⬜ Hand-check clustering on title + description after the trial |
 | **5 — Trend Analysis** | ⬜ One trend score per topic, computed over the latest 24 hours<br>⬜ Growth for 6 giờ compares with the same hours on the previous day<br>⬜ Set the minimum baseline count below which no percentage is shown |
