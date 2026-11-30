@@ -68,30 +68,75 @@ Window: 21 November 15:47 to 28 November 15:47 (+07:00). Computed on 29 November
 - **Dân trí** had the most failures (25 to 27 per feed; 128 of their 129 failures were `URLError` timeouts), concentrated on 25 November between 10:56 and 18:56, when all 5 feeds failed together in 20 polls. The database does not show the cause.
 - **Articles:** 4,833 first seen in the window: 1,285 on the first poll (already in the feeds) and 3,548 later.
 
-| Feed | Source | Category | Coverage | Failed polls | New on first poll | New later | Duplicates within source | Cross-source candidates | Retention (days, max) | Description length (average characters) | Empty descriptions |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | VnExpress | Thời sự | 96.4% | 1 | 60 | 124 | 0.0% | 0.0% | 4.1 | 155 | 0.0% |
-| 2 | VnExpress | Thế giới | 96.4% | 1 | 60 | 178 | 0.0% | 0.0% | 3.4 | 135 | 0.0% |
-| 3 | VnExpress | Kinh doanh | 96.4% | 1 | 60 | 140 | 0.0% | 0.0% | 4.1 | 142 | 0.0% |
-| 4 | VnExpress | Khoa học - Công nghệ | 96.4% | 1 | 58 | 79 | 2.1% | 0.0% | 6.6 | 151 | 0.0% |
-| 5 | VnExpress | Thể thao | 96.4% | 1 | 60 | 151 | 0.0% | 0.0% | 3.6 | 162 | 0.0% |
-| 6 | Tuổi Trẻ | Thời sự | 96.3% | 2 | 50 | 382 | 0.0% | 0.0% | 1.7 | 180 | 0.0% |
-| 7 | Tuổi Trẻ | Thế giới | 96.4% | 1 | 48 | 218 | 4.0% | 0.0% | 2.3 | 141 | 0.0% |
-| 8 | Tuổi Trẻ | Kinh doanh | 96.4% | 1 | 40 | 271 | 21.2% | 0.0% | 1.8 | 186 | 0.0% |
-| 9 | Tuổi Trẻ | Nhịp sống số | 96.4% | 1 | 49 | 7 | 0.7% | 0.0% | 55.2 | 153 | 0.0% |
-| 10 | Tuổi Trẻ | Thể thao | 96.4% | 1 | 50 | 220 | 0.0% | 0.0% | 2.2 | 165 | 0.0% |
-| 11 | Thanh Niên | Thời sự | 96.1% | 3 | 50 | 354 | 0.0% | 0.4% | 1.8 | 176 | 0.3% |
-| 12 | Thanh Niên | Thế giới | 96.1% | 3 | 50 | 140 | 0.0% | 0.0% | 3.0 | 177 | 0.0% |
-| 13 | Thanh Niên | Kinh tế | 95.5% | 7 | 50 | 142 | 0.0% | 1.0% | 3.2 | 218 | 0.0% |
-| 14 | Thanh Niên | Công nghệ | 96.1% | 3 | 50 | 76 | 0.0% | 0.0% | 5.7 | 133 | 0.0% |
-| 15 | Thanh Niên | Thể thao | 96.1% | 3 | 50 | 190 | 0.0% | 0.0% | 2.1 | 194 | 0.0% |
-| 16 | Dân trí | Thời sự | 92.6% | 27 | 100 | 332 | 0.0% | 1.1% | 3.0 | 183 | 0.0% |
-| 17 | Dân trí | Thế giới | 92.7% | 26 | 100 | 164 | 0.0% | 0.7% | 5.0 | 160 | 0.0% |
-| 18 | Dân trí | Kinh doanh | 92.7% | 26 | 100 | 209 | 0.0% | 0.5% | 4.0 | 186 | 0.0% |
-| 19 | Dân trí | Công nghệ | 92.9% | 25 | 100 | 31 | 0.0% | 0.0% | 18.0 | 186 | 0.0% |
-| 20 | Dân trí | Thể thao | 92.9% | 25 | 100 | 140 | 0.0% | 0.0% | 6.7 | 180 | 0.0% |
+| Feed | Source | Category | Coverage | Failed polls | New on first poll | New later | New per day | Duplicates within source | Cross-source candidates | Retention (days, max) | Description length (average characters) | Empty descriptions |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | VnExpress | Thời sự | 96.4% | 1 | 60 | 124 | 17.7 | 0.0% | 0.0% | 4.1 | 155 | 0.0% |
+| 2 | VnExpress | Thế giới | 96.4% | 1 | 60 | 178 | 25.4 | 0.0% | 0.0% | 3.4 | 135 | 0.0% |
+| 3 | VnExpress | Kinh doanh | 96.4% | 1 | 60 | 140 | 20.0 | 0.0% | 0.0% | 4.1 | 142 | 0.0% |
+| 4 | VnExpress | Khoa học - Công nghệ | 96.4% | 1 | 58 | 79 | 11.3 | 2.1% | 0.0% | 6.6 | 151 | 0.0% |
+| 5 | VnExpress | Thể thao | 96.4% | 1 | 60 | 151 | 21.6 | 0.0% | 0.0% | 3.6 | 162 | 0.0% |
+| 6 | Tuổi Trẻ | Thời sự | 96.3% | 2 | 50 | 382 | 54.6 | 0.0% | 0.0% | 1.7 | 180 | 0.0% |
+| 7 | Tuổi Trẻ | Thế giới | 96.4% | 1 | 48 | 218 | 31.1 | 4.0% | 0.0% | 2.3 | 141 | 0.0% |
+| 8 | Tuổi Trẻ | Kinh doanh | 96.4% | 1 | 40 | 271 | 38.7 | 21.2% | 0.0% | 1.8 | 186 | 0.0% |
+| 9 | Tuổi Trẻ | Nhịp sống số | 96.4% | 1 | 49 | 7 | 1.0 | 0.7% | 0.0% | 55.2 | 153 | 0.0% |
+| 10 | Tuổi Trẻ | Thể thao | 96.4% | 1 | 50 | 220 | 31.4 | 0.0% | 0.0% | 2.2 | 165 | 0.0% |
+| 11 | Thanh Niên | Thời sự | 96.1% | 3 | 50 | 354 | 50.6 | 0.0% | 0.4% | 1.8 | 176 | 0.3% |
+| 12 | Thanh Niên | Thế giới | 96.1% | 3 | 50 | 140 | 20.0 | 0.0% | 0.0% | 3.0 | 177 | 0.0% |
+| 13 | Thanh Niên | Kinh tế | 95.5% | 7 | 50 | 142 | 20.3 | 0.0% | 1.0% | 3.2 | 218 | 0.0% |
+| 14 | Thanh Niên | Công nghệ | 96.1% | 3 | 50 | 76 | 10.9 | 0.0% | 0.0% | 5.7 | 133 | 0.0% |
+| 15 | Thanh Niên | Thể thao | 96.1% | 3 | 50 | 190 | 27.1 | 0.0% | 0.0% | 2.1 | 194 | 0.0% |
+| 16 | Dân trí | Thời sự | 92.6% | 27 | 100 | 332 | 47.4 | 0.0% | 1.1% | 3.0 | 183 | 0.0% |
+| 17 | Dân trí | Thế giới | 92.7% | 26 | 100 | 164 | 23.4 | 0.0% | 0.7% | 5.0 | 160 | 0.0% |
+| 18 | Dân trí | Kinh doanh | 92.7% | 26 | 100 | 209 | 29.9 | 0.0% | 0.5% | 4.0 | 186 | 0.0% |
+| 19 | Dân trí | Công nghệ | 92.9% | 25 | 100 | 31 | 4.4 | 0.0% | 0.0% | 18.0 | 186 | 0.0% |
+| 20 | Dân trí | Thể thao | 92.9% | 25 | 100 | 140 | 20.0 | 0.0% | 0.0% | 6.7 | 180 | 0.0% |
 
 Notes: a URL listed by several feeds in one poll counts as new for the first feed only. Both duplicate rates are shares of the article items parsed over all polls. The cross-source figure counts exact-title matches only, and the match is attributed to the later source in the feed list, so VnExpress, which is first, always shows 0%. Description figures use all RSS items over all polls.
+
+### Per-feed summary (P2-5)
+
+Added on 30 November by Person 1, from a copy of the same database.
+
+**New per day** in the table is "New later" divided by the 7 days of the window. The first poll is left out because it picks up everything already in the feeds. This counts articles first seen, not articles published. The `new_per_day` column of `--trial-summary` is not used here: it includes the first poll and divides by the number of UTC dates with a poll.
+
+- **Volume:** 507 new articles per day across the 20 feeds. By publish date, the full days 22–27 November (Vietnam time) have 348 to 588 of the stored articles each. The lowest is 22 November, a Sunday, which also holds the two longest gaps; the data does not separate the two effects.
+- **Busiest feeds:** the Thời sự feeds of Tuổi Trẻ (54.6 per day), Thanh Niên (50.6) and Dân trí (47.4).
+- **Quietest feeds:** Tuổi Trẻ Nhịp sống số (1.0 per day, with items up to 55.2 days old) and Dân trí Công nghệ (4.4). The other two technology feeds have about 11.
+- **Duplicates within a source:** highest in Tuổi Trẻ Kinh doanh (21.2%), then Tuổi Trẻ Thế giới (4.0%), VnExpress Khoa học - Công nghệ (2.1%) and Tuổi Trẻ Nhịp sống số (0.7%); 0.0% in the other 16 feeds.
+- **Duplicates across sources:** at most 1.1% per feed. Only exact titles are matched, so this does not measure how often sources cover the same story.
+- **Errors:** Dân trí 25 to 27 per feed, Thanh Niên 3 to 7, VnExpress and Tuổi Trẻ 1 to 2.
+- **Descriptions:** 133 to 218 characters on average. Only Thanh Niên Thời sự has empty ones (0.3%). Length alone does not settle the full-text decision, which also depends on the clustering check.
+
+## Shared sample articles (P2-6)
+
+Exported on 30 November by Person 1.
+
+| Item | Value |
+|---|---|
+| File | `sample-articles_2026-11-21_2026-11-28.csv` (not in the repository; how to share it is not decided) |
+| Columns | `source`, `url`, `title`, `publish_date` (UTC; UTF-8 with BOM) |
+| Selection | Articles first seen before the window end, `2026-11-28T08:47:06.139155+00:00` |
+| Rows | 4,833: Dân trí 1,376 · Tuổi Trẻ 1,335 · Thanh Niên 1,152 · VnExpress 970 |
+| SHA-256 | `e7d39067f1771249307a8eeb56a3cd9ae9609a442adc4c1f1baa00956240b0e5` |
+
+Checks: no empty values and no repeated source and URL pair; the same rows as the 7-day CSV that Person 2 sent; all 2,396 URLs of the [interim sample](samples/sample-articles_2026-11-24.csv) are included.
+
+Some articles were published before the window started, so filter by `publish_date` for per-day figures. Tuổi Trẻ dates have no time zone and are read as Vietnam time (see above). The file has no description or category: experiments that need them must read the database.
+
+`--export-samples` writes every stored article. To rebuild this file, run the following from the repository root, with a **copy** of Person 2's database at `<folder>/collector.sqlite3`:
+
+```python
+from datetime import datetime
+from collector.reports import export_sample_articles
+from collector.storage import SQLiteStore
+
+end = datetime.fromisoformat("2026-11-28T08:47:06.139155+00:00")
+articles = SQLiteStore("<folder>/collector.sqlite3").get_articles()
+export_sample_articles(
+    [a for a in articles if datetime.fromisoformat(a.first_seen_at) < end],
+    "sample-articles_2026-11-21_2026-11-28.csv",
+)
+```
 
 ## Output
 

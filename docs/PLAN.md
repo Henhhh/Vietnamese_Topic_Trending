@@ -2,14 +2,14 @@
 
 **Report submission:** 13 January 2027 · **Defense:** 20 January 2027
 
-Legend: ✅ done · 🟡 in progress · ⬜ not started · Last updated: 29 November 2026
+Legend: ✅ done · 🟡 in progress · ⬜ not started · Last updated: 30 November 2026
 
 ## Pipeline roles (Persons 2–5)
 
 | Milestone | Person 2 — Data | Person 3 — NLP | Person 4 — Topic Detection | Person 5 — Trend Analysis |
 |---|---|---|---|---|
 | **1. Common foundation** | ✅ RSS direction set; 4 sources × 5 categories (20 feeds) finalized | 🟡 Vietnamese processing approach finalized | 🟡 TF-IDF + cosine proposed as baseline | 🟡 Scoring factors identified; formula not finalized |
-| **2. Sample outputs** | 🟡 Interim sample of 2,396 articles in [samples](samples/) (24 Nov); final export of the trial articles still to be added | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
+| **2. Sample outputs** | 🟡 Interim sample of 2,396 articles in [samples](samples/) (24 Nov); final export of the 4,833 trial articles made on 30 Nov (not in the repo; sharing not decided, see [FEED_TRIAL.md](FEED_TRIAL.md)) | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
 | **3. Core features** | ✅ Read RSS, normalize, deduplicate: built in [collector](../collector/README.md) (20 feeds, 15-minute polling, SQLite) | ⬜ Segment words, extract keywords, label clusters | ⬜ Group articles on the same event; keep cluster IDs across runs | ⬜ Rank topics, handle new topics, store score history |
 | **4. Integration** | ⬜ Feed normalized articles into the pipeline | ⬜ Return keywords and topic labels | ⬜ Return clusters and representative articles | ⬜ Return ranking table and chart data |
 | **5. Testing** | ✅ Collector tests cover broken feeds, missing dates, duplicates (38 tests) | ⬜ Check for overly generic or out-of-context keywords | ⬜ Check for wrongly merged or wrongly split events | ⬜ Compare against ranking by article count only |
@@ -40,4 +40,4 @@ Added on 16 November 2026 after the source list and the prototype inconsistencie
 | **6 — Backend & Database** | ⬜ Store article counts per hour<br>⬜ Store start time, end time and status for each run<br>⬜ API accepts `range`, `source`, `sort`, `q` |
 | **7 — Frontend** | ✅ Pages match the decisions in [UI_STRUCTURE.md](UI_STRUCTURE.md) (Figma is not updated; the docs are the reference); shared top bar and sidebar (note card, footer, drawer on small screens) are in; visual design restyled to the Figma export<br>✅ React Router: 3 routes, not-found page, and filters in the URL (Overview filters, Topic Detail range)<br>✅ Sample-mode API layer and Vietnamese labels (swap to `fetch()` at integration)<br>✅ Last, incomplete chart bucket is drawn as a dashed line (chart and sparkline) |
 
-Thresholds waiting for trial data: description too short, clustering error rate too high, minimum baseline count. The trial summary (P2-5) is due in week 3, so these are set in week 3.
+Thresholds waiting for trial data: description too short, clustering error rate too high, minimum baseline count. The trial summary (P2-5) was added on 30 November; the thresholds are to be set in week 3.
