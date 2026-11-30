@@ -109,11 +109,11 @@ Added on 30 November by Person 1, from a copy of the same database.
 
 ## Shared sample articles (P2-6)
 
-Exported on 30 November by Person 1.
+Exported on 30 November by Person 1. Shared the same day through a private Drive folder, together with a copy of the 29 November database (4,848 articles, which includes 15 first seen after the window); Person 1 reports that a recipient could open it. The link is not stored in the repository.
 
 | Item | Value |
 |---|---|
-| File | `sample-articles_2026-11-21_2026-11-28.csv` (not in the repository; how to share it is not decided) |
+| File | `sample-articles_2026-11-21_2026-11-28.csv` (not in the repository) |
 | Columns | `source`, `url`, `title`, `publish_date` (UTC; UTF-8 with BOM) |
 | Selection | Articles first seen before the window end, `2026-11-28T08:47:06.139155+00:00` |
 | Rows | 4,833: Dân trí 1,376 · Tuổi Trẻ 1,335 · Thanh Niên 1,152 · VnExpress 970 |
