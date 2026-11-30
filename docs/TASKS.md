@@ -4,7 +4,7 @@ One list of work per person, taken from [PLAN.md](PLAN.md) and [FEED_TRIAL.md](F
 
 **Dates are proposed**, not agreed: they come from a week-by-week schedule worked back from the report (13 January 2027) and the defense (20 January 2027). Adjust them in the first sync meeting.
 
-Legend: ⬜ not started · 🟡 in progress · ✅ done.
+Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 
 | Week | Dates | Focus |
 |---|---|---|
@@ -80,9 +80,9 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done.
 | P6-1 | Answer the 3 open questions in [api-samples/README.md](api-samples/README.md) | W1 | W1 | — | ✅ |
 | P6-2 | Review the sample JSON and confirm or change the schema | W2 | W2 | P6-1 | ✅ |
 | P6-3 | Database and migrations; store article counts per hour and start/end/status per run | W3 | W3 | P6-2 | 🟡 |
-| P6-4 | `GET /api/topics` with `range`, `source`, `sort`, `q`, `limit`, `offset` | W3 | W4 | P6-3 |✅ |
-| P6-5 | `GET /api/topics/{id}` (and `/articles` if agreed) and `GET /api/status` | W4 | W4 | P6-3 |✅ |
-| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | ⬜ |
+| P6-4 | `GET /api/topics` with `range`, `source`, `sort`, `q`, `limit`, `offset` | W3 | W4 | P6-3 | ✅ |
+| P6-5 | `GET /api/topics/{id}` (and `/articles` if agreed) and `GET /api/status` | W4 | W4 | P6-3 | ✅ |
+| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | ⛔ |
 | P6-7 | Tests: filters, pagination, error responses (404 for an unknown topic) | W5 | W5 | P6-5 | ✅ |
 | P6-8 | Handover: schema, API docs, DB setup steps | W7 | W7 | P6-7 | 🟡 |
 
