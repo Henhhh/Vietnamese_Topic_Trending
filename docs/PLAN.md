@@ -4,9 +4,9 @@
 
 Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked · Last updated: 30 November 2026
 
-## Pipeline roles (Persons 2–5)
+## Pipeline roles (Thành, Giang, Vinh, Tuệ Anh)
 
-| Milestone | Person 2 — Data | Person 3 — NLP | Person 4 — Topic Detection | Person 5 — Trend Analysis |
+| Milestone | Thành — Data | Giang — NLP | Vinh — Topic Detection | Tuệ Anh — Trend Analysis |
 |---|---|---|---|---|
 | **1. Common foundation** | ✅ RSS direction set; 4 sources × 5 categories (20 feeds) finalized | 🟡 Vietnamese processing approach finalized | 🟡 TF-IDF + cosine proposed as baseline | 🟡 Scoring factors identified; formula not finalized |
 | **2. Sample outputs** | ✅ Final export of the 4,833 trial articles shared through a private Drive folder on 30 Nov (not in the repo, see [FEED_TRIAL.md](FEED_TRIAL.md)); the 24 Nov interim sample of 2,396 articles is in [samples](samples/) | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
@@ -15,12 +15,12 @@ Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked · Last u
 | **5. Testing** | ✅ Collector tests cover broken feeds, missing dates, duplicates (38 tests) | ⬜ Check for overly generic or out-of-context keywords | ⬜ Check for wrongly merged or wrongly split events | ⬜ Compare against ranking by article count only |
 | **6. Git / handover** | ✅ Collector and guide for adding sources are in the [collector README](../collector/README.md) | ⬜ NLP module with input/output examples | ⬜ Clustering module and evaluation results | ⬜ Formula, experiment results and how to re-run |
 
-## Lead, backend and frontend (Persons 1, 6, 7)
+## Lead, backend and frontend (Hồng Anh, Hoàng, Hiếu)
 
-| Milestone | Person 1 — Lead & Integration | Person 6 — Backend & Database | Person 7 — Frontend |
+| Milestone | Hồng Anh — Lead & Integration | Hoàng — Backend & Database | Hiếu — Frontend |
 |---|---|---|---|
 | **1. Common foundation** | ✅ Finalized Vietnamese scope, 3 MVP pages and 7 roles | ✅ FastAPI + PostgreSQL; database schema v1 written in [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md) (29 Nov) | ✅ Figma Make has all 3 desktop pages |
-| **2. Sample outputs** | ⬜ Finalize one shared sample dataset | ✅ Sample JSON for the 3 pages in [api-samples](api-samples/); the 3 open questions were answered (17–19 Nov) and Person 6 confirmed the contract unchanged (29 Nov, [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md)) | ✅ Frontend data layer ([api.js](../frontend/src/api.js), [labels.js](../frontend/src/labels.js)) reads the sample JSON and filters it (sample mode); the article list follows the agreed `range` contract |
+| **2. Sample outputs** | ⬜ Finalize one shared sample dataset | ✅ Sample JSON for the 3 pages in [api-samples](api-samples/); the 3 open questions were answered (17–19 Nov) and Hoàng confirmed the contract unchanged (29 Nov, [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md)) | ✅ Frontend data layer ([api.js](../frontend/src/api.js), [labels.js](../frontend/src/labels.js)) reads the sample JSON and filters it (sample mode); the article list follows the agreed `range` contract |
 | **3. Core features** | ⬜ Write the orchestration flow for the processing steps | 🟡 Database, migration, collector import and the 4 API endpoints are in [backend](../backend/README.md) (merged 30 Nov); article counts per hour are not written yet; the 29 Nov review findings are not fixed (see the notes in [TASKS.xlsx](TASKS.xlsx)) | 🟡 All 3 pages, the shared top bar and the sidebar are built on sample data in the team repo; not yet connected to the real API |
 | **4. Integration** | ⬜ Trial run from RSS to dashboard | ⛔ Replace the sample API with real data: waits for topics and scores (P5-6); with real data the topic list is still empty | ⬜ Connect the API; returning to the list keeps the filters |
 | **5. Testing** | ⬜ Test the full flow, including when one source fails | ✅ Tests for filters, pagination and error responses on hand-built data: 43 pass with the database in UTC (Docker, 30 Nov); 1 fails with a Vietnam time zone; not yet run on real topics | 🟡 Vitest tests are in (`npm --prefix frontend test`, 69 tests): the data layer, the loading/empty/error states of every page and the original-article links; all 3 pages checked at 375 px and 768 px in the browser emulator and fixed; still to check: real devices |

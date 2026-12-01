@@ -19,7 +19,7 @@
 
 ## Trình tự bắt buộc
 
-1. Đọc phân công Person 2, tài liệu trial và hợp đồng dữ liệu liên quan; ghi lại giới hạn và điều chưa rõ.
+1. Đọc phân công Thành, tài liệu trial và hợp đồng dữ liệu liên quan; ghi lại giới hạn và điều chưa rõ.
 2. Kiểm tra trạng thái file hiện có. Xác định trước các đường dẫn được phép sửa.
 3. Viết các test case cho hành vi và lỗi dự kiến trước khi viết implementation; tối thiểu gồm feed hỏng, thiếu ngày, URL thiếu, URL trùng trong cùng nguồn, bài cùng tiêu đề giữa các nguồn và giữ bài mới của feed còn hoạt động.
 4. Viết thay đổi nhỏ nhất trong `collector/`; không refactor phần không thuộc nhiệm vụ.

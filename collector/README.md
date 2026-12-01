@@ -1,4 +1,4 @@
-# Person 2 — RSS data collector
+# Thành — RSS data collector
 
 This package owns RSS collection only. It polls the 20 feeds listed in the project sample status data every 15 minutes, stores articles and per-feed poll metrics in a local SQLite database, and can export sample articles and a trial summary. It does not call the NLP, clustering, scoring, or backend code.
 
@@ -49,7 +49,7 @@ report = Collector(store=store).collect_once()   # report.articles = articles fi
 all_articles = store.get_articles()              # every stored article
 ```
 
-Each `Article` has `source_code`, `source_name`, `category_codes`, `feed_ids`, `url` (normalized), `title`, `published_at` (UTC ISO or `None`), `description` (plain text), `first_seen_at` and `last_seen_at`. `report.status` is `completed`, `partial` (some feeds failed) or `failed`. `run_forever` keeps polling if one poll raises (for example a locked database) and passes the error to `on_error`. The exact hand-over format to the orchestration step is still to be agreed with Person 1.
+Each `Article` has `source_code`, `source_name`, `category_codes`, `feed_ids`, `url` (normalized), `title`, `published_at` (UTC ISO or `None`), `description` (plain text), `first_seen_at` and `last_seen_at`. `report.status` is `completed`, `partial` (some feeds failed) or `failed`. `run_forever` keeps polling if one poll raises (for example a locked database) and passes the error to `on_error`. The exact hand-over format to the orchestration step is still to be agreed with Hồng Anh.
 
 ## Add a feed
 

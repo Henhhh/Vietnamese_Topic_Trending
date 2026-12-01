@@ -2,7 +2,7 @@
 
 Run the collector on all 20 RSS feeds (4 sources × 5 categories, see [README](../README.md)) for 7 consecutive days before the pipeline design is fixed. Seven days covers one full weekly cycle, including the weekend rise in sports coverage.
 
-Owner: Person 2 (Data). Polling interval: every 15 minutes, as shown in the prototype.
+Owner: Thành (Data). Polling interval: every 15 minutes, as shown in the prototype.
 
 ## What to record
 
@@ -19,12 +19,12 @@ Per feed, per poll:
 
 ## Full-text decision
 
-Collection starts with RSS only (title + description). After the trial, Person 4 clusters the stored articles on title + description and checks wrongly merged and wrongly split events by hand. Full-text scraping is added — per source, for analysis only — if that source's descriptions are too short or empty, or if clustering errors are high.
+Collection starts with RSS only (title + description). After the trial, Vinh clusters the stored articles on title + description and checks wrongly merged and wrongly split events by hand. Full-text scraping is added — per source, for analysis only — if that source's descriptions are too short or empty, or if clustering errors are high.
 
 ## Rules
 
-- **Store the articles, not only the counts.** The 7-day set becomes the shared sample dataset (Lead, milestone 2) and the "previous period" for growth calculations (Person 5).
-- **Do not block other roles.** Persons 3, 4 and 5 start on the first day's data while the collector keeps running.
+- **Store the articles, not only the counts.** The 7-day set becomes the shared sample dataset (Lead, milestone 2) and the "previous period" for growth calculations (Tuệ Anh).
+- **Do not block other roles.** Giang, Vinh and Tuệ Anh start on the first day's data while the collector keeps running.
 - **Feed retention does not need 7 days.** It can be read from the oldest item's date on the first poll.
 
 ## Already measured (16 November 2026)
@@ -59,7 +59,7 @@ The table below is from `python -m collector --trial-summary` on the local colle
 
 ## Results of the 7-day trial (21–28 November 2026)
 
-Window: 21 November 15:47 to 28 November 15:47 (+07:00). Computed on 29 November from a copy of Person 2's collector database, with the validation code at commit `e3afd96`. The database file is not in the repository.
+Window: 21 November 15:47 to 28 November 15:47 (+07:00). Computed on 29 November from a copy of Thành's collector database, with the validation code at commit `e3afd96`. The database file is not in the repository.
 
 - **Status: complete** for all 20 feeds: each has a successful poll on every one of 7 consecutive UTC calendar days.
 - **Average coverage: 95.4%** (92.6% to 96.4% per feed). Coverage is the share of 15-minute intervals that hold a successful poll. Results from this data must state it; it does not show that no article was lost.
@@ -95,7 +95,7 @@ Notes: a URL listed by several feeds in one poll counts as new for the first fee
 
 ### Per-feed summary (P2-5)
 
-Added on 30 November by Person 1, from a copy of the same database.
+Added on 30 November by Hồng Anh, from a copy of the same database.
 
 **New per day** in the table is "New later" divided by the 7 days of the window. The first poll is left out because it picks up everything already in the feeds. This counts articles first seen, not articles published. The `new_per_day` column of `--trial-summary` is not used here: it includes the first poll and divides by the number of UTC dates with a poll.
 
@@ -109,7 +109,7 @@ Added on 30 November by Person 1, from a copy of the same database.
 
 ## Shared sample articles (P2-6)
 
-Exported on 30 November by Person 1. Shared the same day through a private Drive folder, together with a copy of the 29 November database (4,848 articles, which includes 15 first seen after the window); Person 1 reports that a recipient could open it. The link is not stored in the repository.
+Exported on 30 November by Hồng Anh. Shared the same day through a private Drive folder, together with a copy of the 29 November database (4,848 articles, which includes 15 first seen after the window); Hồng Anh reports that a recipient could open it. The link is not stored in the repository.
 
 | Item | Value |
 |---|---|
@@ -119,11 +119,11 @@ Exported on 30 November by Person 1. Shared the same day through a private Drive
 | Rows | 4,833: Dân trí 1,376 · Tuổi Trẻ 1,335 · Thanh Niên 1,152 · VnExpress 970 |
 | SHA-256 | `e7d39067f1771249307a8eeb56a3cd9ae9609a442adc4c1f1baa00956240b0e5` |
 
-Checks: no empty values and no repeated source and URL pair; the same rows as the 7-day CSV that Person 2 sent; all 2,396 URLs of the [interim sample](samples/sample-articles_2026-11-24.csv) are included.
+Checks: no empty values and no repeated source and URL pair; the same rows as the 7-day CSV that Thành sent; all 2,396 URLs of the [interim sample](samples/sample-articles_2026-11-24.csv) are included.
 
 Some articles were published before the window started, so filter by `publish_date` for per-day figures. Tuổi Trẻ dates have no time zone and are read as Vietnam time (see above). The file has no description or category: experiments that need them must read the database.
 
-`--export-samples` writes every stored article. To rebuild this file, run the following from the repository root, with a **copy** of Person 2's database at `<folder>/collector.sqlite3`:
+`--export-samples` writes every stored article. To rebuild this file, run the following from the repository root, with a **copy** of Thành's database at `<folder>/collector.sqlite3`:
 
 ```python
 from datetime import datetime

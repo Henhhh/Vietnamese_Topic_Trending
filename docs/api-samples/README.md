@@ -1,6 +1,6 @@
 # API sample responses (proposal)
 
-Sample JSON for the 3 pages, shaped by the decisions in [UI_STRUCTURE.md](../UI_STRUCTURE.md). This is a **proposal for Person 6 to review**, not a confirmed schema. The frontend is built against these files; once the API exists, only the data source changes.
+Sample JSON for the 3 pages, shaped by the decisions in [UI_STRUCTURE.md](../UI_STRUCTURE.md). This is a **proposal for Hoàng to review**, not a confirmed schema. The frontend is built against these files; once the API exists, only the data source changes.
 
 All values are illustrative. Article URLs are made up; the 20 `rss_url` values in `status.json` are the real feed addresses (collected 16 November 2026).
 
@@ -43,13 +43,13 @@ All values are illustrative. Article URLs are made up; the 20 `rss_url` values i
 - `overview.json` → `total` is the number of topics matching the filters; `topics` holds one page (`limit`, `offset`).
 - `status.json` → `feeds` lists all 20 feeds. `last_fetched_at` is the last successful read of that feed. `warnings` lists feeds whose data is stale.
 
-## Open questions for Person 6
+## Open questions for Hoàng
 
 1. Related articles on Topic Detail: the sample embeds the first page in `articles`. Filtering by source and loading more would need `GET /api/topics/{topic_id}/articles?source=&limit=&offset=` returning the same `articles` shape. Is a separate endpoint acceptable?
 2. `overview.json` repeats the source list in `sources` so the filter can be built without another request. Keep it there, or move it to its own endpoint?
 3. `topic_id` is shown as an integer. Any type works for the frontend as long as it is stable across runs.
 
-## Answers from Person 6 (17–19 November 2026)
+## Answers from Hoàng (17–19 November 2026)
 
 1. **Separate articles endpoint: accepted.** `GET /api/topics/{topic_id}/articles?range=&source=&limit=&offset=` returns `{ total, limit, offset, items }`, newest first (`published_at` descending, ties broken by article id). Notes:
    - `range` is added so `total` matches the `article_count` shown on the page; without it, picking 6h would show a different number from the list.

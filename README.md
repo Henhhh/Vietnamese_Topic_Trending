@@ -24,13 +24,13 @@ A web-based system that collects Vietnamese online news, groups articles into to
 
 | Role | Technologies | Purpose |
 |---|---|---|
-| 1. Lead & Integration | Python, Git, GitHub, pytest | Connect collection → processing → topic clustering → scoring; test the end-to-end flow and review PRs. |
-| 2. Data Collection | Python standard library only (`urllib`, `xml.etree.ElementTree`, `sqlite3`) | Read RSS; get title, link, publish date and description; normalize URLs, remove duplicates and store the articles in SQLite. Full-text fetching is not implemented; it is added per source only if descriptions are too short or empty or clustering errors are high (see [docs/FEED_TRIAL.md](docs/FEED_TRIAL.md)), and the source permits fetching the article page. |
-| 3. Vietnamese NLP | underthesea, scikit-learn | Vietnamese word segmentation, stopword removal, and TF-IDF to extract representative keywords. |
-| 4. Topic Detection & Tracking | scikit-learn; sentence-transformers for the advanced version | Baseline: TF-IDF + cosine similarity + clustering. Once the baseline is stable, try a Vietnamese-capable embedding model and compare clustering quality. |
-| 5. Trend Analysis | Python, pandas, NumPy | Count articles over time, compute growth versus the previous period, and combine with novelty and source count to rank topics. Formula-based at first; no model training. |
-| 6. Backend & Database | FastAPI, PostgreSQL, SQLAlchemy, Alembic, Postman | FastAPI serves the REST API; PostgreSQL stores the data; SQLAlchemy reads/writes; Alembic manages schema migrations; Postman tests the API. |
-| 7. Design & Frontend | Figma Make, React + Vite, React Router, JavaScript, CSS, Recharts | The prototype is the template for the 3 pages: Overview, Topic Detail, System Status. React Router gives each page its own URL and keeps filters in the query string. Recharts draws the trend and source-distribution charts. |
+| 1. Lead & Integration (Hồng Anh) | Python, Git, GitHub, pytest | Connect collection → processing → topic clustering → scoring; test the end-to-end flow and review PRs. |
+| 2. Data Collection (Thành) | Python standard library only (`urllib`, `xml.etree.ElementTree`, `sqlite3`) | Read RSS; get title, link, publish date and description; normalize URLs, remove duplicates and store the articles in SQLite. Full-text fetching is not implemented; it is added per source only if descriptions are too short or empty or clustering errors are high (see [docs/FEED_TRIAL.md](docs/FEED_TRIAL.md)), and the source permits fetching the article page. |
+| 3. Vietnamese NLP (Giang) | underthesea, scikit-learn | Vietnamese word segmentation, stopword removal, and TF-IDF to extract representative keywords. |
+| 4. Topic Detection & Tracking (Vinh) | scikit-learn; sentence-transformers for the advanced version | Baseline: TF-IDF + cosine similarity + clustering. Once the baseline is stable, try a Vietnamese-capable embedding model and compare clustering quality. |
+| 5. Trend Analysis (Tuệ Anh) | Python, pandas, NumPy | Count articles over time, compute growth versus the previous period, and combine with novelty and source count to rank topics. Formula-based at first; no model training. |
+| 6. Backend & Database (Hoàng) | FastAPI, PostgreSQL, SQLAlchemy, Alembic, Postman | FastAPI serves the REST API; PostgreSQL stores the data; SQLAlchemy reads/writes; Alembic manages schema migrations; Postman tests the API. |
+| 7. Design & Frontend (Hiếu) | Figma Make, React + Vite, React Router, JavaScript, CSS, Recharts | The prototype is the template for the 3 pages: Overview, Topic Detail, System Status. React Router gives each page its own URL and keeps filters in the query string. Recharts draws the trend and source-distribution charts. |
 
 ## Pipeline
 

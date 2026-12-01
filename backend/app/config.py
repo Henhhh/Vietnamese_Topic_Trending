@@ -10,5 +10,5 @@ DATABASE_URL = os.environ.get(
 ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
 
 # Below this many articles in the baseline period no growth percentage is shown.
-# Placeholder until Person 5 sets the real threshold (docs/PLAN.md).
+# Placeholder until Tuệ Anh sets the real threshold (docs/PLAN.md).
 MIN_BASELINE = 5

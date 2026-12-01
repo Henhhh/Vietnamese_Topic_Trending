@@ -36,14 +36,14 @@ uvicorn backend.app.main:app --reload      # http://localhost:8000, interactive 
 | `GET /api/topics/{topic_id}/articles` | `range`, `source`, `limit`, `offset` |
 | `GET /api/status` | — |
 
-Full reference: [docs/API.md](../docs/API.md). What Persons 1, 3, 4, 5 must write into the database: [docs/PIPELINE_HANDOFF.md](../docs/PIPELINE_HANDOFF.md). Response shapes follow [docs/api-samples](../docs/api-samples/README.md); a test compares the field names against those sample files. Errors are `{"error": {"code", "message"}}`: 404 `topic_not_found`, 422 `invalid_parameter`.
+Full reference: [docs/API.md](../docs/API.md). What Hồng Anh, Giang, Vinh, Tuệ Anh must write into the database: [docs/PIPELINE_HANDOFF.md](../docs/PIPELINE_HANDOFF.md). Response shapes follow [docs/api-samples](../docs/api-samples/README.md); a test compares the field names against those sample files. Errors are `{"error": {"code", "message"}}`: 404 `topic_not_found`, 422 `invalid_parameter`.
 
 How the numbers are worked out:
 
 - Everything counts back from `data_as_of` of the latest `completed` or `partial` run **that has topic scores**. A run that only collected articles, or one still `running`, never replaces it in the rankings; `/api/status` still lists them.
 - Counts are read from `articles` and `topic_articles`; the `topic_hourly_counts` table is not used.
 - Overview ranks the topics that have a score in that latest run and at least one article in the range.
-- `growth_pct` is `null` when the topic is `new` or the baseline period has fewer than `MIN_BASELINE` articles (`backend/app/config.py`, currently 5, a placeholder until Person 5 sets it).
+- `growth_pct` is `null` when the topic is `new` or the baseline period has fewer than `MIN_BASELINE` articles (`backend/app/config.py`, currently 5, a placeholder until Tuệ Anh sets it).
 - A topic without a score row at all returns `status: null` and `score: null` in Topic Detail.
 - CORS allows `http://localhost:5173`; set `ALLOWED_ORIGINS` (comma-separated) for other origins.
 
@@ -73,4 +73,4 @@ Without `TEST_DATABASE_URL` the tests are skipped.
 
 ## Not done yet
 
-`topics`, `topic_articles`, `topic_scores` and `article_keywords` stay empty until the NLP, clustering and scoring steps (Persons 3–5) write to them, so on real data the topic endpoints return an empty list until then. The API is tested on a small hand-built dataset (`backend/tests/test_api.py`).
+`topics`, `topic_articles`, `topic_scores` and `article_keywords` stay empty until the NLP, clustering and scoring steps (Giang, Vinh and Tuệ Anh) write to them, so on real data the topic endpoints return an empty list until then. The API is tested on a small hand-built dataset (`backend/tests/test_api.py`).

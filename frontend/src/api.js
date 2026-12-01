@@ -157,7 +157,7 @@ export async function getTopic(topicId, { range = '24h' } = {}) {
   }
 }
 
-// GET /api/topics/{topic_id}/articles  (agreed with Person 6; see docs/api-samples/README.md, answer 1)
+// GET /api/topics/{topic_id}/articles  (agreed with Hoàng; see docs/api-samples/README.md, answer 1)
 // `range` is part of the contract so `total` matches the article count of that range on the page.
 export async function getTopicArticles(topicId, { range = '24h', source = '', limit = 10, offset = 0 } = {}) {
   assertTopic(topicId)

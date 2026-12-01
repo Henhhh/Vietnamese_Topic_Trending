@@ -19,7 +19,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | W9 | 11–13 Jan | Report submitted on 13 Jan |
 | W10 | 14–20 Jan | Defense rehearsal; defense on 20 Jan |
 
-## Person 2 — Data collection
+## Thành — Data collection
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P2-8 | Tests: broken feeds, missing dates, duplicates | W5 | W5 | P2-7 | ✅ |
 | P2-9 | Handover: collector and a guide for adding sources | W7 | W7 | P2-8 | ✅ |
 
-## Person 3 — Vietnamese NLP
+## Giang — Vietnamese NLP
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -42,10 +42,10 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P3-3 | Label clusters with keywords | W3 | W4 | P4-2 | ⬜ |
 | P3-4 | Return keywords and topic labels to the pipeline | W4 | W4 | P3-2 | ⬜ |
 | P3-5 | Check for overly generic or out-of-context keywords | W5 | W5 | P3-4 | ⬜ |
-| P3-6 | Decide with Person 4 whether full text is needed for any source (after the trial) | W2 | W3 | P2-5 | ⬜ |
+| P3-6 | Decide with Vinh whether full text is needed for any source (after the trial) | W2 | W3 | P2-5 | ⬜ |
 | P3-7 | Handover: NLP module with input/output examples | W7 | W7 | P3-5 | ⬜ |
 
-## Person 4 — Topic detection
+## Vinh — Topic detection
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -58,7 +58,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P4-7 | Optional: try an embedding model and compare with the baseline | W5 | W6 | P4-6 | ⬜ |
 | P4-8 | Handover: clustering module and evaluation results | W7 | W7 | P4-6 | ⬜ |
 
-## Person 5 — Trend analysis
+## Tuệ Anh — Trend analysis
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -73,7 +73,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 
 7-day growth needs 14 days of data, so the 7-day view is only real from about two weeks after collection starts.
 
-## Person 6 — Backend and database
+## Hoàng — Backend and database
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P6-7 | Tests: filters, pagination, error responses (404 for an unknown topic) | W5 | W5 | P6-5 | ✅ |
 | P6-8 | Handover: schema, API docs, DB setup steps | W7 | W7 | P6-7 | 🟡 |
 
-## Person 1 — Lead and integration
+## Hồng Anh — Lead and integration
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P1-7 | Demo and shared run guide finalized | W7 | W7 | P1-5 | ⬜ |
 | P1-8 | Report: draft W7, final W8, submit 13 Jan | W7 | W9 | — | ⬜ |
 
-## Person 7 — Frontend
+## Hiếu — Frontend
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
@@ -112,9 +112,9 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 
 ## Load across the team
 
-The frontend is the person with the least work left until the API exists, while Person 6 and the pipeline owners carry most of weeks 3 to 5. Two ways to balance it, to decide at the first sync:
+The frontend is the person with the least work left until the API exists, while Hoàng and the pipeline owners carry most of weeks 3 to 5. Two ways to balance it, to decide at the first sync:
 
-- Person 7 helps Person 6 with the API tests (P6-7) and the API documentation (P6-8).
-- Person 7 helps Person 1 with the full-flow test (P1-5) and the report.
+- Hiếu helps Hoàng with the API tests (P6-7) and the API documentation (P6-8).
+- Hiếu helps Hồng Anh with the full-flow test (P1-5) and the report.
 
-If one person holds both Person 1 and Person 7, they carry the integration, the report and the connection to the API in the same weeks (W4–W5). Moving part of P1-8 to another person early avoids a bottleneck.
+If one person holds both the lead role (Hồng Anh) and the frontend role (Hiếu), they carry the integration, the report and the connection to the API in the same weeks (W4–W5). Moving part of P1-8 to another person early avoids a bottleneck.

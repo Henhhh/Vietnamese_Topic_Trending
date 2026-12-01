@@ -39,7 +39,7 @@ Parameter: `range`. Returns `topic`, `timeline`, `representative_article` (may b
 
 - `timeline.bucket` is `1h` (6h), `2h` (24h) or `1d` (7d), giving 6, 12 or 7 points. Buckets start on round Vietnam clock times, so the last one is cut off at `data_as_of` and has `"complete": false`.
 - `score` is one 24-hour score and does not change with `range`. `article_count`, `source_count`, `growth_pct`, the timeline, keywords and sources follow `range`.
-- `growth_pct` compares with a baseline named in `growth_baseline`: `same_hours_yesterday` for `6h`, `previous_period` (the period of equal length just before) for `24h` and `7d`. It is `null` when the topic is `new` or the baseline has fewer than `MIN_BASELINE` articles (placeholder 5 in `backend/app/config.py`; Person 5 sets the real value).
+- `growth_pct` compares with a baseline named in `growth_baseline`: `same_hours_yesterday` for `6h`, `previous_period` (the period of equal length just before) for `24h` and `7d`. It is `null` when the topic is `new` or the baseline has fewer than `MIN_BASELINE` articles (placeholder 5 in `backend/app/config.py`; Tuệ Anh sets the real value).
 - A topic that has never been scored returns `status: null` and `score: null`.
 
 ## `GET /api/topics/{topic_id}/articles`

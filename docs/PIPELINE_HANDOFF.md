@@ -1,17 +1,17 @@
-# What the pipeline must write for the API (Persons 1, 3, 4, 5)
+# What the pipeline must write for the API (Hồng Anh, Giang, Vinh, Tuệ Anh)
 
 The API only reads the PostgreSQL database; it never calls your code. If these tables hold the right rows, the three pages work. Column details are in [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md) section 3 and `backend/app/models.py`. Set up the database with [backend/README.md](../backend/README.md).
 
 Until you write them, `GET /api/topics` returns an empty list.
 
-## Person 3 — NLP: `article_keywords`
+## Giang — NLP: `article_keywords`
 
 One row per keyword per article: `(article_id, keyword)`. Read the text from `articles.title` and `articles.description`; `article_id` is the key in `articles`.
 
 - The page "Từ khóa liên quan" counts these rows over the articles in the selected range, so keywords must be stored **per article**, not only per topic.
 - Store the keyword as it should be shown ("giá vàng", not "giá_vàng").
 
-## Person 4 — Topics: `topics`, `topic_articles`
+## Vinh — Topics: `topics`, `topic_articles`
 
 | Table | Write |
 |---|---|
@@ -23,7 +23,7 @@ One row per keyword per article: `(article_id, keyword)`. Read the text from `ar
 - When two topics merge, move the articles to the survivor and delete the other row (its link then answers 404, as agreed). Delete that row's `topic_scores` first; they have no cascade.
 - Every article in `topic_articles` counts, including old ones; the API picks the range itself from `articles.effective_at`.
 
-## Person 5 — Trend scoring: `topic_scores`
+## Tuệ Anh — Trend scoring: `topic_scores`
 
 One row per topic per run: `(topic_id, run_id, score, status)`.
 
@@ -33,7 +33,7 @@ One row per topic per run: `(topic_id, run_id, score, status)`.
 - Do **not** store `growth_pct`; the API works it out from article counts. What you decide is the minimum baseline count: change `MIN_BASELINE` in `backend/app/config.py` (currently a placeholder, 5).
 - Keep older rows; they are the score history, and Topic Detail falls back to the latest row of a topic that cooled down.
 
-## Person 1 — Orchestration: `runs`, `run_steps`
+## Hồng Anh — Orchestration: `runs`, `run_steps`
 
 How a run becomes visible:
 
@@ -43,7 +43,7 @@ How a run becomes visible:
 
 The API shows the rankings of the latest `completed`/`partial` run **that has rows in `topic_scores`**. A run with only a `collect` step (what `import_collector` creates for each poll) never replaces it, so importing collector history cannot empty the dashboard.
 
-Decide with Person 2 how collector polls become runs: either run `python -m backend.app.import_collector` at the start of each pipeline run, or write the `runs` and `feed_run_results` rows directly. Both work with the API.
+Decide with Thành how collector polls become runs: either run `python -m backend.app.import_collector` at the start of each pipeline run, or write the `runs` and `feed_run_results` rows directly. Both work with the API.
 
 ## Check it
 
