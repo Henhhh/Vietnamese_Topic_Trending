@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-// Loading, empty and error states of every page. The API is mocked per test; the real sample
-// implementation is used wherever a test needs a normal response.
+// Loading, empty and error states of every page. The API is mocked per test; sampleApi.js (a fake
+// server answering from docs/api-samples) is used wherever a test needs a normal response.
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -19,7 +19,7 @@ vi.mock('./api', async (importOriginal) => {
 vi.mock('./components/Sparkline', () => ({ default: () => null }))
 vi.mock('./components/TrendChart', () => ({ default: () => null }))
 
-const real = await vi.importActual('./api')
+const real = await vi.importActual('./sampleApi')
 const never = () => new Promise(() => {})
 
 beforeEach(() => {
@@ -217,6 +217,16 @@ describe('System Status', () => {
     expect(screen.getByText('Chưa thu thập')).toBeTruthy()
   })
 
+  it('shows 0% instead of NaN% when the last run read no articles', async () => {
+    const data = structuredClone(await real.getStatus())
+    data.last_completed_run = { ...data.last_completed_run, new_article_count: 0, duplicate_count: 0 }
+    api.getStatus.mockResolvedValue(data)
+    show()
+    await screen.findByText(/dữ liệu thu thập/)
+    expect(screen.getByText(/^0% dữ liệu thu thập/)).toBeTruthy()
+    expect(screen.queryByText(/NaN/)).toBeNull()
+  })
+
   it('says "gần nhất" instead of "hiện tại" when no run is in progress', async () => {
     const data = structuredClone(await real.getStatus())
     data.latest_run = { ...data.latest_run, status: 'completed', finished_at: data.latest_run.started_at }
@@ -237,11 +247,11 @@ describe('Top bar', () => {
     expect(screen.queryByText(/Dữ liệu tính đến/)).toBeNull()
   })
 
-  it('shows the data-as-of time and the sample badge', async () => {
+  it('shows the data-as-of time, and no sample badge with the real API', async () => {
     show()
     await screen.findByText('Dữ liệu tính đến')
     expect(screen.getByText('08:15, 16/11/2026')).toBeTruthy()
-    expect(screen.getByText('Dữ liệu minh họa')).toBeTruthy()
+    expect(screen.queryByText('Dữ liệu minh họa')).toBeNull()
   })
 
   it('does not show "Đang cập nhật…" when the latest run is finished', async () => {

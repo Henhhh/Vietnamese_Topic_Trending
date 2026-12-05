@@ -156,7 +156,7 @@ export default function TopicDetailPage() {
         <Metric label="Số nguồn" value={topic.source_count} helper={`Trong ${topic.source_total} nguồn theo dõi`} />
         <Metric
           label="Mức tăng"
-          value={formatGrowth(topic.growth_pct)}
+          value={formatGrowth(topic.growth_pct, topic.status)}
           helper={label(GROWTH_BASELINE, topic.growth_baseline)}
         />
       </div>

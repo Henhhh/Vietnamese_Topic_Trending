@@ -41,9 +41,9 @@ export default function TopicRow({ topic, range }) {
       </td>
       <td className="cell-growth" data-label="Mức tăng">
         {g == null ? (
-          <span className="new-growth">{formatGrowth(g)}</span>
+          <span className={topic.status === 'new' ? 'new-growth' : 'growth-unknown'}>{formatGrowth(g, topic.status)}</span>
         ) : (
-          <span className={g < 0 ? 'growth negative' : 'growth'}>{formatGrowth(g)}</span>
+          <span className={g < 0 ? 'growth negative' : 'growth'}>{formatGrowth(g, topic.status)}</span>
         )}
       </td>
       <td className="cell-spark">

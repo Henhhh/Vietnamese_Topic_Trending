@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import MIN_BASELINE
 from backend.app.models import Run, RunStep, Topic, TopicScore
-from backend.app.queries import latest_done_run, list_sources, load_stats, make_window
+from backend.app.queries import DONE, list_sources, load_stats, make_window
 from backend.pipeline.trends.scoring import growth_ratio, status_of, trend_score
 
 
@@ -43,8 +43,18 @@ def score_topics(session: Session, as_of: datetime) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["score"], r["topic_id"]))
 
 
+def latest_collection(session: Session) -> Run | None:
+    """The latest finished run that only collected (no scores): what this scoring run is about."""
+    return session.scalars(
+        select(Run)
+        .where(Run.status.in_(DONE), Run.data_as_of.is_not(None), Run.run_id.not_in(select(TopicScore.run_id)))
+        .order_by(Run.started_at.desc())
+        .limit(1)
+    ).first()
+
+
 def run(session: Session, dry_run: bool = False) -> list[dict]:
-    done = latest_done_run(session)
+    done = latest_collection(session)
     if done is None:
         raise SystemExit("No finished run to take the data time from: run the collector import first.")
     rows = score_topics(session, done.data_as_of)
@@ -52,7 +62,9 @@ def run(session: Session, dry_run: bool = False) -> list[dict]:
         return rows
 
     now = datetime.now(timezone.utc)
-    new_run = Run(started_at=now, status="running")
+    # Carry over the counts of the collection being scored, so the Status page does not show 0 new articles.
+    new_run = Run(started_at=now, status="running", new_article_count=done.new_article_count,
+                  duplicate_count=done.duplicate_count, failed_feed_count=done.failed_feed_count)
     session.add(new_run)
     session.flush()
     step = RunStep(run_id=new_run.run_id, step="score", status="running", started_at=now)

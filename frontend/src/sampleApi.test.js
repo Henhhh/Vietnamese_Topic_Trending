@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ApiError, getStatus, getTopic, getTopicArticles, getTopics } from './api'
+import { ApiError, getStatus, getTopic, getTopicArticles, getTopics } from './sampleApi'
 
 const sum = (arr) => arr.reduce((a, b) => a + b, 0)
 const ids = (res) => res.topics.map((t) => t.topic_id)

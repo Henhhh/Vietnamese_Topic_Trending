@@ -704,6 +704,10 @@ table {
   font-weight: 600;
   font-size: 11px;
 }
+.growth-unknown {
+  color: var(--text-muted, #6b7280);
+  font-size: 11px;
+}
 .sparkline {
   width: 85px;
   height: 32px;

@@ -51,9 +51,9 @@ export const label = (map, code) => map[code] ?? code
 
 export const formatNumber = (n) => n.toLocaleString('vi-VN')
 
-// "Mới xuất hiện" when there is no percentage (new topic or baseline too small).
-export function formatGrowth(pct) {
-  if (pct == null) return 'Mới xuất hiện'
+// No percentage means a new topic, or an older topic whose baseline period had too few articles.
+export function formatGrowth(pct, status) {
+  if (pct == null) return status === 'new' ? 'Mới xuất hiện' : 'Chưa đủ dữ liệu'
   if (pct > 0) return `↑ ${pct}%`
   if (pct < 0) return `↓ ${Math.abs(pct)}%`
   return '0%'

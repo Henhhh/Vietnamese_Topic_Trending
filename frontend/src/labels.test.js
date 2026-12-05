@@ -43,9 +43,13 @@ describe('formatGrowth', () => {
     expect(formatGrowth(0)).toBe('0%')
   })
 
-  it('shows "Mới xuất hiện" when there is no percentage', () => {
-    expect(formatGrowth(null)).toBe('Mới xuất hiện')
-    expect(formatGrowth(undefined)).toBe('Mới xuất hiện')
+  it('shows "Mới xuất hiện" for a new topic without a percentage', () => {
+    expect(formatGrowth(null, 'new')).toBe('Mới xuất hiện')
+  })
+
+  it('does not call an older topic new when its baseline was too small', () => {
+    expect(formatGrowth(null, 'stable')).toBe('Chưa đủ dữ liệu')
+    expect(formatGrowth(undefined, null)).toBe('Chưa đủ dữ liệu')
   })
 })
 

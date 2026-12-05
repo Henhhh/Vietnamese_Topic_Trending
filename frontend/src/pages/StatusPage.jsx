@@ -70,7 +70,8 @@ export default function StatusPage() {
 
   const { summary, warnings, feeds, latest_run: run, last_completed_run: done, recent_runs: runs } = data
   const okPct = Math.round((summary.feeds_ok / summary.feeds_total) * 100)
-  const dupPct = (done.duplicate_count / (done.new_article_count + done.duplicate_count)) * 100
+  const collected = done.new_article_count + done.duplicate_count
+  const dupPct = collected ? (done.duplicate_count / collected) * 100 : 0 // a run can read no articles
   // Runs from an earlier day show the date as well as the time.
   const runTime = (r) =>
     formatDay(r.started_at) === formatDay(run.started_at)

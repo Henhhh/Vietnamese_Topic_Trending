@@ -82,7 +82,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P6-3 | Database and migrations; store article counts per hour and start/end/status per run | W3 | W3 | P6-2 | 🟡 |
 | P6-4 | `GET /api/topics` with `range`, `source`, `sort`, `q`, `limit`, `offset` | W3 | W4 | P6-3 | ✅ |
 | P6-5 | `GET /api/topics/{id}` (and `/articles` if agreed) and `GET /api/status` | W4 | W4 | P6-3 | ✅ |
-| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | 🟡 |
+| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | ✅ |
 | P6-7 | Tests: filters, pagination, error responses (404 for an unknown topic) | W5 | W5 | P6-5 | ✅ |
 | P6-8 | Handover: schema, API docs, DB setup steps | W7 | W7 | P6-7 | 🟡 |
 
@@ -104,7 +104,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
 | P7-1 | Pages, top bar, sidebar, restyle, tests and handover on sample data | — | done | — | ✅ |
-| P7-2 | Connect `api.js` to the real API, turn off `SAMPLE_MODE`, set the API address ([steps](FRONTEND_HANDOVER.md)) | W4 | W4 | P6-5 | ⬜ |
+| P7-2 | Connect `api.js` to the real API, turn off `SAMPLE_MODE`, set the API address ([steps](FRONTEND_HANDOVER.md)) | W4 | W4 | P6-5 | ✅ |
 | P7-3 | Rewrite `api.test.js` and the `states.test.jsx` mocks against real responses | W4 | W5 | P7-2 | ⬜ |
 | P7-4 | Test small screens, loading/empty/error states, original-article links on real data and real devices | W5 | W5 | P7-2 | ⬜ |
 | P7-5 | Returning to the list keeps the filters (verify with the real API) | W5 | W5 | P7-2 | ⬜ |
