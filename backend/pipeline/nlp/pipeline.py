@@ -26,11 +26,11 @@ TITLE_WEIGHT = 3  # title tokens count this many times, so topic words beat rare
 
 def _content_tokens(text: str) -> list[str]:
     tokens = tokenize(clean(text))
-    return [t for t in remove_stopwords(tokens) if any(c.isalpha() for c in t)]
+    return [t for t in remove_stopwords(tokens) if len(t) > 1 and any(c.isalpha() for c in t)]
 
 
 def preprocess(title: str, description: str = "") -> list[str]:
-    """Title + description -> content tokens (no punctuation, numbers or stopwords)."""
+    """Title + description -> content tokens (no punctuation, numbers, single characters or stopwords)."""
     return _content_tokens(title) * TITLE_WEIGHT + _content_tokens(description)
 
 
