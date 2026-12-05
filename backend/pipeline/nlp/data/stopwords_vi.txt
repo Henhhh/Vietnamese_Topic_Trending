@@ -126,3 +126,20 @@ tỉ
 triệu
 usd
 đồng
+
+# generic words from the P3-5 check (5 Dec 2026): each was a top keyword of 30-45 articles across many unrelated topics
+gần
+con
+cao
+mức
+ba
+lượng
+trở_lại
+# number words missing from the list above (“một” and “năm” were already there; “ba” is added above)
+hai
+bốn
+sáu
+bảy
+tám
+chín
+mười
