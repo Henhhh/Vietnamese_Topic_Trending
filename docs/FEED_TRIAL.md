@@ -123,7 +123,9 @@ Checks: no empty values and no repeated source and URL pair; the same rows as th
 
 Some articles were published before the window started, so filter by `publish_date` for per-day figures. Tuổi Trẻ dates have no time zone and are read as Vietnam time (see above). The file has no description or category: experiments that need them must read the database.
 
-`--export-samples` writes every stored article. To rebuild this file, run the following from the repository root, with a **copy** of Thành's database at `<folder>/collector.sqlite3`:
+**In the repository (P1-2).** The same 4,833 articles, now with `description`, `published_at` and `first_seen_at`, are in [`samples/sample-articles_2026-11-21_2026-11-28.csv`](samples/sample-articles_2026-11-21_2026-11-28.csv) (UTF-8, about 2.3 MB; per source: Dân trí 1,376 · Tuổi Trẻ 1,335 · Thanh Niên 1,152 · VnExpress 970, no repeated source and URL pair). It is the one shared dataset for the experiments; later collection does not change it. It is written from the PostgreSQL database by `python -m backend.experiments.export_trial_articles`, which selects `first_seen_at < 2026-11-28T08:47:06.139155+00:00` and stops if the count is not 4,833.
+
+`--export-samples` writes every stored article. To rebuild the collector-format file, run the following from the repository root, with a **copy** of Thành's database at `<folder>/collector.sqlite3`:
 
 ```python
 from datetime import datetime

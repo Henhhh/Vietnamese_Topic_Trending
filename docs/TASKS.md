@@ -91,7 +91,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
 | P1-1 | Weekly sync and PLAN.md update | — | every week | — | 🟡 |
-| P1-2 | Shared sample dataset finalized from the trial articles | W2 | W3 | P2-6 | ⬜ |
+| P1-2 | Shared sample dataset finalized from the trial articles | W2 | W3 | P2-6 | ✅ |
 | P1-3 | Orchestration flow for the processing steps; keeps running when a feed fails and records "Hoàn thành một phần" | W3 | W4 | P2-7 | ✅ |
 | P1-4 | Trial run from RSS to dashboard | W4 | W4 | P6-6 | ✅ |
 | P1-5 | Full-flow test, including when one source fails | W5 | W5 | P1-4 | ✅ |
@@ -105,9 +105,9 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 |---|---|---|---|---|---|
 | P7-1 | Pages, top bar, sidebar, restyle, tests and handover on sample data | — | done | — | ✅ |
 | P7-2 | Connect `api.js` to the real API, turn off `SAMPLE_MODE`, set the API address ([steps](FRONTEND_HANDOVER.md)) | W4 | W4 | P6-5 | ✅ |
-| P7-3 | Rewrite `api.test.js` and the `states.test.jsx` mocks against real responses | W4 | W5 | P7-2 | ⬜ |
-| P7-4 | Test small screens, loading/empty/error states, original-article links on real data and real devices | W5 | W5 | P7-2 | ⬜ |
-| P7-5 | Returning to the list keeps the filters (verify with the real API) | W5 | W5 | P7-2 | ⬜ |
+| P7-3 | Rewrite `api.test.js` and the `states.test.jsx` mocks against real responses | W4 | W5 | P7-2 | ✅ |
+| P7-4 | Test small screens, loading/empty/error states, original-article links on real data and real devices | W5 | W5 | P7-2 | 🟡 |
+| P7-5 | Returning to the list keeps the filters (verify with the real API) | W5 | W5 | P7-2 | ✅ |
 | P7-6 | Update the handover and demo script for the real API | W7 | W7 | P7-4 | ⬜ |
 
 ## Load across the team
