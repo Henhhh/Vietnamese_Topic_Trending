@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sqlite3
+from pathlib import Path
 
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -54,7 +55,7 @@ def _read_csv(path: str) -> list[dict]:
 
 def _read_sqlite(path: str) -> list[dict]:
     """Collector database: table `articles` (has description, unlike the sample CSV)."""
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    con = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     try:
         return [dict(r) for r in con.execute("SELECT url, title, description FROM articles")]

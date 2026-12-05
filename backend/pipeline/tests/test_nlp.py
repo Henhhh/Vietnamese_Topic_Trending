@@ -31,12 +31,13 @@ def test_empty_batch_and_empty_doc():
     assert keywords_for([("", "")]) == [[]]
 
 
-def test_read_sqlite_uses_description(tmp_path):
+def test_read_sqlite_uses_description(tmp_path):  # path contains a space, as Windows paths often do
     import sqlite3
 
     from backend.pipeline.nlp.pipeline import _read_sqlite, keywords_for
 
-    db = tmp_path / "c.sqlite3"
+    db = tmp_path / "a b" / "c.sqlite3"
+    db.parent.mkdir()
     con = sqlite3.connect(db)
     con.execute("CREATE TABLE articles (url TEXT, title TEXT, description TEXT)")
     con.execute("INSERT INTO articles VALUES ('u', 'Giá vàng tăng', 'Vàng SJC vượt mốc')")
