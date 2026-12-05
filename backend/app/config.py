@@ -10,5 +10,6 @@ DATABASE_URL = os.environ.get(
 ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
 
 # Below this many articles in the baseline period no growth percentage is shown.
-# Placeholder until Tuệ Anh sets the real threshold (docs/PLAN.md).
-MIN_BASELINE = 5
+# Provisional (P5-2): on 5 Dec 2026, 14 of the 136 topics active in 24 hours had at least 3 articles in
+# the previous 24 hours; with 5 only 4 did, with 2 the growth of 2 -> 4 articles would read as +100%.
+MIN_BASELINE = 3

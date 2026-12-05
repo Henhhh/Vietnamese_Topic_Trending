@@ -62,12 +62,12 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 
 | ID | Task | Start | Due | Needs | Status |
 |---|---|---|---|---|---|
-| P5-1 | Sample score, growth rate and article-count time series | W2 | W2 | P4-1 | ⬜ |
-| P5-2 | Set the minimum baseline count below which no percentage is shown | W2 | W3 | P2-5 | ⬜ |
-| P5-3 | One trend score per topic over the latest 24 hours | W3 | W3 | P5-1 | ⬜ |
-| P5-4 | Growth per range; 6 giờ compares with the same hours on the previous day | W3 | W3 | P5-3 | ⬜ |
-| P5-5 | Rank topics, handle new topics, store score history | W3 | W4 | P5-3 | ⬜ |
-| P5-6 | Return the ranking table and chart data | W4 | W4 | P5-5 | ⬜ |
+| P5-1 | Sample score, growth rate and article-count time series | W2 | W2 | P4-1 | ✅ |
+| P5-2 | Set the minimum baseline count below which no percentage is shown | W2 | W3 | P2-5 | ✅ |
+| P5-3 | One trend score per topic over the latest 24 hours | W3 | W3 | P5-1 | ✅ |
+| P5-4 | Growth per range; 6 giờ compares with the same hours on the previous day | W3 | W3 | P5-3 | 🟡 |
+| P5-5 | Rank topics, handle new topics, store score history | W3 | W4 | P5-3 | ✅ |
+| P5-6 | Return the ranking table and chart data | W4 | W4 | P5-5 | ✅ |
 | P5-7 | Compare against ranking by article count only | W5 | W5 | P5-6 | ⬜ |
 | P5-8 | Handover: formula, experiment results, how to re-run | W7 | W7 | P5-7 | ⬜ |
 
@@ -82,7 +82,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P6-3 | Database and migrations; store article counts per hour and start/end/status per run | W3 | W3 | P6-2 | 🟡 |
 | P6-4 | `GET /api/topics` with `range`, `source`, `sort`, `q`, `limit`, `offset` | W3 | W4 | P6-3 | ✅ |
 | P6-5 | `GET /api/topics/{id}` (and `/articles` if agreed) and `GET /api/status` | W4 | W4 | P6-3 | ✅ |
-| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | ⛔ |
+| P6-6 | Replace the sample API with real data | W4 | W4 | P5-6 | 🟡 |
 | P6-7 | Tests: filters, pagination, error responses (404 for an unknown topic) | W5 | W5 | P6-5 | ✅ |
 | P6-8 | Handover: schema, API docs, DB setup steps | W7 | W7 | P6-7 | 🟡 |
 
