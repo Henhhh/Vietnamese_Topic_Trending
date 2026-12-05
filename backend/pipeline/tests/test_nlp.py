@@ -57,3 +57,11 @@ def test_single_characters_and_money_units_are_dropped():
     tokens = preprocess("U 17 thắng 5 tỷ USD", "u triệu đồng")
     assert not {"u", "tỷ", "usd", "triệu", "đồng"} & set(tokens)
     assert "thắng" in tokens
+
+
+def test_cluster_labels_name_the_event_not_the_shared_word():
+    from backend.pipeline.nlp.labels import label_clusters
+
+    gold = [["giá_vàng", "việt_nam"], ["giá_vàng", "tăng", "việt_nam"]]
+    football = [["bóng_đá", "việt_nam"], ["bóng_đá", "u17", "việt_nam"]]
+    assert label_clusters([gold, football], k=1) == [["giá vàng"], ["bóng đá"]]

@@ -39,9 +39,9 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 |---|---|---|---|---|---|
 | P3-1 | Sample cleaned text and keywords on the first day's articles | W2 | W2 | P2-1 | 🟡 |
 | P3-2 | Segment words, remove stopwords, extract keywords (input = title + RSS description) | W3 | W3 | P3-1 | ✅ |
-| P3-3 | Label clusters with keywords | W3 | W4 | P4-2 | ⬜ |
-| P3-4 | Return keywords and topic labels to the pipeline | W4 | W4 | P3-2 | 🟡 |
-| P3-5 | Check for overly generic or out-of-context keywords | W5 | W5 | P3-4 | ⬜ |
+| P3-3 | Label clusters with keywords | W3 | W4 | P4-2 | ✅ |
+| P3-4 | Return keywords and topic labels to the pipeline | W4 | W4 | P3-2 | ✅ |
+| P3-5 | Check for overly generic or out-of-context keywords | W5 | W5 | P3-4 | 🟡 |
 | P3-6 | Decide with Vinh whether full text is needed for any source (after the trial) | W2 | W3 | P2-5 | ⬜ |
 | P3-7 | Handover: NLP module with input/output examples | W7 | W7 | P3-5 | ⬜ |
 
@@ -51,7 +51,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 |---|---|---|---|---|---|
 | P4-1 | Sample cluster with `topic_id` and article list | W2 | W2 | P3-1 | ⬜ |
 | P4-2 | Baseline: TF-IDF + cosine similarity + clustering | W3 | W3 | P3-2 | ✅ |
-| P4-3 | Keep `topic_id` stable across runs (the URL scheme depends on it) | W3 | W4 | P4-2 | 🟡 |
+| P4-3 | Keep `topic_id` stable across runs (the URL scheme depends on it) | W3 | W4 | P4-2 | ✅ |
 | P4-4 | Hand-check clustering on title + description after the trial; set the error-rate threshold | W2 | W3 | P2-5 | ⬜ |
 | P4-5 | Return clusters and representative articles | W4 | W4 | P4-3 | 🟡 |
 | P4-6 | Check wrongly merged and wrongly split events | W5 | W5 | P4-5 | ⬜ |
