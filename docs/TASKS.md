@@ -93,7 +93,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P1-1 | Weekly sync and PLAN.md update | — | every week | — | 🟡 |
 | P1-2 | Shared sample dataset finalized from the trial articles | W2 | W3 | P2-6 | ⬜ |
 | P1-3 | Orchestration flow for the processing steps; keeps running when a feed fails and records "Hoàn thành một phần" | W3 | W4 | P2-7 | ✅ |
-| P1-4 | Trial run from RSS to dashboard | W4 | W4 | P6-6 | 🟡 |
+| P1-4 | Trial run from RSS to dashboard | W4 | W4 | P6-6 | ✅ |
 | P1-5 | Full-flow test, including when one source fails | W5 | W5 | P1-4 | ⬜ |
 | P1-6 | Feature freeze | W6 | W6 (27 Dec) | — | ⬜ |
 | P1-7 | Demo and shared run guide finalized | W7 | W7 | P1-5 | ⬜ |

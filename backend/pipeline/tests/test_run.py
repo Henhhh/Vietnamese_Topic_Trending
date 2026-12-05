@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import select
 
 from backend.app.models import Run, RunStep
-from backend.pipeline.run import run_pipeline
+from backend.pipeline.run import repeat, run_pipeline
 from backend.tests.conftest import URL, schema, session  # noqa: F401  (fixtures)
 from backend.app.db import make_session
 
@@ -57,3 +57,34 @@ def test_a_failing_step_fails_the_run_and_hides_it_from_the_dashboard(session):
     run = session.scalars(select(Run).where(Run.status == "failed")).one()
     assert run.data_as_of is None and run.error_message == "cluster: boom"
     assert steps_of(session, run.run_id) == {"nlp": "completed", "cluster": "failed"}  # score never started
+
+
+def test_repeat_keeps_going_after_a_failed_run_and_waits_out_the_rest_of_the_interval():
+    calls, slept = [], []
+
+    def run_once():
+        calls.append(1)
+        if len(calls) == 1:
+            raise RuntimeError("step failed")  # the run itself is already recorded as failed
+
+    def sleep(seconds):
+        slept.append(seconds)
+        if len(slept) == 2:
+            raise KeyboardInterrupt  # Ctrl+C
+
+    clock = iter([0, 40, 900, 905]).__next__  # run 1 took 40 s, run 2 took 5 s
+    with pytest.raises(KeyboardInterrupt):
+        repeat(run_once, minutes=15, sleep=sleep, clock=clock)
+    assert len(calls) == 2 and slept == [860, 895]
+
+
+def test_ctrl_c_in_a_step_does_not_leave_the_run_running(session):
+    collection(session)
+
+    def interrupted(session, run_id):
+        raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        run_pipeline(lambda: make_session(URL), {"nlp": interrupted})
+    session.expire_all()
+    assert session.scalars(select(Run.status).order_by(Run.run_id.desc())).first() == "failed"

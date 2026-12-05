@@ -31,6 +31,8 @@ After the migration and the seed, one command imports the collector's articles a
 python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3
 ```
 
+To repeat it (a run every 15 minutes, the collector's own pace), keep this running in a terminal next to the collector: `python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3 --every 15`. Run one instance only. A failed run is printed and the loop goes on; Ctrl+C stops it and marks the run in progress as failed. A run takes about a minute for 8,700 articles and grows with the data. Closing the terminal or letting the PC sleep stops it, like the collector.
+
 It reads a copy of the collector file, so the collector can keep running. Each run adds a `runs` row with the steps `collect`, `nlp`, `cluster`, `score`; the API shows it once it is `completed` (every feed read) or `partial` (some feed failed). If a step raises, the run is `failed` and the dashboard keeps the previous data. Without `--collector-db` it processes what is already in the database. Single steps: `python -m backend.pipeline.nlp.pipeline --db`, `python -m backend.pipeline.clustering.pipeline --db`, `python -m backend.pipeline.trends.pipeline --db`; see [NLP_HANDOVER.md](../docs/NLP_HANDOVER.md).
 
 ## Run the API

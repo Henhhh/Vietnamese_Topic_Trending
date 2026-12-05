@@ -2,6 +2,7 @@
 
     python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3
     python -m backend.pipeline.run            # skip the import, process what is already in the database
+    python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3 --every 15   # repeat
 
 Follows docs/PIPELINE_HANDOFF.md: a `runs` row with status `running` is inserted first and a
 `run_steps` row as each step starts; the run becomes visible to the API only at the end, when its
@@ -91,7 +92,7 @@ def run_pipeline(session_factory: Callable[[], Session], steps: dict[str, Step])
             began = time.monotonic()
             try:
                 step(session, run_id)
-            except Exception as error:  # record the failure, then let it surface
+            except BaseException as error:  # also Ctrl+C: never leave a run "running"; record it, then let it surface
                 session.rollback()
                 failed_step = session.get(RunStep, (run_id, name))
                 failed_step.status, failed_step.finished_at = "failed", _now()
@@ -119,15 +120,34 @@ def run_pipeline(session_factory: Callable[[], Session], steps: dict[str, Step])
         return run_id
 
 
+def repeat(run_once: Callable[[], None], minutes: float, sleep=time.sleep, clock=time.monotonic) -> None:
+    """Calls run_once forever, starting one every `minutes`. A failed run is reported and the loop goes on;
+    Ctrl+C stops it."""
+    while True:
+        began = clock()
+        try:
+            run_once()
+        except Exception as error:  # run_pipeline has already recorded the run as failed
+            print(f"run failed: {error}")
+        sleep(max(0.0, minutes * 60 - (clock() - began)))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--collector-db", help="collector SQLite file to import first (read through a copy)")
+    ap.add_argument("--every", type=float, metavar="MINUTES", help="repeat forever, one run started every MINUTES")
     args = ap.parse_args()
     from backend.app.db import make_session
 
-    print("pipeline run:")
-    finished = run_pipeline(make_session, default_steps(args.collector_db))
-    with make_session() as s:
-        r = s.get(Run, finished)
-        print(f"run {r.run_id} {r.status}, data as of {r.data_as_of:%Y-%m-%d %H:%M}, "
-              f"{r.failed_feed_count} feed(s) failed in that collection")
+    def run_once() -> None:
+        print(f"pipeline run {datetime.now():%H:%M:%S}:")
+        finished = run_pipeline(make_session, default_steps(args.collector_db))
+        with make_session() as s:
+            r = s.get(Run, finished)
+            print(f"run {r.run_id} {r.status}, data as of {r.data_as_of:%Y-%m-%d %H:%M}, "
+                  f"{r.failed_feed_count} feed(s) failed in that collection")
+
+    if args.every:
+        repeat(run_once, args.every)
+    else:
+        run_once()
