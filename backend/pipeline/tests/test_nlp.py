@@ -29,3 +29,19 @@ def test_keywords_use_spaces_and_rank_by_tfidf():
 def test_empty_batch_and_empty_doc():
     assert extract_keywords([[], []]) == [[], []]
     assert keywords_for([("", "")]) == [[]]
+
+
+def test_read_sqlite_uses_description(tmp_path):
+    import sqlite3
+
+    from backend.pipeline.nlp.pipeline import _read_sqlite, keywords_for
+
+    db = tmp_path / "c.sqlite3"
+    con = sqlite3.connect(db)
+    con.execute("CREATE TABLE articles (url TEXT, title TEXT, description TEXT)")
+    con.execute("INSERT INTO articles VALUES ('u', 'Giá vàng tăng', 'Vàng SJC vượt mốc')")
+    con.commit()
+    con.close()
+    rows = _read_sqlite(str(db))
+    assert rows == [{"url": "u", "title": "Giá vàng tăng", "description": "Vàng SJC vượt mốc"}]
+    assert any("sjc" in w for w in keywords_for([(rows[0]["title"], rows[0]["description"])])[0])

@@ -1,12 +1,14 @@
 """Steps 1-4 chained; writes article_keywords.
 
     python -m backend.pipeline.nlp.pipeline --csv in.csv --out keywords.csv   # sample, no DB
+    python -m backend.pipeline.nlp.pipeline --sqlite collector.sqlite3 --out keywords.csv  # title + description
     python -m backend.pipeline.nlp.pipeline --db                              # write article_keywords
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import sqlite3
 
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -45,11 +47,24 @@ def run(session: Session, k: int = 5) -> int:
     return sum(len(kws) for kws in keywords)
 
 
-def _csv_sample(path: str, out: str, k: int) -> None:
-    """P3-1 sample: reads title (+ description if the column exists), writes keywords."""
+def _read_csv(path: str) -> list[dict]:
     with open(path, encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
-    keywords = keywords_for([(r["title"], r.get("description", "")) for r in rows], k)
+        return list(csv.DictReader(f))
+
+
+def _read_sqlite(path: str) -> list[dict]:
+    """Collector database: table `articles` (has description, unlike the sample CSV)."""
+    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
+    try:
+        return [dict(r) for r in con.execute("SELECT url, title, description FROM articles")]
+    finally:
+        con.close()
+
+
+def _write_sample(rows: list[dict], out: str, k: int) -> None:
+    """P3-1 sample: title (+ description if present) -> keywords."""
+    keywords = keywords_for([(r["title"], r.get("description") or "") for r in rows], k)
     with open(out, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["url", "title", "keywords"])
@@ -60,17 +75,19 @@ def _csv_sample(path: str, out: str, k: int) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", help="input CSV with a title column (description optional)")
+    ap.add_argument("--sqlite", help="collector SQLite file (uses title + description)")
     ap.add_argument("--out", default="keywords_sample.csv")
     ap.add_argument("--db", action="store_true", help="write article_keywords to DATABASE_URL")
     ap.add_argument("-k", type=int, default=5)
     args = ap.parse_args()
-    if args.csv:
-        _csv_sample(args.csv, args.out, args.k)
-        print(f"wrote {args.out}")
+    if args.csv or args.sqlite:
+        rows = _read_csv(args.csv) if args.csv else _read_sqlite(args.sqlite)
+        _write_sample(rows, args.out, args.k)
+        print(f"wrote {args.out} ({len(rows)} articles)")
     elif args.db:
         from backend.app.db import make_session
 
         with make_session() as s:
             print(f"wrote {run(s, args.k)} keyword rows")
     else:
-        ap.error("give --csv or --db")
+        ap.error("give --csv, --sqlite or --db")
