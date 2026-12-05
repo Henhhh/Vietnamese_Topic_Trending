@@ -23,6 +23,16 @@ python -m backend.app.import_collector collector/data/<file>.sqlite3
 
 Seed and import can be run again without creating duplicates.
 
+## Run the processing pipeline
+
+After the migration and the seed, one command imports the collector's articles and runs every step (about 40 seconds for 8,700 articles). It needs `pip install underthesea scikit-learn` on Python 3.12 or older:
+
+```bash
+python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3
+```
+
+It reads a copy of the collector file, so the collector can keep running. Each run adds a `runs` row with the steps `collect`, `nlp`, `cluster`, `score`; the API shows it once it is `completed` (every feed read) or `partial` (some feed failed). If a step raises, the run is `failed` and the dashboard keeps the previous data. Without `--collector-db` it processes what is already in the database. Single steps: `python -m backend.pipeline.nlp.pipeline --db`, `python -m backend.pipeline.clustering.pipeline --db`, `python -m backend.pipeline.trends.pipeline --db`; see [NLP_HANDOVER.md](../docs/NLP_HANDOVER.md).
+
 ## Run the API
 
 ```bash

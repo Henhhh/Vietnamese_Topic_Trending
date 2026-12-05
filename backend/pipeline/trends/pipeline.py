@@ -43,6 +43,12 @@ def score_topics(session: Session, as_of: datetime) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["score"], r["topic_id"]))
 
 
+def write_scores(session: Session, run_id: int, rows: list[dict]) -> None:
+    session.add_all(
+        TopicScore(topic_id=r["topic_id"], run_id=run_id, score=r["score"], status=r["status"]) for r in rows
+    )
+
+
 def latest_collection(session: Session) -> Run | None:
     """The latest finished run that only collected (no scores): what this scoring run is about."""
     return session.scalars(
@@ -69,10 +75,7 @@ def run(session: Session, dry_run: bool = False) -> list[dict]:
     session.flush()
     step = RunStep(run_id=new_run.run_id, step="score", status="running", started_at=now)
     session.add(step)
-    session.add_all(
-        TopicScore(topic_id=r["topic_id"], run_id=new_run.run_id, score=r["score"], status=r["status"])
-        for r in rows
-    )
+    write_scores(session, new_run.run_id, rows)
     # Last: only now does the API see the run (see docs/PIPELINE_HANDOFF.md).
     finished = datetime.now(timezone.utc)
     step.status, step.finished_at = "completed", finished
