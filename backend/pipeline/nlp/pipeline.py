@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import csv
 import sqlite3
+from pathlib import Path
 
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
@@ -20,10 +21,17 @@ from backend.pipeline.nlp.stopwords import remove_stopwords
 from backend.pipeline.nlp.tokenizer import tokenize
 
 
+TITLE_WEIGHT = 3  # title tokens count this many times, so topic words beat rare description words
+
+
+def _content_tokens(text: str) -> list[str]:
+    tokens = tokenize(clean(text))
+    return [t for t in remove_stopwords(tokens) if any(c.isalpha() for c in t)]
+
+
 def preprocess(title: str, description: str = "") -> list[str]:
     """Title + description -> content tokens (no punctuation, numbers or stopwords)."""
-    tokens = tokenize(clean(f"{title}. {description}"))
-    return [t for t in remove_stopwords(tokens) if any(c.isalpha() for c in t)]
+    return _content_tokens(title) * TITLE_WEIGHT + _content_tokens(description)
 
 
 def keywords_for(rows: list[tuple[str, str]], k: int = 5) -> list[list[str]]:
@@ -54,7 +62,7 @@ def _read_csv(path: str) -> list[dict]:
 
 def _read_sqlite(path: str) -> list[dict]:
     """Collector database: table `articles` (has description, unlike the sample CSV)."""
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
+    con = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
     con.row_factory = sqlite3.Row
     try:
         return [dict(r) for r in con.execute("SELECT url, title, description FROM articles")]
