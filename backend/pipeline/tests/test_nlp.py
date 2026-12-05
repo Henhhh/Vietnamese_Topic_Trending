@@ -46,3 +46,8 @@ def test_read_sqlite_uses_description(tmp_path):  # path contains a space, as Wi
     rows = _read_sqlite(str(db))
     assert rows == [{"url": "u", "title": "Giá vàng tăng", "description": "Vàng SJC vượt mốc"}]
     assert any("sjc" in w for w in keywords_for([(rows[0]["title"], rows[0]["description"])])[0])
+
+
+def test_title_words_outrank_rare_description_words():
+    rows = [("Vàng", f"zq{i}") for i in range(5)] + [("Bóng", f"zq{i}") for i in range(5, 10)]
+    assert keywords_for(rows, k=1)[0] == ["vàng"]
