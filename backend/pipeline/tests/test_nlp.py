@@ -51,3 +51,9 @@ def test_read_sqlite_uses_description(tmp_path):  # path contains a space, as Wi
 def test_title_words_outrank_rare_description_words():
     rows = [("Vàng", f"zq{i}") for i in range(5)] + [("Bóng", f"zq{i}") for i in range(5, 10)]
     assert keywords_for(rows, k=1)[0] == ["vàng"]
+
+
+def test_single_characters_and_money_units_are_dropped():
+    tokens = preprocess("U 17 thắng 5 tỷ USD", "u triệu")
+    assert not {"u", "tỷ", "usd", "triệu"} & set(tokens)
+    assert "thắng" in tokens

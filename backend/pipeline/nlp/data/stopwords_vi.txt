@@ -120,3 +120,8 @@ như_thế_nào
 thế_nào
 vậy
 thế
+# money units: carry no topic
+tỷ
+tỉ
+triệu
+usd
