@@ -1,0 +1,76 @@
+"""Steps 1-4 chained; writes article_keywords.
+
+    python -m backend.pipeline.nlp.pipeline --csv in.csv --out keywords.csv   # sample, no DB
+    python -m backend.pipeline.nlp.pipeline --db                              # write article_keywords
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from backend.app.models import Article, ArticleKeyword
+from backend.pipeline.nlp.cleaning import clean
+from backend.pipeline.nlp.keywords import extract_keywords
+from backend.pipeline.nlp.stopwords import remove_stopwords
+from backend.pipeline.nlp.tokenizer import tokenize
+
+
+def preprocess(title: str, description: str = "") -> list[str]:
+    """Title + description -> content tokens (no punctuation, numbers or stopwords)."""
+    tokens = tokenize(clean(f"{title}. {description}"))
+    return [t for t in remove_stopwords(tokens) if any(c.isalpha() for c in t)]
+
+
+def keywords_for(rows: list[tuple[str, str]], k: int = 5) -> list[list[str]]:
+    """rows = [(title, description), ...] -> keywords per row, same order."""
+    return extract_keywords([preprocess(t, d) for t, d in rows], k)
+
+
+def run(session: Session, k: int = 5) -> int:
+    """Recompute keywords for every article; returns the number of rows written."""
+    articles = session.execute(
+        select(Article.article_id, Article.title, Article.description)
+    ).all()
+    keywords = keywords_for([(a.title, a.description) for a in articles], k)
+    session.execute(delete(ArticleKeyword))
+    session.add_all(
+        ArticleKeyword(article_id=a.article_id, keyword=kw)
+        for a, kws in zip(articles, keywords)
+        for kw in kws
+    )
+    session.commit()
+    return sum(len(kws) for kws in keywords)
+
+
+def _csv_sample(path: str, out: str, k: int) -> None:
+    """P3-1 sample: reads title (+ description if the column exists), writes keywords."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    keywords = keywords_for([(r["title"], r.get("description", "")) for r in rows], k)
+    with open(out, "w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["url", "title", "keywords"])
+        for r, kws in zip(rows, keywords):
+            w.writerow([r.get("url", ""), r["title"], "; ".join(kws)])
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--csv", help="input CSV with a title column (description optional)")
+    ap.add_argument("--out", default="keywords_sample.csv")
+    ap.add_argument("--db", action="store_true", help="write article_keywords to DATABASE_URL")
+    ap.add_argument("-k", type=int, default=5)
+    args = ap.parse_args()
+    if args.csv:
+        _csv_sample(args.csv, args.out, args.k)
+        print(f"wrote {args.out}")
+    elif args.db:
+        from backend.app.db import make_session
+
+        with make_session() as s:
+            print(f"wrote {run(s, args.k)} keyword rows")
+    else:
+        ap.error("give --csv or --db")
