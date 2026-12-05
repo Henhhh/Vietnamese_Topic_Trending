@@ -125,3 +125,4 @@ tỷ
 tỉ
 triệu
 usd
+đồng

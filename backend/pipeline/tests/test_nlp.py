@@ -54,6 +54,6 @@ def test_title_words_outrank_rare_description_words():
 
 
 def test_single_characters_and_money_units_are_dropped():
-    tokens = preprocess("U 17 thắng 5 tỷ USD", "u triệu")
-    assert not {"u", "tỷ", "usd", "triệu"} & set(tokens)
+    tokens = preprocess("U 17 thắng 5 tỷ USD", "u triệu đồng")
+    assert not {"u", "tỷ", "usd", "triệu", "đồng"} & set(tokens)
     assert "thắng" in tokens
