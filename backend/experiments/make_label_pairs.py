@@ -3,7 +3,7 @@
     python -m backend.experiments.make_label_pairs
 
 Writes to docs/labels/:
-  pairs_to_label.csv  what the raters open: two articles per row, no system output, an empty `label`.
+  pairs_to_label.csv  (now replaced by .xlsx, see pairs_to_xlsx.py) what the raters open: two articles per row, no system output, an empty `label`.
   pairs_key.csv       the stratum, topic ids and cosine of every pair. Do not open it while labelling.
 
 Stratified, because random pairs are almost all "different event" and would say nothing about errors:
