@@ -21,6 +21,8 @@ Per feed, per poll:
 
 Collection starts with RSS only (title + description). After the trial, Vinh clusters the stored articles on title + description and checks wrongly merged and wrongly split events by hand. Full-text scraping is added — per source, for analysis only — if that source's descriptions are too short or empty, or if clustering errors are high.
 
+**Decided on 9 December 2026: no full text** (P3-6). Clustering errors are still noticeable (about a third of same-topic pairs are different events), but the largest cause is not one that more text is likely to fix; the reasons are in [NLP_HANDOVER.md](NLP_HANDOVER.md).
+
 ## Rules
 
 - **Store the articles, not only the counts.** The 7-day set becomes the shared sample dataset (Lead, milestone 2) and the "previous period" for growth calculations (Tuệ Anh).

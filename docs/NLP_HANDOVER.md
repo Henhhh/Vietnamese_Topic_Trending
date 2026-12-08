@@ -26,8 +26,8 @@ Example (article 1330, real data):
 title:       FIFA công bố danh sách U17 Việt Nam dự World Cup 2026
 description: (Dân trí) - Theo FIFA, đội tuyển U17 Việt Nam đã chốt danh sách 21 cầu thủ ...
 tokens:      fifa công_bố danh_sách u17 việt_nam dự_world cup ...
-keywords:    u17 | cup | danh sách | fifa | việt nam
-topic label: u17 | world | cup           (topic 23, 190 articles)
+keywords:    cup | danh sách | dự world | fifa | u17
+topic label: u17 | cup | fifa            (topic 1353, 3 articles, 9 Dec 2026)
 ```
 
 ## Run it again
@@ -44,15 +44,17 @@ python -m backend.pipeline.nlp.pipeline --db                 # article_keywords
 python -m backend.pipeline.clustering.pipeline --db          # topics, topic_articles, topic labels
 ```
 
+`python -m backend.pipeline.run --collector-db <collector .sqlite3>` does the import (through its own copy), keywords, clustering and scoring in one command.
+
 - Copy the collector file before importing: the collector writes to it all the time.
-- The keyword step rewrites every row, so it can be run any number of times (about 30 seconds for 8,670 articles). IDF is computed over all articles, so always run it on the whole set, not on one article.
+- The keyword step rewrites every row, so it can be run any number of times (about 30 seconds for 10,279 articles). IDF is computed over all articles, so always run it on the whole set, not on one article.
 - Without a database: `python -m backend.pipeline.nlp.pipeline --csv in.csv --out keywords.csv` (a `title` column is enough).
 - Tests: `pytest backend/pipeline`.
 
-## How it did on 5 Dec 2026 (8,670 articles)
+## How it did
 
-- 43,350 keyword rows, 5 for every article; 8,947 different keywords.
-- P3-5 check, done by listing the most frequent keywords: most are real topics (u17, giá, vàng, jensen). Seven generic words (gần, con, cao, mức, lượng, trở lại, ba) and the number words (hai, bốn, …) were top keywords of 30–45 articles in unrelated topics, and are now stopwords. 12 other words that are broad but can still name a topic (tăng, giảm, mua, nhà, cấm, thế giới, việt nam, trung tâm, kỷ lục, đề xuất, dự án, giá) are 1.8% of the rows; they were kept on purpose, because "giá" is a good keyword in "giá vàng".
+- On 9 Dec 2026 (10,279 articles): 51,395 keyword rows, 5 for every article; 9,800 different keywords. The most frequent are u17, giá, vàng, đại hội, thuế, ukraine, iran.
+- P3-5 check on 5 Dec (8,670 articles), done by listing the most frequent keywords: most are real topics (u17, giá, vàng, jensen). Seven generic words (gần, con, cao, mức, lượng, trở lại, ba) and the number words (hai, bốn, …) were top keywords of 30–45 articles in unrelated topics, and are now stopwords. 12 other words that are broad but can still name a topic (tăng, giảm, mua, nhà, cấm, thế giới, việt nam, trung tâm, kỷ lục, đề xuất, dự án, giá) are 1.8% of the rows; they were kept on purpose, because "giá" is a good keyword in "giá vàng".
 - **Not measured:** Precision@5 on a hand-checked sample. The list above is a check by eye, not a score.
 
 ## Known weak points
@@ -62,6 +64,16 @@ python -m backend.pipeline.clustering.pipeline --db          # topics, topic_art
 3. **Short text.** Title + description is 1–3 sentences; two articles on one event can share no keyword. This is why topics are built from the TF-IDF vectors of the whole text and not only from the 5 keywords.
 4. **The stopword list is hand-made** (the file has a comment for each group). Check new generic words by listing the top keywords again.
 
+## Full text: not collected (P3-6)
+
+Decided on 9 December 2026 by the team lead: the project uses title and RSS description only, and full text is a direction for later work.
+
+- **For:** descriptions are short (133 to 218 characters on average), so two articles on one event can share few words; full text could improve keywords and reduce wrongly split events.
+- **Against:** each of the four sources' terms and `robots.txt` would have to be checked; it needs an extractor per site and several hundred page downloads a day before the freeze on 27 December; the clustering thresholds were chosen on short text and would need new labels; old articles have no body.
+- The largest clustering error measured is long stories chaining into one topic ([CLUSTERING_HANDOVER.md](CLUSTERING_HANDOVER.md)). Those articles already share their vocabulary, so more text is unlikely to separate them.
+
+Not tested: no clustering was run on full text, and recall is not reliably known, which is where full text would help.
+
 ## Not done
 
-Compare methods of every step (pyvi, YAKE, bigrams, own news stopword list, c-TF-IDF labels); Precision@5 on about 100 hand-checked articles; the decision on full text (P3-6), which waits for the hand-labelled pairs in [labels/](labels/README.md).
+Compare methods of every step (pyvi, YAKE, bigrams, own news stopword list, c-TF-IDF labels); Precision@5 on about 100 hand-checked articles.
