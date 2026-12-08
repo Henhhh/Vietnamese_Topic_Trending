@@ -1,3 +1,6 @@
+from datetime import datetime, timedelta
+
+from backend.app.queries import VN, make_window
 from backend.pipeline.trends.scoring import growth_ratio, status_of, trend_score
 
 
@@ -24,3 +27,16 @@ def test_score_stays_between_0_and_100_and_rewards_growth_sources_and_novelty():
     assert trend_score(5, 20, 4, 4, 0.0, False) > base  # more sources
     assert trend_score(5, 20, 2, 4, 0.0, True) > base   # new topic
     assert trend_score(5, 20, 2, 4, -0.8, False) == base  # a drop never scores below no growth
+
+
+def test_each_range_has_its_own_baseline_of_equal_length():
+    as_of = datetime(2026, 12, 9, 3, 30, tzinfo=VN)
+    six = make_window("6h", as_of)  # same hours on the previous day
+    assert six.starts[0] == datetime(2026, 12, 8, 22, tzinfo=VN)
+    assert (six.prev_start, six.prev_end) == (six.starts[0] - timedelta(days=1), as_of - timedelta(days=1))
+    assert six.baseline == "same_hours_yesterday"
+    for code, first in (("24h", datetime(2026, 12, 8, 4, tzinfo=VN)), ("7d", datetime(2026, 12, 3, tzinfo=VN))):
+        window = make_window(code, as_of)  # the period just before, as long as the current one
+        assert window.starts[0] == first and window.prev_end == first
+        assert window.prev_end - window.prev_start == as_of - first
+        assert window.baseline == "previous_period"

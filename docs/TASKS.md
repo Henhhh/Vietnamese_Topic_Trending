@@ -65,11 +65,11 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P5-1 | Sample score, growth rate and article-count time series | W2 | W2 | P4-1 | ✅ |
 | P5-2 | Set the minimum baseline count below which no percentage is shown | W2 | W3 | P2-5 | ✅ |
 | P5-3 | One trend score per topic over the latest 24 hours | W3 | W3 | P5-1 | ✅ |
-| P5-4 | Growth per range; 6 giờ compares with the same hours on the previous day | W3 | W3 | P5-3 | 🟡 |
+| P5-4 | Growth per range; 6 giờ compares with the same hours on the previous day | W3 | W3 | P5-3 | ✅ |
 | P5-5 | Rank topics, handle new topics, store score history | W3 | W4 | P5-3 | ✅ |
 | P5-6 | Return the ranking table and chart data | W4 | W4 | P5-5 | ✅ |
 | P5-7 | Compare against ranking by article count only | W5 | W5 | P5-6 | ⬜ |
-| P5-8 | Handover: formula, experiment results, how to re-run | W7 | W7 | P5-7 | ⬜ |
+| P5-8 | Handover: formula, experiment results, how to re-run | W7 | W7 | P5-7 | ✅ |
 
 7-day growth needs 14 days of data, so the 7-day view is only real from about two weeks after collection starts.
 
