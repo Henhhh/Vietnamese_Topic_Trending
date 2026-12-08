@@ -5,6 +5,7 @@
 
 Existing topics keep their topic_id and articles. Only articles without a topic are clustered, and
 an article first tries to join an existing topic (cosine to its centroid) before starting a new cluster.
+A topic never covers more than MAX_SPAN_HOURS, so a story that runs longer continues as a new topic.
 A new cluster becomes a topic once it has MIN_SIZE articles; smaller ones stay unassigned and are
 tried again on the next run. Afterwards topics whose centres are very close are merged (the lowest
 topic_id survives, so its URL keeps working). Topic keywords are the cluster's top TF-IDF terms (P3-3).
@@ -25,9 +26,11 @@ from backend.pipeline.clustering.algorithms import merge_close, single_pass
 from backend.pipeline.nlp.labels import label_clusters
 from backend.pipeline.nlp.pipeline import preprocess
 
-# Both cosine thresholds are provisional (picked by eye); to be swept against labelled pairs.
-THRESHOLD = 0.45        # cosine needed to join a cluster
-MERGE_THRESHOLD = 0.6   # cosine between two topic centres needed to merge them; above THRESHOLD on purpose
+# Chosen on hand-labelled pairs (docs/labels/README.md): about 68% of same-topic pairs are one event,
+# against 49% with the earlier 0.45 / 0.6 and no time limit.
+THRESHOLD = 0.30        # cosine needed to join a cluster
+MERGE_THRESHOLD = 0.55  # cosine between two topic centres needed to merge them; above THRESHOLD on purpose
+MAX_SPAN_HOURS = 48     # a topic's first and last article are at most this far apart
 MIN_SIZE = 2            # articles needed before a cluster is written as a topic
 
 
@@ -44,7 +47,8 @@ def representative(matrix: csr_matrix, rows: list[int]) -> int:
 
 
 def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_SIZE,
-            merge_threshold: float = MERGE_THRESHOLD, dry_run: bool = False) -> dict:
+            merge_threshold: float = MERGE_THRESHOLD, dry_run: bool = False,
+            max_span_hours: float | None = MAX_SPAN_HOURS) -> dict:
     articles = session.execute(
         select(Article.article_id, Article.title, Article.description, Article.effective_at)
         .order_by(Article.effective_at, Article.article_id)
@@ -52,6 +56,7 @@ def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_
     row_of = {a.article_id: i for i, a in enumerate(articles)}
     docs = [preprocess(a.title, a.description) for a in articles]
     matrix = vectorise(docs)
+    times = [a.effective_at.timestamp() / 3600 for a in articles]
 
     members: dict[int, list[int]] = {}  # topic_id -> rows already in the database
     for article_id, topic_id in session.execute(select(TopicArticle.article_id, TopicArticle.topic_id)):
@@ -60,7 +65,8 @@ def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_
     assigned = {i for rows in members.values() for i in rows}
 
     order = [i for i in range(len(articles)) if i not in assigned]
-    result = single_pass(matrix, order, threshold, seeds=[members[t] for t in topic_ids])
+    result = single_pass(matrix, order, threshold, seeds=[members[t] for t in topic_ids],
+                         times=times, max_span=max_span_hours)
 
     grown: dict[int, list[int]] = {}  # cluster number -> new rows
     for row, c in result.items():
@@ -72,7 +78,7 @@ def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_
     final: dict[int, list[int]] = {t: list(members[t]) + grown.get(k, []) for k, t in enumerate(topic_ids)}
     placeholder = {c: max(topic_ids, default=0) + 1 + n for n, c in enumerate(new_clusters)}
     final.update({placeholder[c]: rows for c, rows in new_clusters.items()})
-    merged = merge_close(matrix, final, merge_threshold) if final else {}
+    merged = merge_close(matrix, final, merge_threshold, times, max_span_hours) if final else {}
     for gone, keep in merged.items():
         final[keep] += final.pop(gone)
 
@@ -130,12 +136,14 @@ if __name__ == "__main__":
     ap.add_argument("--threshold", type=float, default=THRESHOLD)
     ap.add_argument("--merge-threshold", type=float, default=MERGE_THRESHOLD)
     ap.add_argument("--min-size", type=int, default=MIN_SIZE)
+    ap.add_argument("--max-span-hours", type=float, default=MAX_SPAN_HOURS,
+                    help="longest first-to-last time a topic may cover")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     from backend.app.db import make_session
 
     with make_session() as s:
-        out = cluster(s, args.threshold, args.min_size, args.merge_threshold, args.dry_run)
+        out = cluster(s, args.threshold, args.min_size, args.merge_threshold, args.dry_run, args.max_span_hours)
     sizes = out.pop("sizes")
     out.pop("clusters", None)
     print(out, f"largest={sizes[:10]}")

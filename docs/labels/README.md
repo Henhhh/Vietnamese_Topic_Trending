@@ -4,7 +4,7 @@ Used for P4-4 and P4-6 (are topics wrongly merged or split?) and to pick the cos
 
 ## What to do
 
-1. Open `pairs_to_label.xlsx` in Excel (the same pairs laid out for reading: label and note next to the pair number, titles and descriptions side by side, `label` has a 1 / 0 / u drop-down; made by `python -m backend.experiments.pairs_to_xlsx`). It replaces the old `pairs_to_label.csv`. To rebuild it, run `python -m backend.experiments.make_label_pairs` (fixed seed, same pairs, writes the CSV again) and then `pairs_to_xlsx` (it refuses to overwrite an existing sheet). Do **not** open `pairs_key.csv` until you have finished: it shows what the system decided.
+1. Open `pairs_to_label.xlsx` in Excel (the same pairs laid out for reading: label and note next to the pair number, titles and descriptions side by side, `label` has a 1 / 0 / u drop-down; made by `python -m backend.experiments.pairs_to_xlsx`). It replaces the old `pairs_to_label.csv`. Do not rebuild the pairs: `make_label_pairs` reads the topics now in the database, which were regrouped on 9 December 2026, so it would draw different ones (the original CSV is in git history). Do **not** open `pairs_key.csv` until you have finished: it shows what the system decided.
 2. For each pair, read the two titles (and descriptions if the title is not enough). Fill the `label` column:
 
 | Label | Meaning | Example |
@@ -15,7 +15,7 @@ Used for P4-4 and P4-6 (are topics wrongly merged or split?) and to pick the cos
 
 3. Use `note` for anything odd. Do not open the article links unless you must: the system only sees the title and RSS description, so judge from those.
 
-For agreement between raters (Cohen's kappa), a second person labels a copy of the file (`pairs_to_label_rater2.csv`) without looking at the first person's answers.
+For agreement between raters (Cohen's kappa), a second person labels a copy of the file (`pairs_to_label_rater2.xlsx`) without looking at the first person's answers.
 
 ## How the pairs were chosen
 
@@ -28,3 +28,28 @@ For agreement between raters (Cohen's kappa), a second person labels a copy of t
 | `random` | 80 | Random pairs in different topics: easy "different event" cases |
 
 Report precision and recall **per stratum**; the strata are not equally common in the real data, so one pooled number would mislead. The labels of 1 = same event are the ground truth for the clustering; the key file (`pairs_key.csv`) is used only after labelling.
+
+## Results (9 December 2026)
+
+One rater for all three sets. Pair 5 of the 300 and pair 43 of the 50 were discussed with an AI assistant, and the rater saw that assistant's view of pairs 1-9 of the 300.
+
+| Set | Pairs | Same event | What it says |
+|---|---|---|---|
+| `pairs_to_label.xlsx`, `merged` stratum | 100 | 73 | pairs grouped by 0.45 / 0.6 (at most 3 per topic, so big topics count little) |
+| `pairs_to_label.xlsx`, `split` stratum | 120 | 70 | pairs that setting kept apart |
+| `pairs_to_label.xlsx`, `random` stratum | 80 | 0 | easy negatives |
+| `precision_pairs.xlsx`, 0.45 / 0.6 | 50 (1 `u`) | 24 | **49%** pairwise precision (95% CI 36-63%) |
+| `precision_pairs.xlsx`, 0.30 / 0.55 | 50 (1 `u`) | 21 | 43% (30-57%) |
+| `window_pairs.xlsx`, 0.30 / 0.55, topic at most 48 h | 50 | 34 | **68%** (54-79%) |
+
+What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_results.csv), `sweep_thresholds.py`) and two time rules ([window_results.csv](window_results.csv), `try_time_window.py`). Closing a topic that goes quiet barely helps, because long stories publish every few hours; capping how long a topic can run does.
+
+**Adopted:** join 0.30, merge 0.55, a topic covers at most 48 hours (`backend/pipeline/clustering/pipeline.py`). The database was regrouped on 9 December 2026; the largest topic went from 204 articles to 60.
+
+**Limits to state in the report**
+
+- 68% against 49% is a difference near the edge of significance (p about 0.055), on 50 pairs, and the setting was chosen after looking at several.
+- About a third of same-topic pairs are still different events.
+- Recall was only measured on pairs sampled from the old grouping, so it is not reliable.
+- A story longer than 48 hours becomes several topics. Growth for the 7-day range is mostly "Chưa đủ dữ liệu", because no topic lives long enough to have a previous week.
+- The error rate the team accepts (P4-4) has not been set.

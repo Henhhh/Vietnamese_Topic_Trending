@@ -21,13 +21,14 @@ from pathlib import Path
 from openpyxl import load_workbook
 
 from backend.pipeline.clustering.algorithms import merge_close, single_pass
-from backend.pipeline.clustering.pipeline import MERGE_THRESHOLD, THRESHOLD, vectorise
+from backend.pipeline.clustering.pipeline import vectorise
 from backend.pipeline.nlp.pipeline import preprocess
 
 SAMPLE = Path("docs/samples/sample-articles_2026-11-21_2026-11-28.csv")
 LABELS = Path("docs/labels/pairs_to_label.xlsx")
 KEY = Path("docs/labels/pairs_key.csv")
 OUT = Path("docs/labels/sweep_results.csv")
+THRESHOLD, MERGE_THRESHOLD = 0.45, 0.60  # the setting the 300 pairs were sampled from (no time limit)
 JOIN = [0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55]
 MERGE = [0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.70]
 
