@@ -49,7 +49,7 @@ report = Collector(store=store).collect_once()   # report.articles = articles fi
 all_articles = store.get_articles()              # every stored article
 ```
 
-Each `Article` has `source_code`, `source_name`, `category_codes`, `feed_ids`, `url` (normalized), `title`, `published_at` (UTC ISO or `None`), `description` (plain text), `first_seen_at` and `last_seen_at`. `report.status` is `completed`, `partial` (some feeds failed) or `failed`. `run_forever` keeps polling if one poll raises (for example a locked database) and passes the error to `on_error`. The exact hand-over format to the orchestration step is still to be agreed with Hồng Anh.
+Each `Article` has `source_code`, `source_name`, `category_codes`, `feed_ids`, `url` (normalized), `title`, `published_at` (UTC ISO or `None`), `description` (plain text), `first_seen_at` and `last_seen_at`. `report.status` is `completed`, `partial` (some feeds failed) or `failed`. `run_forever` keeps polling if one poll raises (for example a locked database) and passes the error to `on_error`. The orchestration step (`python -m backend.pipeline.run --collector-db <file>`) does not call this: it copies the SQLite file and imports the articles and poll results into PostgreSQL ([backend/README.md](../backend/README.md)), so the stored tables are the hand-over format.
 
 ## Add a feed
 
