@@ -53,10 +53,10 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P4-2 | Baseline: TF-IDF + cosine similarity + clustering | W3 | W3 | P3-2 | ✅ |
 | P4-3 | Keep `topic_id` stable across runs (the URL scheme depends on it) | W3 | W4 | P4-2 | ✅ |
 | P4-4 | Hand-check clustering on title + description after the trial; set the error-rate threshold | W2 | W3 | P2-5 | 🟡 |
-| P4-5 | Return clusters and representative articles | W4 | W4 | P4-3 | 🟡 |
+| P4-5 | Return clusters and representative articles | W4 | W4 | P4-3 | ✅ |
 | P4-6 | Check wrongly merged and wrongly split events | W5 | W5 | P4-5 | ✅ |
 | P4-7 | Optional: try an embedding model and compare with the baseline | W5 | W6 | P4-6 | ⬜ |
-| P4-8 | Handover: clustering module and evaluation results | W7 | W7 | P4-6 | ⬜ |
+| P4-8 | Handover: clustering module and evaluation results | W7 | W7 | P4-6 | ✅ |
 
 ## Tuệ Anh — Trend analysis
 
