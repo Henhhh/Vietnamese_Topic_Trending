@@ -1,4 +1,4 @@
-# Backend (P6-3 to P6-5)
+# Backend (P6-3 to P6-8)
 
 PostgreSQL schema v1 ([docs/SCHEMA_REVIEW.md](../docs/SCHEMA_REVIEW.md)), SQLAlchemy models, Alembic migration, the import from the collector, and the REST API the frontend reads.
 
@@ -6,38 +6,58 @@ All commands run **from the repository root**.
 
 ## Set up
 
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r backend/requirements.txt
-docker compose -f backend/docker-compose.yml up -d
+Commands are PowerShell. Use Python 3.12: the NLP step needs underthesea, which has no install for 3.14.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r backend\requirements.txt underthesea scikit-learn openpyxl
 ```
 
-The default `DATABASE_URL` is `postgresql+psycopg://topic:topic@localhost:5432/topic` (matches the compose file). Set the variable to use another database.
+`openpyxl` is only needed for the labelling and experiment scripts in `backend/experiments/`.
 
-```bash
-export PYTHONPATH=.
-alembic -c backend/alembic.ini upgrade head     # creates the 13 tables and the unaccent extension
-python -m backend.app.seed                      # 4 sources, 5 categories, 20 feeds
-python -m backend.app.import_collector collector/data/<file>.sqlite3
+**PostgreSQL**, either of the two. The default `DATABASE_URL` is `postgresql+psycopg://topic:topic@localhost:5432/topic`; set the variable to use another database. The password `topic` is for local development only.
+
+With Docker (reachable from this computer only):
+
+```powershell
+docker compose -f backend\docker-compose.yml up -d
 ```
 
-Seed and import can be run again without creating duplicates.
+With PostgreSQL installed on Windows, once, as the `postgres` superuser (`psql -U postgres`):
+
+```sql
+CREATE ROLE topic LOGIN PASSWORD 'topic' CREATEDB;
+CREATE DATABASE topic OWNER topic;
+CREATE DATABASE topic_test OWNER topic;   -- only for the tests
+```
+
+Then create the tables, the reference rows and import the collector's articles:
+
+```powershell
+$env:PYTHONPATH = "."
+alembic -c backend\alembic.ini upgrade head     # creates the 13 tables and the unaccent extension
+python -m backend.app.seed                      # 4 sources, 5 categories, 20 feeds; needed before any import
+python -m backend.app.import_collector <copy of the collector .sqlite3>
+```
+
+Seed and import can be run again without creating duplicates. Copy the collector file first, because the collector writes to it all the time (the pipeline below makes its own copy).
 
 ## Run the processing pipeline
 
-After the migration and the seed, one command imports the collector's articles and runs every step (about 40 seconds for 8,700 articles). It needs `pip install underthesea scikit-learn` on Python 3.12 or older:
+After the migration and the seed, one command imports the collector's articles and runs every step (about a minute for 10,000 articles):
 
-```bash
+```powershell
 python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3
 ```
 
-To repeat it (a run every 15 minutes, the collector's own pace), keep this running in a terminal next to the collector: `python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3 --every 15`. Run one instance only. A failed run is printed and the loop goes on; Ctrl+C stops it and marks the run in progress as failed. A run takes about a minute for 8,700 articles and grows with the data. Closing the terminal or letting the PC sleep stops it, like the collector.
+To repeat it (a run every 15 minutes, the collector's own pace), keep this running in a terminal next to the collector: `python -m backend.pipeline.run --collector-db collector/data/collector.sqlite3 --every 15`. Run one instance only. A failed run is printed and the loop goes on; Ctrl+C stops it and marks the run in progress as failed. A run grows slower as the data grows. Closing the terminal or letting the PC sleep stops it, like the collector.
 
-It reads a copy of the collector file, so the collector can keep running. Each run adds a `runs` row with the steps `collect`, `nlp`, `cluster`, `score`; the API shows it once it is `completed` (every feed read) or `partial` (some feed failed). If a step raises, the run is `failed` and the dashboard keeps the previous data. Without `--collector-db` it processes what is already in the database. Single steps: `python -m backend.pipeline.nlp.pipeline --db`, `python -m backend.pipeline.clustering.pipeline --db`, `python -m backend.pipeline.trends.pipeline --db`; see [NLP_HANDOVER.md](../docs/NLP_HANDOVER.md).
+It reads a copy of the collector file, so the collector can keep running. Each run adds a `runs` row with the steps `collect`, `nlp`, `cluster`, `score`; the API shows it once it is `completed` (every feed read) or `partial` (some feed failed). If a step raises, the run is `failed` and the dashboard keeps the previous data. Without `--collector-db` it processes what is already in the database. Single steps: `python -m backend.pipeline.nlp.pipeline --db`, `python -m backend.pipeline.clustering.pipeline --db`, `python -m backend.pipeline.trends.pipeline --db`; see the handovers of [NLP](../docs/NLP_HANDOVER.md), [clustering](../docs/CLUSTERING_HANDOVER.md) and [trends](../docs/TRENDS_HANDOVER.md).
 
 ## Run the API
 
-```bash
+```powershell
 uvicorn backend.app.main:app --reload      # http://localhost:8000, interactive docs at /docs
 ```
 
@@ -53,9 +73,9 @@ Full reference: [docs/API.md](../docs/API.md). What Hồng Anh, Giang, Vinh, Tu�
 How the numbers are worked out:
 
 - Everything counts back from `data_as_of` of the latest `completed` or `partial` run **that has topic scores**. A run that only collected articles, or one still `running`, never replaces it in the rankings; `/api/status` still lists them.
-- Counts are read from `articles` and `topic_articles`; the `topic_hourly_counts` table is not used.
+- Counts are read from `articles` and `topic_articles`. `topic_hourly_counts` (articles per topic, source and hour) is rebuilt by the clustering step as a stored time series; the API does not read it.
 - Overview ranks the topics that have a score in that latest run and at least one article in the range.
-- `growth_pct` is `null` when the topic is `new` or the baseline period has fewer than `MIN_BASELINE` articles (`backend/app/config.py`, currently 5, a placeholder until Tuệ Anh sets it).
+- `growth_pct` is `null` when the topic is `new` or the baseline period has fewer than `MIN_BASELINE` articles (`backend/app/config.py`, currently 3).
 - A topic without a score row at all returns `status: null` and `score: null` in Topic Detail.
 - CORS allows `http://localhost:5173`; set `ALLOWED_ORIGINS` (comma-separated) for other origins.
 
@@ -75,14 +95,23 @@ Edit `backend/app/models.py`, then `alembic -c backend/alembic.ini revision --au
 
 ## Tests
 
-They wipe the database they use, so give them a throwaway one:
+They wipe the database they use, so give them a throwaway one (never `topic`):
 
-```bash
-TEST_DATABASE_URL=postgresql+psycopg://topic:topic@localhost:5432/topic_test pytest backend
+```powershell
+$env:TEST_DATABASE_URL = "postgresql+psycopg://topic:topic@localhost:5432/topic_test"
+pytest backend
 ```
 
-Without `TEST_DATABASE_URL` the tests are skipped.
+Without `TEST_DATABASE_URL` the database tests are skipped. With Docker, create `topic_test` once: `docker compose -f backend\docker-compose.yml exec db createdb -U topic topic_test`.
 
-## Not done yet
+## Back up and restore
 
-`topics`, `topic_articles`, `topic_scores` and `article_keywords` stay empty until the NLP, clustering and scoring steps (Giang, Vinh and Tuệ Anh) write to them, so on real data the topic endpoints return an empty list until then. The API is tested on a small hand-built dataset (`backend/tests/test_api.py`).
+With PostgreSQL installed on Windows, `pg_dump` and `pg_restore` are not on the PATH; call them from `C:/Program Files/PostgreSQL/<version>/bin/`.
+
+```powershell
+pg_dump -U topic -h localhost -Fc -f topic.dump topic
+```
+
+```powershell
+pg_restore -U topic -h localhost -d topic --clean --if-exists topic.dump
+```

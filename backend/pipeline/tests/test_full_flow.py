@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 
 from backend.app.db import get_session, make_session
 from backend.app.main import app
-from backend.app.models import Article, ArticleKeyword, Run, Topic, TopicArticle, TopicScore
+from backend.app.models import Article, ArticleKeyword, Run, Topic, TopicArticle, TopicHourlyCount, TopicScore
 from backend.pipeline.run import default_steps, run_pipeline
 from backend.tests.conftest import URL, schema, session  # noqa: F401  (fixtures)
 from collector.config import FEEDS
@@ -110,6 +110,8 @@ def test_the_flow_survives_a_failed_feed_and_recovers(session, tmp_path):
         assert session.scalar(select(func.count()).select_from(Topic)) == 2
         late = session.scalar(select(Article.article_id).where(Article.title == GOLD_LATE[1][0]))
         assert session.scalar(select(TopicArticle.topic_id).where(TopicArticle.article_id == late)) == gold.topic_id
+        counted = select(func.sum(TopicHourlyCount.article_count)).where(TopicHourlyCount.topic_id == gold.topic_id)
+        assert session.scalar(counted) == 5  # rebuilt every run, not added to
         assert client.get("/api/status").json()["warnings"] == []
         assert client.get(f"/api/topics/{gold.topic_id}").status_code == 200  # the link kept working
     finally:

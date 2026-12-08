@@ -1,6 +1,8 @@
 """Import from the collector into PostgreSQL (see conftest.py for the database it needs)."""
 from __future__ import annotations
 
+from datetime import datetime
+
 import pytest
 from sqlalchemy import func, select, text
 
@@ -62,7 +64,8 @@ def test_import_articles_and_runs(session, collector_db):
     )
     assert dated.effective_at == dated.published_at
     assert undated.published_at is None and undated.effective_at == undated.first_seen_at
-    assert dated.published_at.utcoffset().total_seconds() == 0  # offset kept, not stripped
+    # The offset is kept, not stripped: the same instant whatever time zone the database server uses.
+    assert dated.published_at == datetime.fromisoformat("2026-11-21T04:55:56+00:00")
 
     run = session.scalars(select(Run)).one()
     assert (run.status, run.failed_feed_count, run.duplicate_count) == ("partial", 1, 3)

@@ -36,7 +36,7 @@ Reviewed: [api-samples](api-samples/) (3 JSON files), [UI_STRUCTURE.md](UI_STRUC
 
 ## 3. Database v1 (PostgreSQL)
 
-Scale check: the 7-day trial gave about 2,400 articles in the sample, around 340 per day. Plain indexes are enough. The hourly table exists to meet Hoàng's task ("article counts per hour") and to give stable growth baselines, not because queries would be slow.
+Scale check (updated 9 December 2026): the 7-day trial gave 4,833 articles, around 690 per day, and the database held about 10,300 after 18 days. Plain indexes are enough. The hourly table exists to meet Hoàng's task ("article counts per hour") and to give stable growth baselines, not because queries would be slow.
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS unaccent;
@@ -144,7 +144,7 @@ CREATE TABLE topic_hourly_counts (  -- filled each run; supports range + source 
 Notes:
 
 - Rankings and Topic Detail read the latest run whose status is `completed` or `partial` and that has rows in `topic_scores`, so a collect-only run never empties the dashboard. A run still `running` is shown in `/api/status` only (UI decision 4).
-- `topic_hourly_counts` is not used by the API: counts are taken from `topic_articles` joined to `articles` (about 340 articles a day, so no pre-aggregation is needed). The table can be dropped in a later migration if nobody needs it.
+- `topic_hourly_counts` is rebuilt by the clustering step on every run (P6-3), as a stored time series. The API does not read it: counts are taken from `topic_articles` joined to `articles`, which is fast enough at this size.
 - `feeds.last_fetched_at` in the API = the latest `feed_run_results.fetched_at` of that feed where `status = 'ok'`.
 - The summary's `feeds_ok` / `feeds_error` / `feeds_no_data` come from the latest completed run's `feed_run_results`; a feed with no row is `no_data`.
 - `topics` that cool down are kept, so old links still open. A topic merged into another one is deleted from `topics` and returns 404 (as agreed).

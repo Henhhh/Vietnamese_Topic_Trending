@@ -1,4 +1,5 @@
-"""Main method for topic detection: TF-IDF + single-pass cosine; writes topics and topic_articles.
+"""Main method for topic detection: TF-IDF + single-pass cosine; writes topics, topic_articles and
+topic_hourly_counts.
 
     python -m backend.pipeline.clustering.pipeline --db --dry-run     # print cluster sizes, write nothing
     python -m backend.pipeline.clustering.pipeline --db               # write topics, topic_articles
@@ -18,7 +19,7 @@ from datetime import datetime, timezone
 import numpy as np
 from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sqlalchemy import delete, select, update
+from sqlalchemy import delete, func, insert, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.models import Article, Topic, TopicArticle, TopicHourlyCount, TopicScore
@@ -44,6 +45,18 @@ def representative(matrix: csr_matrix, rows: list[int]) -> int:
     sub = matrix[rows]
     centre = np.asarray(sub.sum(axis=0)).ravel()
     return rows[int(np.argmax(sub @ centre))]
+
+
+def count_by_hour(session: Session) -> None:
+    """Rebuild topic_hourly_counts: articles per topic, source and clock hour (P6-3)."""
+    hour = func.date_trunc("hour", Article.effective_at)  # Vietnam is a whole number of hours from UTC
+    session.execute(delete(TopicHourlyCount))
+    session.execute(insert(TopicHourlyCount).from_select(
+        ["topic_id", "hour_start", "source_code", "article_count"],
+        select(TopicArticle.topic_id, hour, Article.source_code, func.count())
+        .join(Article, Article.article_id == TopicArticle.article_id)
+        .group_by(TopicArticle.topic_id, hour, Article.source_code),
+    ))
 
 
 def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_SIZE,
@@ -126,6 +139,8 @@ def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_
             topic.updated_at = now
         session.add_all(TopicArticle(article_id=articles[i].article_id, topic_id=topic_id)
                         for i in rows if i not in assigned)
+    session.flush()
+    count_by_hour(session)
     session.commit()
     return stats
 
