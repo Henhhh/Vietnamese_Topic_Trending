@@ -41,10 +41,13 @@ COLUMNS = [
 
 
 def build() -> None:
-    if XLSX.exists():
-        raise SystemExit(f"{XLSX} exists: delete it first if you really want to start the labelling over.")
     with CSV.open(encoding="utf-8-sig", newline="") as f:
-        rows = list(csv.DictReader(f))
+        write_sheet(list(csv.DictReader(f)), XLSX)
+
+
+def write_sheet(rows: list[dict], path: Path) -> None:
+    if path.exists():
+        raise SystemExit(f"{path} exists: delete it first if you really want to start the labelling over.")
     wb = Workbook()
     ws = wb.active
     ws.title = "pairs_to_label"
@@ -75,8 +78,8 @@ def build() -> None:
     ws.add_data_validation(check)
     check.add(f"B2:B{len(rows) + 1}")
     ws.sheet_view.zoomScale = 100
-    wb.save(XLSX)
-    print(f"{len(rows)} pairs -> {XLSX}")
+    wb.save(path)
+    print(f"{len(rows)} pairs -> {path}")
 
 
 def progress() -> None:
