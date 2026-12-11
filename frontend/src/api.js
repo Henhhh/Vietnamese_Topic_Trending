@@ -17,6 +17,7 @@ export class ApiError extends Error {
   }
 }
 
+// GET a path with the non-empty params; errors become an ApiError (status 0 when the server is unreachable).
 async function request(path, params = {}) {
   const query = new URLSearchParams()
   for (const [key, value] of Object.entries(params)) {
@@ -40,6 +41,7 @@ async function request(path, params = {}) {
   }
 }
 
+// The URL of one topic, with the id escaped.
 const topicPath = (topicId) => `/api/topics/${encodeURIComponent(String(topicId))}`
 
 // GET /api/topics

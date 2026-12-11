@@ -10,6 +10,7 @@ from sklearn.preprocessing import normalize
 
 
 def _row(matrix: csr_matrix, i: int) -> dict[int, float]:
+    """One matrix row as {term index: weight}."""
     start, end = matrix.indptr[i], matrix.indptr[i + 1]
     return dict(zip(matrix.indices[start:end].tolist(), matrix.data[start:end].tolist()))
 
@@ -18,14 +19,17 @@ class _Centroids:
     """Cluster sums kept as an inverted index, so an article is only compared with clusters sharing a term."""
 
     def __init__(self) -> None:
+        """Empty set of cluster centres."""
         self.postings: dict[int, dict[int, float]] = defaultdict(dict)  # term -> {cluster: summed weight}
         self.norm2: list[float] = []
 
     def new_cluster(self) -> int:
+        """Start an empty cluster and return its number."""
         self.norm2.append(0.0)
         return len(self.norm2) - 1
 
     def dots(self, vec: dict[int, float]) -> dict[int, float]:
+        """Dot product of a vector with every cluster centre that shares a term with it."""
         dots: dict[int, float] = defaultdict(float)
         for term, w in vec.items():
             for c, s in self.postings.get(term, {}).items():
@@ -33,16 +37,19 @@ class _Centroids:
         return dots
 
     def add(self, c: int, vec: dict[int, float], dot: float) -> None:
+        """Add a vector to a cluster; `dot` is its dot product with the centre before adding."""
         self.norm2[c] += 2 * dot + sum(w * w for w in vec.values())
         for term, w in vec.items():
             self.postings[term][c] = self.postings[term].get(c, 0.0) + w
 
 
 def _span(rows: list[int], times: list[float]) -> tuple[float, float]:
+    """First and last time of the given rows."""
     return min(times[r] for r in rows), max(times[r] for r in rows)
 
 
 def _joined(a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
+    """The first and last time of two time spans taken together."""
     return min(a[0], b[0]), max(a[1], b[1])
 
 
@@ -68,6 +75,7 @@ def merge_close(
     parent = {t: t for t in ids}
 
     def find(t: int) -> int:
+        """The topic a topic has been merged into (union-find with path halving)."""
         while parent[t] != t:
             parent[t] = parent[parent[t]]
             t = parent[t]

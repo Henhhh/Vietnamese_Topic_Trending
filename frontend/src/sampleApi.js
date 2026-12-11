@@ -22,11 +22,14 @@ const HOUR = 3600_000
 const VN_OFFSET = 7 * HOUR
 const BUCKET = { '6h': '1h', '24h': '2h', '7d': '1d' }
 
+// Sum of an array of numbers.
 const sum = (arr) => arr.reduce((a, b) => a + b, 0)
+// Milliseconds as an ISO string in Vietnam time.
 const toIso = (ms) => new Date(ms + VN_OFFSET).toISOString().slice(0, 19) + '+07:00'
 // Round a Vietnam-clock time down to a multiple of `size`, returned as a real timestamp.
 const floorVn = (ms, size) => ms + VN_OFFSET - ((ms + VN_OFFSET) % size) - VN_OFFSET
 
+// Lower case without accents, for searching.
 const normalize = (s) =>
   s
     .normalize('NFD')
@@ -82,6 +85,7 @@ function sourcesOf(topic) {
   return Array.from({ length: topic.source_count }, (_, i) => codes[(start + i) % codes.length])
 }
 
+// The topic with its counts scaled to the range.
 function applyRange(topic, range) {
   const counts = buildSeries(topic.sparkline, topic.growth_pct, overviewSample.data_as_of, range).map((p) => p.count)
   return { ...topic, article_count: sum(counts), sparkline: counts }
@@ -110,6 +114,7 @@ export async function getTopics({ range = '24h', source = '', sort = 'score', q 
   }
 }
 
+// Throw a 404 unless this is the one topic the sample has.
 function assertTopic(topicId) {
   if (String(detailSample.topic.topic_id) !== String(topicId)) throw new ApiError(404, 'Không tìm thấy chủ đề')
 }

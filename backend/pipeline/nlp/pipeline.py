@@ -25,6 +25,7 @@ TITLE_WEIGHT = 3  # title tokens count this many times, so topic words beat rare
 
 
 def _content_tokens(text: str) -> list[str]:
+    """Clean, segment and drop stopwords, one-character and non-word tokens."""
     tokens = tokenize(clean(text))
     return [t for t in remove_stopwords(tokens) if len(t) > 1 and any(c.isalpha() for c in t)]
 
@@ -56,6 +57,7 @@ def run(session: Session, k: int = 5) -> int:
 
 
 def _read_csv(path: str) -> list[dict]:
+    """Rows of a CSV file as dicts."""
     with open(path, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 

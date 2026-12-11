@@ -68,6 +68,7 @@ def f1(outcomes: list[tuple[int, int]]) -> tuple[float, float, float]:
 
 
 def main() -> None:
+    """Try every join and merge threshold on the labelled pairs and write the results."""
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
     articles.sort(key=lambda a: datetime.fromisoformat(a["published_at"] or a["first_seen_at"]))
     matrix = vectorise([preprocess(a["title"], a["description"]) for a in articles])

@@ -13,12 +13,14 @@ class SQLiteStore:
     """Local article and poll-metric store; does not depend on the backend schema."""
 
     def __init__(self, database_path: str | Path) -> None:
+        """Open (and create if needed) the SQLite file and its tables."""
         self.database_path = Path(database_path)
         self.database_path.parent.mkdir(parents=True, exist_ok=True)
         self._initialize()
 
     @contextmanager
     def _connect(self) -> Iterator[sqlite3.Connection]:
+        """A connection that commits on success and closes afterwards."""
         connection = sqlite3.connect(self.database_path, timeout=30)
         connection.row_factory = sqlite3.Row
         try:
@@ -28,6 +30,7 @@ class SQLiteStore:
             connection.close()
 
     def _initialize(self) -> None:
+        """Create the tables and indexes if they do not exist."""
         with self._connect() as connection:
             connection.executescript(
                 """
@@ -147,6 +150,7 @@ class SQLiteStore:
         return inserted
 
     def save_poll(self, report: PollReport) -> None:
+        """Store a poll and the metrics of each feed in it."""
         with self._connect() as connection:
             cursor = connection.execute(
                 """INSERT INTO polls (
@@ -199,6 +203,7 @@ class SQLiteStore:
             )
 
     def get_articles(self) -> list[Article]:
+        """All stored articles, oldest first seen first."""
         with self._connect() as connection:
             rows = connection.execute(
                 "SELECT * FROM articles ORDER BY first_seen_at, source_code, url"
@@ -220,6 +225,7 @@ class SQLiteStore:
         ]
 
     def get_feed_metrics(self) -> list[dict[str, object]]:
+        """The metrics of every feed in every poll."""
         with self._connect() as connection:
             rows = connection.execute(
                 """SELECT feed_id, polled_at, parsed_article_count, rss_item_count, new_article_count,

@@ -8,12 +8,14 @@ import { STEP_NAME, formatDateTime, formatDay, formatNumber, formatTime, label }
 
 const STEP_ICON = { collect: 'database', nlp: 'file', cluster: 'grid', score: 'trend' }
 
+// When a pipeline step ran: its start and end, or only the start while it runs.
 function stepTime(step) {
   if (step.finished_at) return `${formatTime(step.started_at)}–${formatTime(step.finished_at)}`
   if (step.started_at) return `Bắt đầu lúc ${formatTime(step.started_at)}`
   return '—'
 }
 
+// One line about a run: new and duplicate articles, failed feeds, or the error.
 function runSummary(run) {
   if (run.status === 'failed') return run.error_message ?? 'Lần chạy thất bại'
   const parts = [`${formatNumber(run.new_article_count)} bài mới`, `${formatNumber(run.duplicate_count)} bài trùng`]
@@ -24,6 +26,7 @@ function runSummary(run) {
 // "08:15–08:28" for a finished run.
 const runSpan = (run) => `${formatTime(run.started_at)}–${formatTime(run.finished_at)}`
 
+// One step of the latest run with its status and time.
 function PipelineStep({ step }) {
   const done = step.status === 'completed'
   const cls = `pipeline-step${done ? ' done' : ''}${step.status === 'running' ? ' active' : ''}`
@@ -42,6 +45,7 @@ function PipelineStep({ step }) {
   )
 }
 
+// The System Status page: feed health and the pipeline runs.
 export default function StatusPage() {
   const [state, setState] = useState({ status: 'loading', data: null })
   const [attempt, setAttempt] = useState(0)

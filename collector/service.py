@@ -18,6 +18,7 @@ MAX_FEED_BYTES = 5 * 1024 * 1024
 
 
 def fetch_feed(feed: FeedSpec, timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS) -> bytes:
+    """Download the raw bytes of a feed URL."""
     request = Request(
         feed.url,
         headers={
@@ -33,16 +34,19 @@ def fetch_feed(feed: FeedSpec, timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS) -
 
 
 def _as_utc(value: datetime) -> datetime:
+    """A datetime in UTC (naive ones are taken as UTC)."""
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc)
 
 
 def _utc_iso(value: datetime) -> str:
+    """A UTC ISO string of a datetime."""
     return _as_utc(value).isoformat()
 
 
 def _title_fingerprint(title: str) -> str:
+    """A title without accents or punctuation, for spotting the same story across sources."""
     decomposed = unicodedata.normalize("NFD", title.casefold().replace("đ", "d"))
     without_marks = "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
     return re.sub(r"[^a-z0-9]+", " ", without_marks).strip()
@@ -50,6 +54,7 @@ def _title_fingerprint(title: str) -> str:
 
 @dataclass
 class _MetricBuilder:
+    """A feed's metric while a poll is running; frozen into a FeedPollMetric at the end."""
     feed_id: int
     polled_at: str
     parsed_article_count: int = 0
@@ -68,10 +73,12 @@ class _MetricBuilder:
     empty_description_count: int = 0
 
     def freeze(self) -> FeedPollMetric:
+        """The finished, read-only metric."""
         return FeedPollMetric(**self.__dict__)
 
 
 class Collector:
+    """Reads every feed, removes duplicates and stores the articles and the poll result."""
     def __init__(
         self,
         feeds: tuple[FeedSpec, ...] | list[FeedSpec] = FEEDS,
@@ -80,6 +87,7 @@ class Collector:
         clock=lambda: datetime.now(timezone.utc),
         timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS,
     ) -> None:
+        """Set the feeds, store, fetch function, clock and timeout; the feed IDs must be unique."""
         if not feeds:
             raise ValueError("At least one RSS feed must be configured")
         feed_ids = [feed.feed_id for feed in feeds]
@@ -92,6 +100,7 @@ class Collector:
         self.timeout_seconds = timeout_seconds
 
     def collect_once(self) -> PollReport:
+        """Poll every feed once; a failing feed is recorded and the others go on."""
         started = _as_utc(self.clock())
         started_at = started.isoformat()
         builders = {feed.feed_id: _MetricBuilder(feed_id=feed.feed_id, polled_at=started_at) for feed in self.feeds}

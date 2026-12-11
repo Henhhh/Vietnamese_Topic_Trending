@@ -37,6 +37,7 @@ SEED = 7
 
 
 def main() -> None:
+    """Draw the 300 pairs (merged, split, random) and write the CSV and key."""
     rng = random.Random(SEED)
     with make_session() as s:
         articles = s.execute(select(Article).order_by(Article.effective_at, Article.article_id)).scalars().all()

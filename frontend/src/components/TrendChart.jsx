@@ -1,6 +1,7 @@
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { formatAxisLabel, formatDateTime, formatNumber } from '../labels'
 
+// The tooltip of the chart: time and article count of the hovered point.
 function ChartTip({ active, payload }) {
   if (!active || !payload?.length) return null
   const p = payload[0].payload

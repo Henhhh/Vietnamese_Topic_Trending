@@ -47,6 +47,7 @@ SETTINGS = [
 
 
 def wilson(good: int, n: int) -> tuple[float, float]:
+    """95% Wilson interval of good out of n."""
     if n == 0:
         return 0.0, 0.0
     p, z = good / n, 1.96
@@ -62,11 +63,13 @@ def with_bigrams(docs: list[list[str]]):
 
 
 def pair_count(topic: dict[int, int]) -> int:
+    """Number of same-topic pairs."""
     sizes = Counter(topic.values())
     return sum(n * (n - 1) // 2 for n in sizes.values())
 
 
 def main() -> None:
+    """Estimate precision, pairs kept and recall of each setting and write the results."""
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
     when = lambda a: datetime.fromisoformat(a["published_at"] or a["first_seen_at"])
     articles.sort(key=when)

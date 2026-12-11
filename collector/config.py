@@ -7,6 +7,7 @@ import unicodedata
 
 @dataclass(frozen=True)
 class FeedSpec:
+    """One RSS feed: its source, shared category and URL."""
     feed_id: int
     source_code: str
     source_name: str
@@ -16,6 +17,7 @@ class FeedSpec:
 
 
 def _category_key(value: str) -> str:
+    """A category name without accents or punctuation, lower case, for matching."""
     decomposed = unicodedata.normalize("NFD", value.casefold().replace("đ", "d"))
     without_marks = "".join(char for char in decomposed if unicodedata.category(char) != "Mn")
     return re.sub(r"[^a-z0-9]+", " ", without_marks).strip()
@@ -76,6 +78,7 @@ def _feed(
     category_name: str,
     url: str,
 ) -> FeedSpec:
+    """Build a FeedSpec, mapping the source's category name to the shared category."""
     return FeedSpec(
         feed_id=feed_id,
         source_code=source_code,

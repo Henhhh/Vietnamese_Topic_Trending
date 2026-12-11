@@ -21,6 +21,7 @@ def growth_ratio(count: int, prev: int, min_baseline: int) -> float | None:
 
 
 def status_of(is_new: bool, growth: float | None) -> str:
+    """new, rising, falling or stable from the growth against the previous period."""
     if is_new:
         return "new"
     if growth is None:
@@ -34,6 +35,7 @@ def status_of(is_new: bool, growth: float | None) -> str:
 
 def trend_score(count: int, max_count: int, source_count: int, source_total: int,
                 growth: float | None, is_new: bool) -> float:
+    """The 0-100 score: growth 40%, article count 30%, source count 20%, novelty 10%."""
     parts = {
         "growth": 0.0 if growth is None else min(max(growth, 0.0), GROWTH_CAP) / GROWTH_CAP,
         "count": log1p(count) / log1p(max_count) if max_count else 0.0,

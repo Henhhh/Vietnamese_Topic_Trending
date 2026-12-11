@@ -24,6 +24,7 @@ export default function RelatedArticles({ topicId, range, sources, total, source
     }
   }, [topicId, range, source, attempt])
 
+  // Fetch the next page and add it to the list.
   function loadMore() {
     setLoadingMore(true)
     getTopicArticles(topicId, { range, source, limit: PAGE_SIZE, offset: state.items.length })

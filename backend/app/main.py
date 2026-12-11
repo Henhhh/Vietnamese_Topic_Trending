@@ -16,6 +16,7 @@ app.include_router(router)
 
 
 def error(status_code: int, code: str, message: str) -> JSONResponse:
+    """The JSON error body every failed request returns."""
     return JSONResponse(status_code=status_code, content={"error": {"code": code, "message": message}})
 
 

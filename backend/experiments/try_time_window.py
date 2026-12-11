@@ -94,6 +94,7 @@ def labelled(path: Path, row_of_url: dict[str, int]) -> list[tuple[int, int, int
 
 
 def main() -> None:
+    """Try each time rule on the labelled pairs and write the results."""
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
     when = lambda a: datetime.fromisoformat(a["published_at"] or a["first_seen_at"])
     articles.sort(key=when)

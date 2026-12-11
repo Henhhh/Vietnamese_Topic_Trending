@@ -37,15 +37,18 @@ RANGES = {
 
 
 def iso(value: datetime | None) -> str | None:
+    """An ISO 8601 string in Vietnam time (None stays None)."""
     return value.astimezone(VN).isoformat() if value else None
 
 
 def excerpt(text: str) -> str:
+    """The description cut to EXCERPT_CHARS characters."""
     text = text.strip()
     return text if len(text) <= EXCERPT_CHARS else text[: EXCERPT_CHARS - 1].rstrip() + "…"
 
 
 def round_half_up(value: float) -> int:
+    """Round .5 upwards (Python's round() goes to the even number)."""
     return math.floor(value + 0.5)
 
 
@@ -64,11 +67,13 @@ class Window:
     baseline: str
 
     def bucket_index(self, moment: datetime) -> int | None:
+        """The chart bucket a moment falls in, or None if outside the range."""
         index = (moment - self.starts[0]) // self.step
         return index if 0 <= index < len(self.starts) else None
 
 
 def make_window(range_code: str, as_of: datetime) -> Window:
+    """The chart buckets, the current period and the baseline period of a range, for a data time."""
     count, step, label = RANGES[range_code]
     local = as_of.astimezone(VN)
     if step == timedelta(days=1):
@@ -90,6 +95,7 @@ def make_window(range_code: str, as_of: datetime) -> Window:
 # ------------------------------------------------------------------- reference
 
 def latest_done_run(session: Session) -> Run | None:
+    """The latest completed or partial run that has a data time."""
     return session.scalars(
         select(Run).where(Run.status.in_(DONE), Run.data_as_of.is_not(None)).order_by(Run.started_at.desc()).limit(1)
     ).first()
@@ -112,11 +118,13 @@ def latest_published_run(session: Session) -> Run | None:
 
 
 def list_sources(session: Session) -> list[Source]:
+    """All sources, in the order of their first feed."""
     first_feed = select(func.min(Feed.feed_id)).where(Feed.source_code == Source.code).scalar_subquery()
     return list(session.scalars(select(Source).order_by(first_feed, Source.code)))
 
 
 def source_dict(source: Source) -> dict:
+    """A source as the API shows it."""
     return {"code": source.code, "name": source.name}
 
 
@@ -124,6 +132,7 @@ def source_dict(source: Source) -> dict:
 
 @dataclass
 class Stats:
+    """Article counts of one topic or keyword: per bucket, in the period, in the baseline, and its sources."""
     buckets: list[int]
     count: int = 0
     prev: int = 0
@@ -131,6 +140,7 @@ class Stats:
 
 
 def load_stats(session: Session, window: Window, source: str | None, topic_ids: list[int] | None) -> dict[int, Stats]:
+    """Count each topic's articles per bucket, in the period and in the baseline period."""
     lo = min(window.starts[0], window.prev_start)
     stmt = (
         select(TopicArticle.topic_id, Article.effective_at, Article.source_code)
@@ -156,12 +166,14 @@ def load_stats(session: Session, window: Window, source: str | None, topic_ids: 
 
 
 def growth_pct(stats: Stats, status: str | None) -> int | None:
+    """Percent change against the baseline; None for a new topic or a baseline under MIN_BASELINE."""
     if status == "new" or stats.prev < MIN_BASELINE:
         return None
     return round_half_up((stats.count - stats.prev) * 100 / stats.prev)
 
 
 def like_pattern(text: str) -> str:
+    """A LIKE pattern that matches the text as a substring, with %, _ and backslash taken literally."""
     escaped = text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     return f"%{escaped}%"
 
@@ -169,6 +181,7 @@ def like_pattern(text: str) -> str:
 # --------------------------------------------------------------------- overview
 
 def overview(session: Session, range_code: str, source: str | None, sort: str, q: str | None, limit: int, offset: int) -> dict:
+    """The Overview page: summary numbers and the ranked, filtered, paged topics."""
     sources = [source_dict(s) for s in list_sources(session)]
     run = latest_published_run(session)
     base = {"data_as_of": None, "range": range_code, "sources": sources, "total": 0, "limit": limit, "offset": offset, "topics": []}
@@ -303,10 +316,12 @@ def keyword_trends(session: Session, range_code: str, source: str | None, sort: 
 # ------------------------------------------------------------------ topic detail
 
 def get_topic(session: Session, topic_id: int) -> Topic | None:
+    """One topic by id, or None."""
     return session.get(Topic, topic_id)
 
 
 def _article_item(article: Article, sources: dict[str, Source]) -> dict:
+    """An article as the API shows it."""
     return {
         "url": article.url,
         "title": article.title,
@@ -318,6 +333,7 @@ def _article_item(article: Article, sources: dict[str, Source]) -> dict:
 
 
 def topic_articles(session: Session, topic_id: int, range_code: str, source: str | None, limit: int, offset: int, as_of: datetime) -> dict:
+    """A page of a topic's articles in the range, newest first."""
     window = make_window(range_code, as_of)
     where = [
         TopicArticle.topic_id == topic_id,
@@ -334,6 +350,7 @@ def topic_articles(session: Session, topic_id: int, range_code: str, source: str
 
 
 def topic_detail(session: Session, topic: Topic, range_code: str, run: Run, limit: int) -> dict:
+    """One topic: counts, chart, per-source split, related keywords and the first articles."""
     window = make_window(range_code, run.data_as_of)
     sources = list_sources(session)
     by_code = {s.code: s for s in sources}
@@ -403,6 +420,7 @@ def topic_detail(session: Session, topic: Topic, range_code: str, run: Run, limi
 # ----------------------------------------------------------------------- status
 
 def feed_statuses(session: Session) -> dict:
+    """The state of each of the 20 feeds in its latest run, with totals."""
     feeds = session.execute(
         select(Feed, Source, Category).join(Source, Source.code == Feed.source_code)
         .join(Category, Category.code == Feed.category_code).order_by(Feed.feed_id)
@@ -458,6 +476,7 @@ def feed_statuses(session: Session) -> dict:
 
 
 def _run_dict(run: Run) -> dict:
+    """A run as the API shows it."""
     return {
         "run_id": run.run_id,
         "started_at": iso(run.started_at),
@@ -471,6 +490,7 @@ def _run_dict(run: Run) -> dict:
 
 
 def status(session: Session) -> dict:
+    """The System Status page: feed states, the latest run with its steps, and recent runs."""
     done = latest_done_run(session)
     latest = session.scalars(select(Run).order_by(Run.started_at.desc()).limit(1)).first()
     recent = session.scalars(select(Run).order_by(Run.started_at.desc()).limit(5))

@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import Sidebar from './components/Sidebar'
 import TopBar from './components/TopBar'
 
+// The page frame: sidebar, top bar and the current page; on small screens the menu opens as a drawer.
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   return (

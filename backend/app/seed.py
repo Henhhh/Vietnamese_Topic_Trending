@@ -21,6 +21,7 @@ CATEGORY_NAMES = {
 
 
 def seed(session: Session) -> None:
+    """Insert the 4 sources, 5 categories and 20 feeds; safe to run again."""
     sources = {feed.source_code: feed.source_name for feed in FEEDS}
     session.execute(
         insert(Source).values([{"code": c, "name": n} for c, n in sources.items()]).on_conflict_do_nothing()

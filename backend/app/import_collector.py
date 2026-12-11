@@ -34,12 +34,14 @@ def parse_time(value: str | None) -> datetime | None:
 
 
 def chunks(items: list, size: int = CHUNK):
+    """Yield the items in lists of at most `size`."""
     iterator = iter(items)
     while batch := list(islice(iterator, size)):
         yield batch
 
 
 def import_articles(session: Session, store: SQLiteStore) -> int:
+    """Copy the collector articles into `articles`, skipping the ones already there; returns how many it read."""
     articles = store.get_articles()
     for batch in chunks(articles):
         stmt = insert(Article).values(
@@ -140,6 +142,7 @@ def import_runs(session: Session, path: str) -> int:
 
 
 def main(path: str) -> None:
+    """Command line: import one collector SQLite file."""
     if not Path(path).is_file():
         sys.exit(f"File not found: {path}")
     store = SQLiteStore(path)

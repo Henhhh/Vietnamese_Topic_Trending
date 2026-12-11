@@ -41,11 +41,13 @@ COLUMNS = [
 
 
 def build() -> None:
+    """Make the Excel sheet from the pairs CSV."""
     with CSV.open(encoding="utf-8-sig", newline="") as f:
         write_sheet(list(csv.DictReader(f)), XLSX)
 
 
 def write_sheet(rows: list[dict], path: Path) -> None:
+    """Write the rows as a readable sheet (label drop-down, wrapped text); refuses to overwrite."""
     if path.exists():
         raise SystemExit(f"{path} exists: delete it first if you really want to start the labelling over.")
     wb = Workbook()
@@ -83,6 +85,7 @@ def write_sheet(rows: list[dict], path: Path) -> None:
 
 
 def progress() -> None:
+    """Print how many pairs are labelled 1, 0 or u."""
     ws = load_workbook(XLSX, read_only=True).active
     labels = [str(r[1]).strip() if r[1] is not None else "" for r in ws.iter_rows(min_row=2, values_only=True)]
     print(f"{sum(1 for x in labels if x)} of {len(labels)} labelled:",

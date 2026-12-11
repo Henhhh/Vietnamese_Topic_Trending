@@ -27,6 +27,7 @@ SEED = 23
 
 
 def main() -> None:
+    """Draw 50 same-topic pairs of the adopted setting and write the sheet."""
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
     when = lambda a: datetime.fromisoformat(a["published_at"] or a["first_seen_at"])
     articles.sort(key=when)
@@ -35,6 +36,7 @@ def main() -> None:
     topic = topics_for(matrix, times, JOIN, MERGE, "span", SPAN_HOURS)
 
     def side(prefix: str, row: int) -> dict:
+        """One article of a pair as the sheet columns."""
         a = articles[row]
         return {f"{prefix}_source": a["source"], f"{prefix}_published_at": a["published_at"] or a["first_seen_at"],
                 f"{prefix}_title": a["title"], f"{prefix}_description": a["description"].strip()[:250],

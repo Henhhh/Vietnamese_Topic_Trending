@@ -1,6 +1,7 @@
 import { RANGES, formatNumber } from '../labels'
 import Metric from './Metric'
 
+// The three numbers at the top of the Overview: articles, topics found, feeds read.
 export default function SummaryCards({ summary, range }) {
   const failing = summary.feeds_total - summary.feeds_ok
   return (

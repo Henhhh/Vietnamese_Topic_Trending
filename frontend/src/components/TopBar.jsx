@@ -4,6 +4,7 @@ import { SAMPLE_MODE, getStatus } from '../api'
 import { RUN_STATUS, formatDateTime, label } from '../labels'
 import Icon from './Icon'
 
+// The VietTrend logo.
 const Logo = () => (
   <div className="logo">
     <span className="logo-mark" aria-hidden="true">

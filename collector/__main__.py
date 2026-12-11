@@ -13,6 +13,7 @@ from collector.storage import SQLiteStore
 
 
 def _parser() -> argparse.ArgumentParser:
+    """The command line options."""
     parser = argparse.ArgumentParser(description="Collect articles from the 20 configured Vietnamese RSS feeds.")
     parser.add_argument("--data-dir", type=Path, default=Path("collector/data"))
     parser.add_argument("--once", action="store_true", help="Run one poll, then exit.")
@@ -25,6 +26,7 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def _print_report(report: PollReport) -> None:
+    """Print the result of one poll as JSON."""
     print(
         json.dumps(
             {
@@ -45,11 +47,13 @@ def _print_report(report: PollReport) -> None:
 
 
 def _print_error(exc: Exception) -> None:
+    """Report a failed poll on stderr; the next interval tries again."""
     print(f"Poll failed, will retry next interval: {type(exc).__name__}: {exc}", file=sys.stderr, flush=True)
 
 
 def main() -> None:
     # Vietnamese messages must not crash when output is redirected on a non-UTF-8 console.
+    """Poll the feeds once or every interval, forever, and store each poll."""
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")

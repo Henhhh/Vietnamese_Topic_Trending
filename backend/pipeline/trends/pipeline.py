@@ -22,6 +22,7 @@ from backend.pipeline.trends.scoring import growth_ratio, status_of, trend_score
 
 
 def score_topics(session: Session, as_of: datetime) -> list[dict]:
+    """Score every topic that has an article in the latest 24 hours, as of the given time."""
     window = make_window("24h", as_of)
     stats = {t: s for t, s in load_stats(session, window, None, None).items() if s.count > 0}
     topics = {t.topic_id: t for t in session.scalars(select(Topic).where(Topic.topic_id.in_(list(stats))))}
@@ -44,6 +45,7 @@ def score_topics(session: Session, as_of: datetime) -> list[dict]:
 
 
 def write_scores(session: Session, run_id: int, rows: list[dict]) -> None:
+    """Store the scores of one run."""
     session.add_all(
         TopicScore(topic_id=r["topic_id"], run_id=run_id, score=r["score"], status=r["status"]) for r in rows
     )
@@ -60,6 +62,7 @@ def latest_collection(session: Session) -> Run | None:
 
 
 def run(session: Session, dry_run: bool = False) -> list[dict]:
+    """Score the topics for the latest collection; with dry_run nothing is written."""
     done = latest_collection(session)
     if done is None:
         raise SystemExit("No finished run to take the data time from: run the collector import first.")

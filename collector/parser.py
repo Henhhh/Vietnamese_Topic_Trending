@@ -28,6 +28,7 @@ class FeedParseError(ValueError):
 
 @dataclass(frozen=True)
 class ParsedFeed:
+    """The articles of one feed with counts of the items that were skipped or odd."""
     articles: tuple[Article, ...]
     items_missing_link: int = 0
     items_missing_title: int = 0
@@ -40,15 +41,19 @@ class ParsedFeed:
 
 
 class _TextExtractor(HTMLParser):
+    """Collects the text of an HTML snippet."""
     def __init__(self) -> None:
+        """Start with no text."""
         super().__init__(convert_charrefs=True)
         self.parts: list[str] = []
 
     def handle_data(self, data: str) -> None:
+        """Keep a piece of text found between tags."""
         self.parts.append(data)
 
 
 def plain_text(value: str) -> str:
+    """HTML as plain text with single spaces."""
     parser = _TextExtractor()
     parser.feed(unescape(value))
     parser.close()
@@ -105,10 +110,12 @@ def normalize_url(url: str) -> str:
 
 
 def _local_name(tag: str) -> str:
+    """A tag name without its namespace, in lower case."""
     return tag.rsplit("}", 1)[-1].split(":")[-1].casefold()
 
 
 def _child_text(item: ET.Element, *names: str) -> str:
+    """The text of the first child whose name is one of `names`, or an empty string."""
     wanted = {name.casefold() for name in names}
     for child in item:
         if _local_name(child.tag) in wanted:
@@ -119,6 +126,7 @@ def _child_text(item: ET.Element, *names: str) -> str:
 
 
 def _item_link(item: ET.Element, feed_url: str) -> tuple[str | None, bool]:
+    """The normalized link of an item; the flag is True when the link was unusable."""
     for child in item:
         if _local_name(child.tag) != "link":
             continue
@@ -132,6 +140,7 @@ def _item_link(item: ET.Element, feed_url: str) -> tuple[str | None, bool]:
 
 
 def _parse_us_style_date(value: str) -> datetime | None:
+    """Parse a date like "12/31/2026 3:04:05 PM", or None if it does not match."""
     match = _US_STYLE_DATE.fullmatch(value.strip())
     if not match:
         return None
@@ -146,6 +155,7 @@ def _parse_us_style_date(value: str) -> datetime | None:
 
 
 def _parse_date(value: str) -> str | None:
+    """A publish date as a UTC ISO string, or None if it is empty or unreadable."""
     if not value:
         return None
     us_style = _parse_us_style_date(value)
@@ -164,6 +174,7 @@ def _parse_date(value: str) -> str | None:
 
 
 def parse_feed(payload: bytes | str, feed: FeedSpec) -> ParsedFeed:
+    """Turn the RSS or Atom XML of a feed into articles; raises FeedParseError on bad XML."""
     try:
         root = ET.fromstring(payload)
     except (ET.ParseError, ValueError, TypeError) as exc:

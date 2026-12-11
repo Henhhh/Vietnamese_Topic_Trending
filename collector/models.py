@@ -5,6 +5,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Article:
+    """One article read from a feed."""
     source_code: str
     source_name: str
     category_codes: tuple[str, ...]
@@ -19,6 +20,7 @@ class Article:
 
 @dataclass(frozen=True)
 class FeedPollMetric:
+    """What one feed gave in one poll: counts, errors and description sizes."""
     feed_id: int
     polled_at: str
     parsed_article_count: int = 0
@@ -37,6 +39,7 @@ class FeedPollMetric:
     items_invalid_link: int = 0
 
     def as_dict(self) -> dict[str, object]:
+        """The metric as a plain dict, for storing."""
         return {
             "feed_id": self.feed_id,
             "polled_at": self.polled_at,
@@ -59,6 +62,7 @@ class FeedPollMetric:
 
 @dataclass(frozen=True)
 class PollReport:
+    """The result of one poll of all feeds."""
     started_at: str
     finished_at: str
     status: str

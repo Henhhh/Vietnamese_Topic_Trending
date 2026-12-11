@@ -8,6 +8,7 @@ const KINDS = {
   step: { labels: STEP_STATUS, tones: { completed: 'success', running: 'new', pending: 'neutral', failed: 'danger' } },
 }
 
+// A coloured pill with the label of a topic, feed, run or step status.
 export default function StatusBadge({ kind = 'topic', status }) {
   const { labels, tones } = KINDS[kind]
   return (

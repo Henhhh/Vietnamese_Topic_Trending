@@ -21,6 +21,7 @@ from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
 class Base(DeclarativeBase):
+    """Base class of all tables."""
     pass
 
 
@@ -28,18 +29,21 @@ TZ = DateTime(timezone=True)
 
 
 class Source(Base):
+    """A news site (VnExpress, Tuổi Trẻ, Thanh Niên, Dân trí)."""
     __tablename__ = "sources"
     code: Mapped[str] = mapped_column(Text, primary_key=True)
     name: Mapped[str] = mapped_column(Text)
 
 
 class Category(Base):
+    """One of the 5 shared categories."""
     __tablename__ = "categories"
     code: Mapped[str] = mapped_column(Text, primary_key=True)
     name: Mapped[str] = mapped_column(Text)
 
 
 class Feed(Base):
+    """One RSS feed: a source and a category."""
     __tablename__ = "feeds"
     __table_args__ = (UniqueConstraint("source_code", "category_code"),)
     feed_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=False)
@@ -49,6 +53,7 @@ class Feed(Base):
 
 
 class Article(Base):
+    """One article: unique per source and URL; `effective_at` is its publish time, or first seen if the feed gave none."""
     __tablename__ = "articles"
     __table_args__ = (UniqueConstraint("source_code", "url"),)
     article_id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
@@ -68,6 +73,7 @@ Index("ix_articles_effective", Article.effective_at.desc(), Article.article_id.d
 
 
 class ArticleFeed(Base):
+    """Which feeds an article appeared in."""
     __tablename__ = "article_feeds"
     article_id: Mapped[int] = mapped_column(
         ForeignKey("articles.article_id", ondelete="CASCADE"), primary_key=True
@@ -76,6 +82,7 @@ class ArticleFeed(Base):
 
 
 class ArticleKeyword(Base):
+    """A keyword of an article (the top TF-IDF terms)."""
     __tablename__ = "article_keywords"
     article_id: Mapped[int] = mapped_column(
         ForeignKey("articles.article_id", ondelete="CASCADE"), primary_key=True
@@ -84,6 +91,7 @@ class ArticleKeyword(Base):
 
 
 class Run(Base):
+    """One pipeline run: its status and the time the data is as of."""
     __tablename__ = "runs"
     __table_args__ = (
         CheckConstraint("status IN ('running','completed','partial','failed')", name="ck_runs_status"),
@@ -100,6 +108,7 @@ class Run(Base):
 
 
 class RunStep(Base):
+    """One step of a run (collect, nlp, cluster or score) and its status."""
     __tablename__ = "run_steps"
     __table_args__ = (
         CheckConstraint("step IN ('collect','nlp','cluster','score')", name="ck_run_steps_step"),
@@ -115,6 +124,7 @@ class RunStep(Base):
 
 
 class FeedRunResult(Base):
+    """How one feed was read in one run."""
     __tablename__ = "feed_run_results"
     __table_args__ = (CheckConstraint("status IN ('ok','error')", name="ck_feed_run_results_status"),)
     run_id: Mapped[int] = mapped_column(ForeignKey("runs.run_id", ondelete="CASCADE"), primary_key=True)
@@ -126,6 +136,7 @@ class FeedRunResult(Base):
 
 
 class Topic(Base):
+    """A group of articles about one event."""
     __tablename__ = "topics"
     topic_id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
     title: Mapped[str] = mapped_column(Text)
@@ -136,6 +147,7 @@ class Topic(Base):
 
 
 class TopicArticle(Base):
+    """The topic an article belongs to (at most one)."""
     __tablename__ = "topic_articles"
     __table_args__ = (Index("ix_topic_articles_topic", "topic_id"),)
     article_id: Mapped[int] = mapped_column(
@@ -145,6 +157,7 @@ class TopicArticle(Base):
 
 
 class TopicScore(Base):
+    """The trend score (0-100) and status of a topic in one run."""
     __tablename__ = "topic_scores"
     __table_args__ = (
         CheckConstraint("score BETWEEN 0 AND 100", name="ck_topic_scores_score"),
@@ -159,6 +172,7 @@ class TopicScore(Base):
 
 
 class TopicHourlyCount(Base):
+    """Articles of a topic per source and clock hour."""
     __tablename__ = "topic_hourly_counts"
     topic_id: Mapped[int] = mapped_column(ForeignKey("topics.topic_id"), primary_key=True)
     hour_start: Mapped[datetime] = mapped_column(TZ, primary_key=True)

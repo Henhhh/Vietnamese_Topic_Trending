@@ -49,6 +49,7 @@ export const GROWTH_BASELINE = {
 // Falls back to the raw code so an unknown value is visible instead of blank.
 export const label = (map, code) => map[code] ?? code
 
+// Numbers with Vietnamese separators (1.234).
 export const formatNumber = (n) => n.toLocaleString('vi-VN')
 
 // No percentage means a new topic, or an older topic whose baseline period had too few articles.
@@ -70,27 +71,32 @@ const partsFormat = new Intl.DateTimeFormat('en-GB', {
   hourCycle: 'h23',
 })
 
+// The day, month, year, hour and minute of a time, in Vietnam time.
 function parts(iso) {
   const out = {}
   for (const p of partsFormat.formatToParts(new Date(iso))) out[p.type] = p.value
   return out
 }
 
+// HH:MM.
 export function formatTime(iso) {
   const p = parts(iso)
   return `${p.hour}:${p.minute}`
 }
 
+// dd/MM.
 export function formatDay(iso) {
   const p = parts(iso)
   return `${p.day}/${p.month}`
 }
 
+// dd/MM/yyyy.
 export function formatDate(iso) {
   const p = parts(iso)
   return `${p.day}/${p.month}/${p.year}`
 }
 
+// HH:MM, dd/MM/yyyy.
 export const formatDateTime = (iso) => `${formatTime(iso)}, ${formatDate(iso)}`
 
 // Chart axis label: HH:00 for the hourly ranges, dd/MM for 7 days.

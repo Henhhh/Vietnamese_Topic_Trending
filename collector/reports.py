@@ -12,6 +12,7 @@ from collector.models import Article
 def summarize_feed_metrics(
     feeds: Sequence[FeedSpec], metrics: Iterable[Mapping[str, object]]
 ) -> list[dict[str, object]]:
+    """One summary row per feed over all its polls: article counts, duplicates, errors, retention and description length."""
     grouped: dict[int, list[Mapping[str, object]]] = {feed.feed_id: [] for feed in feeds}
     for metric in metrics:
         feed_id = int(metric["feed_id"])
@@ -74,12 +75,14 @@ def summarize_feed_metrics(
 
 
 def _utc_datetime(value: datetime) -> datetime:
+    """A datetime in UTC (naive ones are taken as UTC)."""
     if value.tzinfo is None:
         value = value.replace(tzinfo=timezone.utc)
     return value.astimezone(timezone.utc)
 
 
 def _longest_consecutive_days(values: Iterable[datetime]) -> int:
+    """The longest run of consecutive calendar days among the dates."""
     dates = sorted({value.date() for value in values})
     if not dates:
         return 0
@@ -222,6 +225,7 @@ def validate_trial(
 
 
 def export_sample_articles(articles: Iterable[Article], destination: str | Path) -> None:
+    """Write the articles to a CSV of source, url, title and publish date."""
     path = Path(destination)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8-sig", newline="") as stream:
@@ -239,6 +243,7 @@ def export_sample_articles(articles: Iterable[Article], destination: str | Path)
 
 
 def export_trial_summary(rows: Iterable[Mapping[str, object]], destination: str | Path) -> None:
+    """Write the per-feed trial summary to a CSV."""
     path = Path(destination)
     path.parent.mkdir(parents=True, exist_ok=True)
     fields = [

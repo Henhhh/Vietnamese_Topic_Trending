@@ -45,6 +45,7 @@ def sample_pairs(topic: dict[int, int], n: int, rng: random.Random, taken: set) 
 
 
 def main() -> None:
+    """Draw 50 same-topic pairs for each setting, shuffle them, write the sheet and key."""
     if SHEET.exists():
         raise SystemExit(f"{SHEET} exists: delete it first if you really want to start over.")
     rng = random.Random(SEED)
@@ -59,6 +60,7 @@ def main() -> None:
     rng.shuffle(chosen)
 
     def side(prefix: str, row: int) -> dict:
+        """One article of a pair as the sheet columns."""
         a = articles[row]
         return {f"{prefix}_source": a["source"], f"{prefix}_published_at": a["published_at"] or a["first_seen_at"],
                 f"{prefix}_title": a["title"], f"{prefix}_description": a["description"].strip()[:250],

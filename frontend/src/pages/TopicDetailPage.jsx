@@ -24,6 +24,7 @@ const SCORE_TIP =
 // "14/11, 06:15" as in the design (no year).
 const formatShort = (iso) => `${formatDay(iso)}, ${formatTime(iso)}`
 
+// One topic: its chart, numbers, related keywords and articles.
 export default function TopicDetailPage() {
   const { topicId } = useParams()
   const [params, setParams] = useSearchParams()
@@ -32,6 +33,7 @@ export default function TopicDetailPage() {
 
   const rangeParam = params.get('range')
   const range = rangeParam in RANGES ? rangeParam : '24h'
+  // Change the range in the URL; 24h is the default and is left out.
   function setRange(value) {
     const next = new URLSearchParams(params)
     if (value === '24h') next.delete('range')

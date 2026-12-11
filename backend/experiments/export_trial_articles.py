@@ -23,6 +23,7 @@ EXPECTED = 4833
 
 
 def main() -> None:
+    """Write the trial articles (first seen before the cut-off) to the sample CSV."""
     with make_session() as session:
         rows = session.scalars(
             select(Article).where(Article.first_seen_at < TRIAL_END).order_by(Article.first_seen_at, Article.article_id)

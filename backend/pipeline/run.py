@@ -34,11 +34,14 @@ Step = Callable[[Session, int], None]  # (session, run_id)
 
 
 def _now() -> datetime:
+    """The current time in UTC."""
     return datetime.now(timezone.utc)
 
 
 def collect_step(collector_db: str | None) -> Step:
+    """Step "collect": import the collector file (through a copy) into the database."""
     def step(session: Session, run_id: int) -> None:
+        """Import the collector articles and poll results, or just use what is already in the database."""
         if collector_db:
             # The collector writes to its file all the time: read a consistent copy, never the live file.
             with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
@@ -60,20 +63,24 @@ def collect_step(collector_db: str | None) -> Step:
 
 
 def nlp_step(session: Session, run_id: int) -> None:
+    """Step "nlp": write the keywords of every article."""
     write_keywords(session)
 
 
 def cluster_step(session: Session, run_id: int) -> None:
+    """Step "cluster": group new articles into topics."""
     cluster(session)
 
 
 def score_step(session: Session, run_id: int) -> None:
+    """Step "score": compute the trend score and status of every active topic."""
     collection = latest_collection(session)
     write_scores(session, run_id, score_topics(session, collection.data_as_of))
     session.commit()
 
 
 def default_steps(collector_db: str | None) -> dict[str, Step]:
+    """The four steps in order."""
     return {"collect": collect_step(collector_db), "nlp": nlp_step, "cluster": cluster_step, "score": score_step}
 
 

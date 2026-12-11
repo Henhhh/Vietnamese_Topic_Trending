@@ -12,6 +12,7 @@ import { RANGES, SORTS } from '../labels'
 const PAGE_SIZE = 4
 const DEFAULTS = { range: '24h', source: '', sort: 'score', q: '' }
 
+// The Overview: summary, the ranked topics with their filters, and the keyword trends.
 export default function OverviewPage() {
   const [params, setParams] = useSearchParams()
 
@@ -26,6 +27,7 @@ export default function OverviewPage() {
   }
   const canReset = [...params.keys()].length > 0
 
+  // Change one filter in the URL; the default value is left out of it.
   function setFilter(key, value) {
     const next = new URLSearchParams(params)
     if (value === DEFAULTS[key]) next.delete(key)
@@ -51,6 +53,7 @@ export default function OverviewPage() {
     }
   }, [filters.range, filters.source, filters.sort, filters.q, attempt]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Fetch the next page of topics and add it to the list.
   function loadMore() {
     setLoadingMore(true)
     getTopics({ ...filters, limit: PAGE_SIZE, offset: state.rows.length })

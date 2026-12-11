@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PageIntro from '../components/PageIntro'
 
+// Shown for an address that matches no page.
 export default function NotFoundPage() {
   return (
     <>
