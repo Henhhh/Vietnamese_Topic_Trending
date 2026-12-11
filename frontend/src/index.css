@@ -1705,3 +1705,12 @@ a.back-button { color: #4f6079; }
   /* The off-screen drawer must not cast its shadow onto the page. */
   .sidebar:not(.drawer-open) { box-shadow: none; }
 }
+.keyword-panel { margin-top: 16px; overflow: hidden; }
+.keyword-table th, .keyword-table td { padding: 11px 10px; text-align: left; font-size: 11px; }
+.keyword-table th { background: #f8f9fb; border-top: 1px solid #edf0f4; border-bottom: 1px solid #e8ecf1; color: #7c8798; text-transform: uppercase; letter-spacing: 0.03em; font-weight: 700; }
+.keyword-table td { border-bottom: 1px solid #edf0f4; color: #536074; }
+.keyword-table th:first-child, .keyword-table td:first-child { padding-left: 22px; }
+.keyword-table td strong { color: #202b3d; font-size: 13px; }
+@media (max-width: 600px) {
+  .keyword-table th:nth-child(3), .keyword-table td:nth-child(3), .keyword-table .cell-spark, .keyword-table th:last-child { display: none; }
+}

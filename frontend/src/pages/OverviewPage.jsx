@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { getTopics } from '../api'
 import FilterBar from '../components/FilterBar'
 import Icon from '../components/Icon'
+import KeywordTrends from '../components/KeywordTrends'
 import PageIntro from '../components/PageIntro'
 import SummaryCards from '../components/SummaryCards'
 import TopicRow from '../components/TopicRow'
@@ -143,6 +144,8 @@ export default function OverviewPage() {
           </div>
         )}
       </section>
+
+      <KeywordTrends range={filters.range} source={filters.source} />
 
       <div className="coverage-note">
         <Icon name="info" size={17} />

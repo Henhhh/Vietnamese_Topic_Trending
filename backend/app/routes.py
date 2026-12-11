@@ -12,6 +12,7 @@ router = APIRouter(prefix="/api")
 
 Range = Literal["6h", "24h", "7d"]
 Sort = Literal["score", "articles", "growth"]
+KeywordSort = Literal["growth", "articles"]
 
 
 class ApiError(Exception):
@@ -45,6 +46,18 @@ def list_topics(
 ):
     check_source(session, source)
     return queries.overview(session, range, source, sort, q, limit, offset)
+
+
+@router.get("/keywords")
+def keyword_trends(
+    range: Range = "7d",
+    source: str | None = None,
+    sort: KeywordSort = "growth",
+    limit: int = Query(10, ge=1, le=50),
+    session: Session = Depends(get_session),
+):
+    check_source(session, source)
+    return queries.keyword_trends(session, range, source, sort, limit)
 
 
 @router.get("/topics/{topic_id}")

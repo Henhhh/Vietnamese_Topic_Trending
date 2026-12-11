@@ -46,6 +46,14 @@ Parameter: `range`. Returns `topic`, `timeline`, `representative_article` (may b
 
 Parameters: `range`, `source`, `limit` (1–50, default 10), `offset`. Returns `{ total, limit, offset, items }`, newest first (ties by article id). `total` matches the `article_count` of the same range. `published_at` is the publish time, or the time the article was first seen when the feed gave none. `excerpt` is the feed description cut to 200 characters.
 
+## `GET /api/keywords` — Keyword trends
+
+Keywords (the 5 TF-IDF keywords of each article) by number of articles in the range, against the baseline period of the same range as for topics. A topic lasts at most 48 hours, so this is what shows a 7-day trend.
+
+Query: `range` = `6h` | `24h` | `7d` (default `7d`), `source`, `sort` = `growth` (default) | `articles`, `limit` 1-50 (default 10). An unknown value gives 422.
+
+Response: `data_as_of`, `range`, `total` (keywords listed) and `keywords`, each with `keyword`, `article_count`, `previous_count`, `source_count`, `growth_pct` and `sparkline` (one count per bucket, as in `/api/topics`). Only keywords with at least `KEYWORD_MIN_COUNT` articles (5) are listed. `growth_pct` is `null` when the previous period has fewer than `MIN_BASELINE` articles; with `sort=growth` those come last.
+
 ## `GET /api/status` — System Status
 
 No parameters. Returns:

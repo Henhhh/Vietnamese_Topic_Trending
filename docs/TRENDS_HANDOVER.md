@@ -51,6 +51,12 @@ Data as of 03:00, after the topics were regrouped. Every listed topic's article 
 - `MIN_BASELINE`: of the 107 active topics that are not new, 37 had at least 2 articles in the previous period, 21 at least 3, 11 at least 5. The value 3 is a judgement: with 2, going from 2 to 4 articles reads as +100%.
 - The 7-day range has no percentage because a topic covers at most 48 hours ([CLUSTERING_HANDOVER.md](CLUSTERING_HANDOVER.md)). 6 giờ had none in the early morning, when few articles are published; other hours were not checked.
 
+## Keyword trends
+
+`GET /api/keywords` counts articles per keyword (`article_keywords`) in the chosen range and against the same baseline as topics, so a 7-day trend exists even though a topic lasts at most 48 hours. Shown as "Từ khóa nổi bật" on the Overview page. Details: [API.md](API.md).
+
+On 11 December 2026, 7 days: 1,138 keywords had at least 5 articles; the highest growth was pickleball (+700%), fed (+550%) and quốc phòng (+417%). Weak points: generic words ("dàn", "ưu tiên", "chặn") can rank high on a small count, "tphcm" and "tp.hcm" are counted separately, and no stopword list is applied to the ranking. Not checked by hand, and it is not part of the score.
+
 ## Run it again
 
 ```powershell

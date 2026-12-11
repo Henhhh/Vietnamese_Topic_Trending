@@ -13,7 +13,7 @@ import TopicDetailPage from './pages/TopicDetailPage'
 
 vi.mock('./api', async (importOriginal) => {
   const actual = await importOriginal()
-  return { ...actual, getTopics: vi.fn(), getTopic: vi.fn(), getTopicArticles: vi.fn(), getStatus: vi.fn() }
+  return { ...actual, getTopics: vi.fn(), getTopic: vi.fn(), getTopicArticles: vi.fn(), getStatus: vi.fn(), getKeywords: vi.fn() }
 })
 // Recharts needs real layout; the charts are not what is tested here.
 vi.mock('./components/Sparkline', () => ({ default: () => null }))
@@ -24,6 +24,7 @@ const never = () => new Promise(() => {})
 
 beforeEach(() => {
   for (const name of ['getTopics', 'getTopic', 'getTopicArticles', 'getStatus']) api[name].mockImplementation(real[name])
+  api.getKeywords.mockResolvedValue({ keywords: [] })
 })
 afterEach(cleanup)
 

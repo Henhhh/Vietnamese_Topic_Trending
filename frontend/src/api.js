@@ -57,6 +57,11 @@ export function getTopicArticles(topicId, { range = '24h', source = '', limit = 
   return request(`${topicPath(topicId)}/articles`, { range, source, limit, offset })
 }
 
+// GET /api/keywords: keywords with the most growth (or articles) in the range.
+export function getKeywords({ range = '7d', source = '', sort = 'growth', limit = 10 } = {}) {
+  return request('/api/keywords', { range, source, sort, limit })
+}
+
 // GET /api/status
 export function getStatus() {
   return request('/api/status')

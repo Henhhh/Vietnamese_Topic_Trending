@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from sqlalchemy import func, literal, or_, select
 from sqlalchemy.orm import Session
 
-from backend.app.config import MIN_BASELINE
+from backend.app.config import KEYWORD_MIN_COUNT, MIN_BASELINE
 from backend.app.models import (
     Article,
     ArticleKeyword,
@@ -245,6 +245,57 @@ def overview(session: Session, range_code: str, source: str | None, sort: str, q
                 "sparkline": item.buckets,
             }
             for i, (topic, item, score, status, growth) in enumerate(page, start=0)
+        ],
+    }
+
+
+# --------------------------------------------------------------- keyword trends
+
+def keyword_trends(session: Session, range_code: str, source: str | None, sort: str, limit: int) -> dict:
+    """Keywords by the number of articles that carry them, against the baseline period of the range."""
+    run = latest_published_run(session)
+    if run is None:
+        return {"data_as_of": None, "range": range_code, "total": 0, "keywords": []}
+    window = make_window(range_code, run.data_as_of)
+    stmt = (
+        select(ArticleKeyword.keyword, Article.effective_at, Article.source_code)
+        .join(Article, Article.article_id == ArticleKeyword.article_id)
+        .where(Article.effective_at >= min(window.starts[0], window.prev_start), Article.effective_at <= window.end)
+    )
+    if source:
+        stmt = stmt.where(Article.source_code == source)
+    stats: dict[str, Stats] = defaultdict(lambda: Stats([0] * len(window.starts)))
+    for keyword, moment, source_code in session.execute(stmt):
+        item = stats[keyword]
+        if moment >= window.starts[0]:
+            item.count += 1
+            item.sources.add(source_code)
+            index = window.bucket_index(moment)
+            if index is not None:
+                item.buckets[index] += 1
+        elif window.prev_start <= moment < window.prev_end:
+            item.prev += 1
+
+    rows = [(keyword, item, growth_pct(item, None)) for keyword, item in stats.items() if item.count >= KEYWORD_MIN_COUNT]
+    keys = {
+        "growth": lambda r: (r[2] is None, -(r[2] or 0), -r[1].count, r[0]),
+        "articles": lambda r: (-r[1].count, r[0]),
+    }
+    rows.sort(key=keys[sort])
+    return {
+        "data_as_of": iso(run.data_as_of),
+        "range": range_code,
+        "total": len(rows),
+        "keywords": [
+            {
+                "keyword": keyword,
+                "article_count": item.count,
+                "previous_count": item.prev,
+                "source_count": len(item.sources),
+                "growth_pct": growth,
+                "sparkline": item.buckets,
+            }
+            for keyword, item, growth in rows[:limit]
         ],
     }
 
