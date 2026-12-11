@@ -48,7 +48,7 @@ One rater for all three sets. Pair 5 of the 300 and pair 43 of the 50 were discu
 
 What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_results.csv), `sweep_thresholds.py`) and two time rules ([window_results.csv](window_results.csv), `try_time_window.py`). Closing a topic that goes quiet barely helps, because long stories publish every few hours; capping how long a topic can run does.
 
-**Adopted:** join 0.30, merge 0.55, a topic covers at most 48 hours (`backend/pipeline/clustering/pipeline.py`). The database was regrouped on 9 December 2026; the largest topic went from 204 articles to 60.
+**Adopted on 9 December:** join 0.30, merge 0.55, a topic covers at most 48 hours. **Changed on 11 December:** join 0.40 (merge 0.55 and 48 hours unchanged, `backend/pipeline/clustering/pipeline.py`), because the team set a minimum of 75% and the first setting measured 68%. The database was regrouped each time; after the second regrouping the largest topic has 50 articles.
 
 **Limits to state in the report**
 

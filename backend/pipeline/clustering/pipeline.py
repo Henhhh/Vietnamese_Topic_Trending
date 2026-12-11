@@ -29,7 +29,7 @@ from backend.pipeline.nlp.pipeline import preprocess
 
 # Chosen on hand-labelled pairs (docs/labels/README.md): about 68% of same-topic pairs are one event,
 # against 49% with the earlier 0.45 / 0.6 and no time limit.
-THRESHOLD = 0.30        # cosine needed to join a cluster
+THRESHOLD = 0.40        # cosine needed to join a cluster
 MERGE_THRESHOLD = 0.55  # cosine between two topic centres needed to merge them; above THRESHOLD on purpose
 MAX_SPAN_HOURS = 48     # a topic's first and last article are at most this far apart
 MIN_SIZE = 2            # articles needed before a cluster is written as a topic
@@ -62,6 +62,7 @@ def count_by_hour(session: Session) -> None:
 def cluster(session: Session, threshold: float = THRESHOLD, min_size: int = MIN_SIZE,
             merge_threshold: float = MERGE_THRESHOLD, dry_run: bool = False,
             max_span_hours: float | None = MAX_SPAN_HOURS) -> dict:
+    """Group the ungrouped articles into topics and write them; with dry_run only the sizes are returned."""
     articles = session.execute(
         select(Article.article_id, Article.title, Article.description, Article.effective_at)
         .order_by(Article.effective_at, Article.article_id)
