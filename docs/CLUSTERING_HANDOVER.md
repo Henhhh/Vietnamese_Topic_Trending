@@ -78,6 +78,7 @@ Hand labels by one rater, "same event" or "different event" from title and descr
 | 0.30 / 0.55, 48 hours (until 11 December) | 68% (34 of 50, 54-79%) |
 | 0.30 / 0.55, 36 hours | 84% (41 of 49, 71-91%) |
 | **0.40 / 0.55, 48 hours (in use)** | **86%** (43 of 50, 74-93%) |
+| **The same, on the app's own topics, articles after the trial** | **92%** (45 of 49, 81-97%) |
 
 - The first 300 pairs gave 73% for pairs the first version had grouped. They take at most 3 pairs per topic, so they hide how bad the large topics were; the uniform samples above are the better measure.
 - Lowering the thresholds alone does not help: long stories (a football tournament, the gold price) chain into one large topic. A limit on how long a topic runs does; closing a topic that goes quiet does not, because those stories publish every few hours.
@@ -91,8 +92,8 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 
 ## Known weak points
 
-1. **The accepted minimum is 75%** (team decision, 11 December 2026). The 86% above is one rater's and its lower bound (74%) is just under it; a second rater found only 34% for the same pairs (kappa 0.18, mostly a stricter reading of "same event"), so the figure depends on the rater. Whether the app itself reaches 75% is measured on about 50 pairs from its own topics (not done).
-2. **The 86% was not measured on the app's own grouping.** It comes from one pass over 4,833 articles; the app has more articles and adds to its topics run by run. A stricter join also leaves more articles in no topic (46% of the 4,833, against 31% before).
+1. **The accepted minimum is 75%** (team decision, 11 December 2026). On the app's own topics (`app_pairs.xlsx`, 12 December 2026) the precision is 92% with a lower bound of 81%, so the minimum is met. It is one rater's: on an earlier sheet a second rater found only 34% where the first found 86% (kappa 0.18, mostly a stricter reading of "same event"), and no second rater has labelled the app pairs.
+2. **The 92% was measured just after a full regrouping.** The app then adds to its topics run by run, and those later joins are not measured. A stricter join also leaves more articles in no topic (46% of the 4,833, against 31% before).
 3. **Each run joins more of the leftover articles.** Right after regrouping, a dry run with no new article would still add 206 of the 3,000 ungrouped articles to existing topics, because their centres have changed. The effect of these later joins on precision is not measured.
 4. **A story longer than 48 hours becomes several topics**, and the 7-day range has mostly no growth percentage.
 5. **Recall is not known.** It was only measured on pairs sampled from the first version.
@@ -101,4 +102,4 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 
 ## Not done
 
-Embeddings (P4-7), agglomerative or HDBSCAN clustering, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A check on articles collected after 28 November, about 50 new pairs, is the cheapest way to see whether the 86% holds.
+Embeddings (P4-7), agglomerative or HDBSCAN clustering, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A second rater on `app_pairs.xlsx` is the cheapest way to see whether the 92% holds.

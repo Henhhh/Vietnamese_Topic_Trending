@@ -43,6 +43,7 @@ One rater for all three sets. Pair 5 of the 300 and pair 43 of the 50 were discu
 | `window_pairs.xlsx`, 0.30 / 0.55, topic at most 48 h | 50 | 34 | **68%** (54-79%) |
 | `stricter_pairs.xlsx`, 0.30 / 0.55, topic at most 36 h | 49 (1 `u`) | 41 | **84%** (71-91%) |
 | `stricter_pairs.xlsx`, 0.40 / 0.55, topic at most 48 h | 50 | 43 | **86%** (74-93%) |
+| `app_pairs.xlsx`, the app's own topics (0.40, 48 h), articles after the trial | 49 (1 `u`) | 45 | **92%** (81-97%) |
 
 **Second rater (11 December 2026).** A second person labelled the same 100 `stricter_pairs` without seeing the first rater's answers (`stricter_pairs_rater2.xlsx`). Agreement was low: 54 of 99 pairs, Cohen's kappa 0.18. They found 46% (36 h) and 34% (0.40) of the pairs to be one event. Nearly all the difference is one way: 45 pairs the first rater called `1` the second called `0`, mostly different developments of one story (for example the Hanoi gas explosion, the US tariff on Vietnam), which the rule above counts as `1`. The second rater probably read "same event" as "same news item". The decision to use the first rater's labels was made by the team lead; the figures above are therefore one rater's and depend on this reading of "same event". The first rater's labels may also be generous on a few pairs (for example 73 and 97).
 
