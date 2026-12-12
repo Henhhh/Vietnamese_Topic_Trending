@@ -62,3 +62,20 @@ What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_res
 - Recall was only measured on pairs sampled from the old grouping, so it is not reliable.
 - A story longer than 48 hours becomes several topics. Growth for the 7-day range is mostly "Chưa đủ dữ liệu", because no topic lives long enough to have a previous week.
 - The error rate the team accepts (P4-4) has not been set.
+
+## Rating trend rankings (P5-7)
+
+Does the trend score pick better topics than counting articles? Written before any rating (12 December 2026).
+
+`trend_rating.xlsx` (made by `python -m backend.experiments.make_trend_rating`) holds, for five evenings (20:00), the top 10 topics of the score and the top 10 by article count alone, merged and shuffled. The rater sees the evening and up to two recent article titles of each topic, and not the method, score or counts. Do **not** open `trend_rating_key.csv` until you have finished.
+
+The question for each row: **would you put this on a "trending now" list that evening?**
+
+| Label | Meaning |
+|---|---|
+| `1` | Yes: an event or development that is new or heating up that day and that readers would care about |
+| `0` | No: news that repeats every day whatever happens (gold price, weather, fixtures, lottery), a minor or promotional item, or two titles that are not about one thing |
+| `u` | Cannot tell from the titles |
+
+The measure is precision@10 per method: the share of its top 10 labelled `1`, averaged over the five evenings.
+
