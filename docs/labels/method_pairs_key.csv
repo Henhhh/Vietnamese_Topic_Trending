@@ -1,0 +1,200 @@
+pair_id,methods
+1,agglomerative complete 0.8
+2,agglomerative average 0.8
+3,bigrams join 0.40
+4,HDBSCAN eom
+5,agglomerative average 0.8
+6,bigrams join 0.40
+7,HDBSCAN eom
+8,agglomerative complete 0.8
+9,bigrams join 0.40
+10,agglomerative average 0.8
+11,bigrams join 0.40
+12,HDBSCAN eom
+13,HDBSCAN eom
+14,HDBSCAN eom
+15,agglomerative complete 0.8
+16,bigrams join 0.40
+17,HDBSCAN eom
+18,agglomerative complete 0.8
+19,agglomerative average 0.8
+20,agglomerative complete 0.8
+21,agglomerative average 0.8
+22,bigrams join 0.40
+23,HDBSCAN eom
+24,agglomerative average 0.8
+25,agglomerative complete 0.8
+26,HDBSCAN eom
+27,bigrams join 0.40
+28,agglomerative complete 0.8
+29,bigrams join 0.40
+30,bigrams join 0.40
+31,agglomerative complete 0.8
+32,bigrams join 0.40
+33,agglomerative complete 0.8
+34,agglomerative complete 0.8
+35,bigrams join 0.40
+36,agglomerative average 0.8
+37,agglomerative average 0.8
+38,agglomerative average 0.8
+39,agglomerative complete 0.8
+40,agglomerative complete 0.8
+41,agglomerative complete 0.8
+42,HDBSCAN eom
+43,agglomerative average 0.8
+44,HDBSCAN eom
+45,bigrams join 0.40
+46,bigrams join 0.40
+47,HDBSCAN eom
+48,bigrams join 0.40
+49,bigrams join 0.40
+50,HDBSCAN eom
+51,agglomerative average 0.8
+52,bigrams join 0.40
+53,agglomerative average 0.8
+54,agglomerative complete 0.8
+55,bigrams join 0.40
+56,bigrams join 0.40
+57,agglomerative complete 0.8
+58,bigrams join 0.40
+59,agglomerative complete 0.8
+60,agglomerative average 0.8
+61,bigrams join 0.40
+62,agglomerative average 0.8
+63,agglomerative complete 0.8
+64,agglomerative average 0.8
+65,bigrams join 0.40
+66,bigrams join 0.40
+67,bigrams join 0.40
+68,agglomerative average 0.8
+69,HDBSCAN eom
+70,HDBSCAN eom
+71,agglomerative complete 0.8
+72,agglomerative average 0.8
+73,agglomerative complete 0.8
+74,agglomerative average 0.8
+75,HDBSCAN eom
+76,agglomerative average 0.8
+77,bigrams join 0.40
+78,agglomerative average 0.8
+79,bigrams join 0.40
+80,bigrams join 0.40
+81,agglomerative average 0.8
+82,agglomerative average 0.8
+83,bigrams join 0.40
+84,HDBSCAN eom
+85,agglomerative average 0.8
+86,bigrams join 0.40
+87,agglomerative average 0.8
+88,HDBSCAN eom
+89,bigrams join 0.40
+90,agglomerative complete 0.8
+91,HDBSCAN eom
+92,bigrams join 0.40
+93,HDBSCAN eom
+94,bigrams join 0.40
+95,bigrams join 0.40
+96,bigrams join 0.40
+97,agglomerative average 0.8
+98,bigrams join 0.40
+99,bigrams join 0.40
+100,HDBSCAN eom
+101,HDBSCAN eom
+102,agglomerative average 0.8
+103,HDBSCAN eom
+104,HDBSCAN eom
+105,agglomerative average 0.8
+106,agglomerative average 0.8
+107,agglomerative average 0.8
+108,agglomerative average 0.8
+109,agglomerative complete 0.8
+110,HDBSCAN eom
+111,agglomerative average 0.8
+112,bigrams join 0.40
+113,HDBSCAN eom
+114,HDBSCAN eom
+115,agglomerative average 0.8
+116,agglomerative complete 0.8
+117,bigrams join 0.40
+118,agglomerative complete 0.8
+119,HDBSCAN eom
+120,agglomerative complete 0.8
+121,HDBSCAN eom
+122,HDBSCAN eom
+123,agglomerative complete 0.8
+124,agglomerative complete 0.8
+125,bigrams join 0.40
+126,agglomerative complete 0.8
+127,agglomerative average 0.8
+128,bigrams join 0.40
+129,bigrams join 0.40
+130,HDBSCAN eom
+131,agglomerative complete 0.8
+132,agglomerative complete 0.8
+133,HDBSCAN eom
+134,agglomerative complete 0.8
+135,agglomerative average 0.8
+136,HDBSCAN eom
+137,agglomerative average 0.8
+138,agglomerative complete 0.8|HDBSCAN eom
+139,bigrams join 0.40
+140,agglomerative average 0.8
+141,HDBSCAN eom
+142,agglomerative average 0.8
+143,HDBSCAN eom
+144,HDBSCAN eom
+145,agglomerative complete 0.8
+146,agglomerative complete 0.8
+147,agglomerative average 0.8
+148,agglomerative complete 0.8
+149,agglomerative complete 0.8
+150,agglomerative average 0.8
+151,agglomerative average 0.8
+152,bigrams join 0.40
+153,agglomerative complete 0.8
+154,agglomerative average 0.8
+155,HDBSCAN eom
+156,bigrams join 0.40
+157,HDBSCAN eom
+158,agglomerative complete 0.8
+159,bigrams join 0.40
+160,agglomerative complete 0.8
+161,agglomerative average 0.8
+162,agglomerative average 0.8
+163,HDBSCAN eom
+164,agglomerative average 0.8
+165,agglomerative average 0.8
+166,HDBSCAN eom
+167,bigrams join 0.40
+168,agglomerative complete 0.8
+169,HDBSCAN eom
+170,HDBSCAN eom
+171,agglomerative average 0.8
+172,agglomerative average 0.8
+173,bigrams join 0.40
+174,HDBSCAN eom
+175,agglomerative average 0.8
+176,HDBSCAN eom
+177,agglomerative complete 0.8
+178,bigrams join 0.40
+179,agglomerative complete 0.8
+180,agglomerative complete 0.8
+181,bigrams join 0.40
+182,agglomerative complete 0.8
+183,HDBSCAN eom
+184,agglomerative complete 0.8
+185,agglomerative average 0.8
+186,HDBSCAN eom
+187,agglomerative complete 0.8
+188,HDBSCAN eom
+189,bigrams join 0.40
+190,HDBSCAN eom
+191,agglomerative complete 0.8
+192,HDBSCAN eom
+193,agglomerative average 0.8
+194,agglomerative complete 0.8
+195,bigrams join 0.40
+196,agglomerative complete 0.8
+197,HDBSCAN eom
+198,agglomerative complete 0.8
+199,agglomerative complete 0.8
