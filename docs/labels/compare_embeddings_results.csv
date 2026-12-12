@@ -1,0 +1,11 @@
+method,setting,precision,n,recall,f1,same_pairs,topics,largest,assigned,max_span_h,seconds
+sbert single-pass,join 0.55,0.87,185,0.53,0.66,21523,779,70,0.75,48,7.3
+sbert single-pass,join 0.6,0.87,172,0.49,0.63,16563,803,70,0.67,48,8.4
+sbert single-pass,join 0.65,0.9,139,0.41,0.56,10036,827,46,0.61,48,9.2
+sbert single-pass,join 0.7,0.88,102,0.3,0.44,6986,771,47,0.52,48,10.0
+sbert single-pass,join 0.75,0.95,73,0.23,0.37,4222,675,32,0.41,48,11.1
+sbert single-pass,join 0.8,0.97,38,0.12,0.22,2132,548,21,0.3,48,12.2
+sbert agglomerative average,distance 0.2,1.0,29,0.1,0.17,1209,585,9,0.29,48,0.7
+sbert agglomerative average,distance 0.3,0.97,64,0.2,0.34,3399,859,22,0.5,64,0.7
+sbert agglomerative average,distance 0.4,0.93,120,0.36,0.52,7926,961,42,0.66,69,0.6
+sbert agglomerative average,distance 0.5,0.9,171,0.5,0.65,14074,1015,54,0.8,77,0.7

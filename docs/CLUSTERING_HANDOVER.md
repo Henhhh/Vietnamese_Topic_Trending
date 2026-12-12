@@ -90,6 +90,35 @@ python -m backend.experiments.sweep_thresholds    # labels/sweep_results.csv
 python -m backend.experiments.try_time_window     # labels/window_results.csv
 ```
 
+## Method comparison: pre-screen (12 December 2026)
+
+`python -m backend.experiments.compare_clustering` runs the other methods on the 4,833 trial articles with the same vectors and the 48-hour rule ([labels/compare_results.csv](labels/compare_results.csv)). Precision and recall are on 546 pairs already labelled (rater 1). Those pairs were drawn from single-pass groupings, so the figures **favour single-pass and only say which methods deserve new labels**.
+
+| Method (setting) | Precision | Recall | Articles in topics | Longest topic |
+|---|---|---|---|---|
+| **single-pass, join 0.40 (in use)** | 0.86 | 0.48 | 54% | 48 h |
+| single-pass, join 0.45 | 0.90 | 0.37 | 46% | 48 h |
+| TF-IDF with bigrams, join 0.40 | 0.87 | 0.26 | 46% | 48 h |
+| agglomerative average, distance 0.7 | 0.88 | 0.43 | 67% | 69 h |
+| agglomerative average, distance 0.8 | 0.86 | 0.58 | 83% | 84 h |
+| agglomerative complete, distance 0.8 | 0.88 | 0.31 | 82% | 48 h |
+| HDBSCAN eom | 0.88 | 0.24 | 67% | 242 h |
+
+- Bigrams and HDBSCAN find far fewer of the labelled same-event pairs at about the same precision.
+- Agglomerative with average linkage is the one worth labelling: it groups more articles at a similar precision. It breaks the 48-hour rule, and it is a batch method, while the app adds articles run by run and keeps `topic_id`; adopting it would need a new way of matching topics between runs.
+
+**Embeddings (P4-7).** `python -m backend.experiments.compare_embeddings` replaces only the article vectors with those of `keepitreal/vietnamese-sbert` ([labels/compare_embeddings_results.csv](labels/compare_embeddings_results.csv)); the same warning about the labelled pairs applies.
+
+| Method (setting) | Precision | Recall | Articles in topics | Longest topic |
+|---|---|---|---|---|
+| sbert single-pass, join 0.55 | 0.87 | 0.53 | 75% | 48 h |
+| sbert single-pass, join 0.60 | 0.87 | 0.49 | 67% | 48 h |
+| sbert single-pass, join 0.65 | 0.90 | 0.41 | 61% | 48 h |
+| sbert agglomerative average, distance 0.5 | 0.90 | 0.50 | 80% | 77 h |
+
+- On the labelled pairs, sbert single-pass at 0.55 is at least as good as the method in use on both figures, puts far more articles in topics, keeps the 48-hour rule and stays incremental. It creates about three times as many same-topic pairs (21,523 against 7,551), most of them never labelled, so **its real precision is unknown** until new pairs are labelled.
+- Cost: encoding 4,833 articles took 7 minutes on the CPU (a run would only have to encode new articles, but the vectors must then be stored), and the pipeline would need torch. The model card declares no licence; check that before using it in the app.
+
 ## Known weak points
 
 1. **The accepted minimum is 75%** (team decision, 11 December 2026). On the app's own topics (`app_pairs.xlsx`, 12 December 2026) the precision is 92% with a lower bound of 81%, so the minimum is met. It is one rater's: on an earlier sheet a second rater found only 34% where the first found 86% (kappa 0.18, mostly a stricter reading of "same event"), and no second rater has labelled the app pairs.
@@ -102,4 +131,4 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 
 ## Not done
 
-Embeddings (P4-7), agglomerative or HDBSCAN clustering, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A second rater on `app_pairs.xlsx` is the cheapest way to see whether the 92% holds.
+Labelling new pairs for the embedding variant, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A second rater on `app_pairs.xlsx` is the cheapest way to see whether the 92% holds.
