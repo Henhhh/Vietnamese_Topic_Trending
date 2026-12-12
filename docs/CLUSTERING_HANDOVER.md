@@ -116,7 +116,8 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 | sbert single-pass, join 0.65 | 0.90 | 0.41 | 61% | 48 h |
 | sbert agglomerative average, distance 0.5 | 0.90 | 0.50 | 80% | 77 h |
 
-- On the labelled pairs, sbert single-pass at 0.55 is at least as good as the method in use on both figures, puts far more articles in topics, keeps the 48-hour rule and stays incremental. It creates about three times as many same-topic pairs (21,523 against 7,551), most of them never labelled, so **its real precision is unknown** until new pairs are labelled.
+- On the labelled pairs, sbert single-pass at 0.55 is at least as good as the method in use on both figures, puts far more articles in topics, keeps the 48-hour rule and stays incremental. It creates about three times as many same-topic pairs (21,523 against 7,551), most of them never labelled, so those figures overstate it (see the next bullet).
+- **New pairs, labelled on 12 December** (rater 1, `labels/embedding_pairs.xlsx`): join 0.55 gives 74% (37 of 50, 60-84%), under the 75% minimum; join 0.65 gives 86% (43 of 50, 74-93%), the same as TF-IDF at 0.40 on the same articles. At 0.65 it puts 61% of the articles in topics against 54%. With 50 pairs per setting the intervals are wide and the two cannot be told apart from TF-IDF on precision. The app keeps TF-IDF.
 - Cost: encoding 4,833 articles took 7 minutes on the CPU (a run would only have to encode new articles, but the vectors must then be stored), and the pipeline would need torch. The model card declares no licence; check that before using it in the app.
 
 ## Known weak points
@@ -131,4 +132,4 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 
 ## Not done
 
-Labelling new pairs for the embedding variant, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A second rater on `app_pairs.xlsx` is the cheapest way to see whether the 92% holds.
+Other embedding models, keeping `topic_id` by article overlap, and a second rater for agreement (Cohen's kappa). A second rater on `app_pairs.xlsx` is the cheapest way to see whether the 92% holds.

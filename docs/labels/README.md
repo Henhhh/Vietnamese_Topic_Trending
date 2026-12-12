@@ -44,8 +44,12 @@ One rater for all three sets. Pair 5 of the 300 and pair 43 of the 50 were discu
 | `stricter_pairs.xlsx`, 0.30 / 0.55, topic at most 36 h | 49 (1 `u`) | 41 | **84%** (71-91%) |
 | `stricter_pairs.xlsx`, 0.40 / 0.55, topic at most 48 h | 50 | 43 | **86%** (74-93%) |
 | `app_pairs.xlsx`, the app's own topics (0.40, 48 h), articles after the trial | 49 (1 `u`) | 45 | **92%** (81-97%) |
+| `embedding_pairs.xlsx`, vietnamese-sbert, join 0.55, 48 h | 50 | 37 | **74%** (60-84%) |
+| `embedding_pairs.xlsx`, vietnamese-sbert, join 0.65, 48 h | 50 | 43 | **86%** (74-93%) |
 
 **Second rater (11 December 2026).** A second person labelled the same 100 `stricter_pairs` without seeing the first rater's answers (`stricter_pairs_rater2.xlsx`). Agreement was low: 54 of 99 pairs, Cohen's kappa 0.18. They found 46% (36 h) and 34% (0.40) of the pairs to be one event. Nearly all the difference is one way: 45 pairs the first rater called `1` the second called `0`, mostly different developments of one story (for example the Hanoi gas explosion, the US tariff on Vietnam), which the rule above counts as `1`. The second rater probably read "same event" as "same news item". The decision to use the first rater's labels was made by the team lead; the figures above are therefore one rater's and depend on this reading of "same event". The first rater's labels may also be generous on a few pairs (for example 73 and 97).
+
+Pair 17 of `embedding_pairs` was also discussed with the AI assistant before it was labelled.
 
 What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_results.csv), `sweep_thresholds.py`) and two time rules ([window_results.csv](window_results.csv), `try_time_window.py`). Closing a topic that goes quiet barely helps, because long stories publish every few hours; capping how long a topic can run does.
 
