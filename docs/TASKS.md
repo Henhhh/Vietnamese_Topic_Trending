@@ -106,7 +106,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P7-1 | Pages, top bar, sidebar, restyle, tests and handover on sample data | — | done | — | ✅ |
 | P7-2 | Connect `api.js` to the real API, turn off `SAMPLE_MODE`, set the API address ([steps](FRONTEND_HANDOVER.md)) | W4 | W4 | P6-5 | ✅ |
 | P7-3 | Rewrite `api.test.js` and the `states.test.jsx` mocks against real responses | W4 | W5 | P7-2 | ✅ |
-| P7-4 | Test small screens, loading/empty/error states, original-article links on real data and real devices | W5 | W5 | P7-2 | 🟡 |
+| P7-4 | Test small screens, loading/empty/error states, original-article links on real data and real devices | W5 | W5 | P7-2 | ✅ |
 | P7-5 | Returning to the list keeps the filters (verify with the real API) | W5 | W5 | P7-2 | ✅ |
 | P7-6 | Update the handover and demo script for the real API | W7 | W7 | P7-4 | ✅ |
 
