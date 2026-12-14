@@ -64,6 +64,24 @@ python -m backend.pipeline.clustering.pipeline --db          # topics, topic_art
 3. **Short text.** Title + description is 1–3 sentences; two articles on one event can share no keyword. This is why topics are built from the TF-IDF vectors of the whole text and not only from the 5 keywords.
 4. **The stopword list is hand-made** (the file has a comment for each group). Check new generic words by listing the top keywords again.
 
+## Method comparison: pre-screen (14 December 2026)
+
+`python -m backend.experiments.compare_nlp` (needs `pip install pyvi==0.1.1 yake==0.7.3`) changes one step at a time on the 4,833 trial articles ([labels/compare_nlp_results.csv](labels/compare_nlp_results.csv)). Precision and recall are those of single-pass clustering on the variant's tokens, measured on 839 labelled pairs. The pairs were drawn from groupings built on underthesea tokens, so they favour the main method. A fixed join threshold means something different for each variant, so compare rows with about the same precision.
+
+| Variant | Join | Precision | Recall | Preprocessing |
+|---|---|---|---|---|
+| **main (underthesea, stopword list, numbers dropped)** | 0.40 | 0.90 | 0.51 | 7-14 s |
+| pyvi | 0.40 | 0.90 | 0.52 | 3.5 s |
+| no segmentation (syllables) | 0.45 | 0.89 | 0.51 | 0.3 s |
+| syllables and syllable pairs | 0.40 | 0.91 | 0.40 | 0.6 s |
+| no stopword removal | 0.40 | 0.91 | 0.49 | 13 s |
+| drop words in more than 5% of articles, no list | 0.40 | 0.93 | 0.47 | 10 s |
+| numbers kept | 0.40 | 0.89 | 0.49 | 7 s |
+
+- **For clustering the steps matter little.** pyvi, and no segmentation at all, give the same result as underthesea at about the same precision; without segmentation the step is far faster. Times are from one machine while it was also collecting, so only their rough ratio counts. Stopwords and numbers change the figures by a few points at most.
+- **For keywords they matter, but that is not measured yet.** Syllables make shorter, broader keywords (35% are in more than 2% of the articles, against 21% for the main method, and 38% for plain term frequency). YAKE gives mostly long phrases (9% common) that barely overlap with the main method's (0.07). This share is only a stand-in: longer phrases are rarer by nature. The hand check is `labels/keywords.xlsx` (criteria in [labels/README.md](labels/README.md#checking-keywords-p3)).
+- Not tried: VnCoreNLP, an own news stopword list, cluster-label methods. Keywords need a hand check (Precision@5) before any method is preferred.
+
 ## Full text: not collected (P3-6)
 
 Decided on 9 December 2026 by the team lead: the project uses title and RSS description only, and full text is a direction for later work.
@@ -76,4 +94,4 @@ Not tested: no clustering was run on full text, and recall is not reliably known
 
 ## Not done
 
-Compare methods of every step (pyvi, YAKE, bigrams, own news stopword list, c-TF-IDF labels); Precision@5 on about 100 hand-checked articles.
+An own news stopword list and c-TF-IDF labels; the labels of `keywords.xlsx` (Precision@5 on 50 articles).

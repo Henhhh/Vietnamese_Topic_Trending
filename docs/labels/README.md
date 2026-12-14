@@ -63,6 +63,22 @@ What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_res
 - A story longer than 48 hours becomes several topics. Growth for the 7-day range is mostly "Chưa đủ dữ liệu", because no topic lives long enough to have a previous week.
 - The error rate the team accepts (P4-4) has not been set.
 
+## Checking keywords (P3)
+
+Which keyword method names an article best? Written before any labelling (14 December 2026).
+
+`keywords.xlsx` (made by `python -m backend.experiments.make_keyword_sheet`) holds 50 random trial articles. Under each are the top 5 keywords of seven methods, merged and shuffled. Label every keyword in column `label`. Do **not** open `keywords_key.csv` until you have finished.
+
+The question for each row: **does this keyword help a reader see what the article is about?**
+
+| Label | Meaning |
+|---|---|
+| `1` | Yes: a name, place, event, object or action that is central to the article ("world cup", "giá vàng", "thuế") |
+| `0` | No: a generic word ("tiếp", "thứ", "có thể"), a piece that means nothing alone ("nam tạm", "sung mỹ"), or something beside the point |
+| `u` | Cannot tell |
+
+Judge each keyword on its own, also when a similar one is in the same block ("thuế" and "thuế bổ sung" can both be `1`). The measure is precision@5 per method: the share of its keywords labelled `1`.
+
 ## Rating trend rankings (P5-7)
 
 Does the trend score pick better topics than counting articles? Written before any rating (12 December 2026).

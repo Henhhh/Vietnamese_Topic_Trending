@@ -1,0 +1,915 @@
+row_id,article,keyword,methods
+1,1,xếp,underthesea TF-IDF (main)|syllables|pyvi
+2,1,hạng,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+3,1,việt nam tạm,YAKE
+4,1,kịch bản đi,TF-IDF with pairs
+5,1,tạm xếp,syllables and pairs
+6,1,nam tạm xếp,YAKE
+7,1,mấy tốp,TF-IDF with pairs
+8,1,tạm xếp thứ,YAKE
+9,1,tốp,syllables|pyvi
+10,1,thứ mấy,syllables and pairs
+11,1,tiếp,underthesea TF-IDF (main)|plain term frequency
+12,1,world cup,YAKE
+13,1,đội hạng,syllables and pairs|TF-IDF with pairs
+14,1,hạng world cup,TF-IDF with pairs
+15,1,việt nam,plain term frequency|YAKE
+16,1,xếp thứ,syllables and pairs|TF-IDF with pairs
+17,1,mấy,underthesea TF-IDF (main)|syllables|pyvi
+18,1,cup kịch,syllables and pairs
+19,1,thứ,plain term frequency
+20,1,đội,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+21,2,hiệp định thương,YAKE
+22,2,việt nam,underthesea TF-IDF (main)|plain term frequency|YAKE
+23,2,thuế bổ,syllables and pairs
+24,2,bổ sung mỹ,TF-IDF with pairs
+25,2,giảm,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+26,2,mỹ việt nam,TF-IDF with pairs
+27,2,có thể giảm,TF-IDF with pairs
+28,2,việt nam có thể,TF-IDF with pairs
+29,2,thuế,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+30,2,sung,syllables|syllables and pairs
+31,2,sung mỹ,syllables and pairs
+32,2,nam,YAKE
+33,2,thể giảm,syllables and pairs
+34,2,thể,syllables
+35,2,thuế bổ sung,TF-IDF with pairs|YAKE
+36,2,bổ,syllables
+37,2,việt,pyvi|YAKE
+38,2,bổ sung,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency
+39,2,có thể,underthesea TF-IDF (main)|pyvi|plain term frequency
+40,3,siêu,underthesea TF-IDF (main)|syllables|plain term frequency
+41,3,động lực,underthesea TF-IDF (main)|pyvi
+42,3,thị tphcm,syllables and pairs|YAKE
+43,3,trưởng,syllables
+44,3,đô thị tphcm,TF-IDF with pairs
+45,3,quy hoạch siêu,TF-IDF with pairs|YAKE
+46,3,siêu đô,syllables and pairs
+47,3,chọn động,syllables and pairs
+48,3,quy,syllables
+49,3,tăng trưởng,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency
+50,3,chọn động lực,TF-IDF with pairs|YAKE
+51,3,tphcm chọn,TF-IDF with pairs
+52,3,động lực tăng trưởng,TF-IDF with pairs
+53,3,chọn,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+54,3,quy hoạch,pyvi|plain term frequency
+55,3,siêu đô thị,YAKE
+56,3,tphcm,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+57,3,hoạch siêu,syllables and pairs|YAKE
+58,4,phóng viên,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+59,4,bên,plain term frequency
+60,4,dự apec,underthesea TF-IDF (main)
+61,4,sản trung quốc,YAKE
+62,4,quà,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+63,4,trung quốc tặng,YAKE
+64,4,trung quốc,plain term frequency|YAKE
+65,4,tặng phóng,syllables and pairs
+66,4,túi,underthesea TF-IDF (main)|syllables|pyvi
+67,4,túi quà trung,YAKE
+68,4,phóng,syllables
+69,4,túi quà,syllables and pairs
+70,4,tặng phóng viên,TF-IDF with pairs
+71,4,quà trung,syllables and pairs
+72,4,quà trung quốc,YAKE
+73,4,apec,syllables|pyvi
+74,4,bên túi,TF-IDF with pairs
+75,4,tặng,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency|TF-IDF with pairs
+76,5,thứ,plain term frequency
+77,5,lay tắc,underthesea TF-IDF (main)|YAKE
+78,5,lay,syllables|pyvi
+79,5,cửa khẩu la,TF-IDF with pairs
+80,5,sạt lở,underthesea TF-IDF (main)|plain term frequency
+81,5,700m³,syllables|syllables and pairs
+82,5,đất sạt,YAKE
+83,5,quốc lộ,underthesea TF-IDF (main)|plain term frequency
+84,5,quảng trị,YAKE
+85,5,cửa khẩu,underthesea TF-IDF (main)|pyvi|plain term frequency|TF-IDF with pairs|YAKE
+86,5,la lay,syllables and pairs
+87,5,sạt lở quốc lộ,TF-IDF with pairs
+88,5,15d,syllables|syllables and pairs|pyvi
+89,5,la lay tắc,TF-IDF with pairs
+90,5,tắc,syllables|pyvi
+91,5,cửa khẩu quốc,YAKE
+92,5,700m³ đất,syllables and pairs
+93,5,lộ 15d,syllables and pairs
+94,5,la,syllables
+95,5,m³,underthesea TF-IDF (main)|pyvi|plain term frequency|TF-IDF with pairs
+96,6,kinh doanh thước đo,TF-IDF with pairs
+97,6,thước,syllables
+98,6,thước đo,underthesea TF-IDF (main)|pyvi
+99,6,thước đo chuyển đổi,TF-IDF with pairs
+100,6,đo,syllables
+101,6,hiệu quả kinh,YAKE
+102,6,đo chuyển,syllables and pairs
+103,6,hiệu quả,underthesea TF-IDF (main)|pyvi|plain term frequency
+104,6,quả,syllables
+105,6,lấy hiệu quả,TF-IDF with pairs|YAKE
+106,6,doanh nghiệp nhỏ,YAKE
+107,6,hcm,underthesea TF-IDF (main)|plain term frequency
+108,6,chuyển đổi,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency
+109,6,lấy,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+110,6,nghiệp nhỏ,YAKE
+111,6,chuyển đổi doanh nghiệp,TF-IDF with pairs
+112,6,hcm lấy hiệu,YAKE
+113,6,hcm lấy,syllables and pairs|TF-IDF with pairs
+114,6,kinh doanh,pyvi|plain term frequency
+115,6,lấy hiệu,syllables and pairs
+116,6,doanh,syllables|syllables and pairs
+117,7,đại hội,underthesea TF-IDF (main)|pyvi|plain term frequency
+118,7,vàng,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+119,7,ánh,syllables|syllables and pairs|pyvi
+120,7,thao toàn quốc,YAKE
+121,7,giành hc,TF-IDF with pairs
+122,7,toàn quốc,underthesea TF-IDF (main)|plain term frequency
+123,7,thể thao toàn,YAKE
+124,7,viên giành,syllables and pairs
+125,7,hc,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+126,7,ánh viên giành,TF-IDF with pairs|YAKE
+127,7,ánh viên,underthesea TF-IDF (main)|syllables and pairs
+128,7,thể thao,plain term frequency
+129,7,hc vàng,syllables and pairs|TF-IDF with pairs
+130,7,viên,syllables|pyvi
+131,7,vàng đại hội,TF-IDF with pairs
+132,7,đại hội thể,YAKE
+133,7,hội thể thao,YAKE
+134,7,thao,syllables
+135,8,xanh lợi,TF-IDF with pairs
+136,8,doanh,syllables
+137,8,kinh tế,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+138,8,doanh nghiệp gắn,YAKE
+139,8,doanh nghiệp kinh tế,TF-IDF with pairs
+140,8,kinh tế xanh,TF-IDF with pairs|YAKE
+141,8,dân trí,YAKE
+142,8,tế,syllables
+143,8,doanh nghiệp,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+144,8,kinh,syllables|syllables and pairs
+145,8,lợi,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+146,8,giá trị kinh,YAKE
+147,8,giảm phát,underthesea TF-IDF (main)|pyvi
+148,8,bảo đảm,plain term frequency
+149,8,xanh,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+150,8,tế xanh,syllables and pairs
+151,9,báo,underthesea TF-IDF (main)|pyvi|plain term frequency
+152,9,báo đông nam,TF-IDF with pairs|YAKE
+153,9,đông nam á nhắc,TF-IDF with pairs
+154,9,á nhắc,underthesea TF-IDF (main)|TF-IDF with pairs
+155,9,á nhắc đặc biệt,TF-IDF with pairs
+156,9,nhắc,syllables|pyvi
+157,9,báo đông,syllables and pairs
+158,9,nam,syllables|syllables and pairs|pyvi
+159,9,việt nam,plain term frequency|YAKE
+160,9,world cup,YAKE
+161,9,cup,plain term frequency
+162,9,đặc biệt u17,TF-IDF with pairs
+163,9,việt nam trở,YAKE
+164,9,đông nam,underthesea TF-IDF (main)|syllables and pairs|YAKE
+165,9,u17,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+166,9,đông,syllables|syllables and pairs|pyvi
+167,9,world,underthesea TF-IDF (main)|syllables|plain term frequency
+168,10,sàn,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+169,10,việt nam,YAKE
+170,10,robusta,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+171,10,dịch,syllables
+172,10,giao dịch robusta,TF-IDF with pairs|YAKE
+173,10,hcm,syllables|pyvi
+174,10,dịch robusta,syllables and pairs
+175,10,sàn giao,syllables and pairs|YAKE
+176,10,sàn giao dịch,TF-IDF with pairs|YAKE
+177,10,tp.hcm,underthesea TF-IDF (main)|plain term frequency
+178,10,robusta tp.hcm,TF-IDF with pairs
+179,10,ít nhất,underthesea TF-IDF (main)|pyvi|plain term frequency
+180,10,ít nhất sàn,TF-IDF with pairs
+181,10,giao dịch,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|YAKE
+182,10,giao,syllables
+183,11,lạng,underthesea TF-IDF (main)|syllables|syllables and pairs|plain term frequency
+184,11,đầu tư,underthesea TF-IDF (main)|pyvi|plain term frequency
+185,11,quảng trường,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+186,11,chủ trương,underthesea TF-IDF (main)|pyvi|plain term frequency
+187,11,trường lạng sơn,YAKE
+188,11,phê duyệt,underthesea TF-IDF (main)|pyvi|plain term frequency
+189,11,chủ trương đầu tư,TF-IDF with pairs
+190,11,phê duyệt chủ trương,TF-IDF with pairs
+191,11,phê duyệt chủ,YAKE
+192,11,trương đầu,syllables and pairs
+193,11,lạng sơn,syllables and pairs|pyvi|TF-IDF with pairs|YAKE
+194,11,trương,syllables
+195,11,sơn,syllables
+196,11,phê,syllables
+197,11,chủ trương đầu,YAKE
+198,11,quảng trường lạng,TF-IDF with pairs
+199,11,duyệt chủ trương,YAKE
+200,11,duyệt,syllables
+201,11,duyệt chủ,syllables and pairs
+202,12,mật,syllables
+203,12,lạc tuyệt mật,YAKE
+204,12,liên lạc,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs|YAKE
+205,12,cố,syllables
+206,12,sự cố,underthesea TF-IDF (main)|pyvi|plain term frequency
+207,12,mạng liên lạc,TF-IDF with pairs|YAKE
+208,12,gặp sự,syllables and pairs
+209,12,mạng,underthesea TF-IDF (main)|syllables|pyvi
+210,12,tuyệt mật,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs|YAKE
+211,12,lạc,syllables
+212,12,liên lạc tuyệt mật,TF-IDF with pairs
+213,12,gặp,underthesea TF-IDF (main)|pyvi|plain term frequency
+214,12,liên lạc tuyệt,YAKE
+215,12,mỹ,plain term frequency
+216,12,gặp sự cố,TF-IDF with pairs
+217,12,mạng liên,syllables and pairs
+218,12,tuyệt,syllables
+219,12,lạc tuyệt,syllables and pairs
+220,13,starlink,underthesea TF-IDF (main)|syllables|pyvi
+221,13,crimea,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+222,13,modem,underthesea TF-IDF (main)|syllables|pyvi
+223,13,giúp,plain term frequency
+224,13,giúp ukraine,syllables and pairs
+225,13,cầu crimea,syllables and pairs|TF-IDF with pairs
+226,13,kích,syllables
+227,13,modem bay,syllables and pairs|TF-IDF with pairs|YAKE
+228,13,ukraine tập kích,YAKE
+229,13,giúp ukraine tập,YAKE
+230,13,ukraine,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+231,13,tập kích cầu,pyvi|YAKE
+232,13,bay giúp,syllables and pairs|TF-IDF with pairs
+233,13,bay,plain term frequency
+234,13,crimea starlink,TF-IDF with pairs
+235,13,kích cầu crimea,YAKE
+236,13,cầu,underthesea TF-IDF (main)|plain term frequency
+237,14,bách ngăn,syllables and pairs
+238,14,kỳ loạt,TF-IDF with pairs
+239,14,bách ngăn thiếu,YAKE
+240,14,nguy cơ lỗi,TF-IDF with pairs
+241,14,cấp bách,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+242,14,điện,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+243,14,án nguy,syllables and pairs
+244,14,loạt dự,syllables and pairs
+245,14,đích,underthesea TF-IDF (main)|syllables|pyvi
+246,14,dự án,underthesea TF-IDF (main)|pyvi|plain term frequency
+247,14,kỳ,plain term frequency
+248,14,lỗi hẹn,syllables and pairs|TF-IDF with pairs
+249,14,bách,syllables
+250,14,hẹn,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+251,14,hẹn đích,TF-IDF with pairs
+252,14,án,syllables
+253,14,cấp bách ngăn,YAKE
+254,14,ngăn thiếu điện,YAKE
+255,14,hẹn về đích,YAKE
+256,14,dự án nguy cơ,TF-IDF with pairs
+257,14,cơ lỗi,syllables and pairs
+258,15,tăng lương,syllables and pairs|TF-IDF with pairs
+259,15,doanh nghiệp dự kiến,TF-IDF with pairs
+260,15,tuyển dụng,pyvi
+261,15,nghiệp dự,syllables and pairs
+262,15,nghiệp việt tham,YAKE
+263,15,lương,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+264,15,dự kiến,underthesea TF-IDF (main)|pyvi|plain term frequency
+265,15,doanh,syllables
+266,15,kiến tăng,syllables and pairs|YAKE
+267,15,lương doanh nghiệp,TF-IDF with pairs
+268,15,doanh nghiệp,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|YAKE
+269,15,dự kiến tăng,TF-IDF with pairs
+270,15,khảo sát,plain term frequency
+271,15,doanh nghiệp việt,YAKE
+272,15,một nửa,underthesea TF-IDF (main)
+273,15,kiến,syllables
+274,15,nghiệp,syllables
+275,15,kiến tăng lương,YAKE
+276,15,tăng,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+277,16,siêu phẩm,underthesea TF-IDF (main)
+278,16,nam tạo,syllables and pairs
+279,16,nút u17,TF-IDF with pairs
+280,16,tạo,plain term frequency
+281,16,bại,syllables
+282,16,u17 bỉ,syllables and pairs
+283,16,nút,underthesea TF-IDF (main)|syllables
+284,16,việt nam tạo,TF-IDF with pairs|YAKE
+285,16,việt nam,plain term frequency|YAKE
+286,16,phẩm nhận,syllables and pairs
+287,16,bỉ,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+288,16,thất,syllables
+289,16,u17,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+290,16,thất bại sát,TF-IDF with pairs|YAKE
+291,16,bại sát nút,YAKE
+292,16,nhận thất bại,YAKE
+293,16,sát nút,pyvi
+294,16,siêu phẩm nhận,TF-IDF with pairs
+295,16,bại sát,syllables and pairs
+296,16,thất bại,underthesea TF-IDF (main)|pyvi|plain term frequency
+297,16,phẩm,pyvi
+298,17,vực,syllables
+299,17,sống,underthesea TF-IDF (main)
+300,17,khu vực vụ,TF-IDF with pairs
+301,17,hà nội yêu cầu,TF-IDF with pairs
+302,17,dời,syllables
+303,17,nội yêu,syllables and pairs|YAKE
+304,17,khu vực,underthesea TF-IDF (main)|pyvi|plain term frequency
+305,17,nội yêu cầu,YAKE
+306,17,chủ tịch hà nội,TF-IDF with pairs
+307,17,di dời ngay,TF-IDF with pairs
+308,17,dời ngay,syllables and pairs
+309,17,di,syllables
+310,17,tịch hà,syllables and pairs
+311,17,yêu,syllables
+312,17,yêu cầu,underthesea TF-IDF (main)|pyvi|YAKE
+313,17,cầu di,syllables and pairs
+314,17,hà nội,plain term frequency
+315,17,tịch hà nội,YAKE
+316,17,vực vụ,syllables and pairs
+317,17,yêu cầu di dời,TF-IDF with pairs
+318,17,nổ,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+319,17,chủ tịch,pyvi|plain term frequency|YAKE
+320,17,di dời,underthesea TF-IDF (main)|pyvi|plain term frequency
+321,18,nhận trợ cấp,YAKE
+322,18,sang,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+323,18,campuchia có thể,TF-IDF with pairs
+324,18,lào campuchia,syllables and pairs|TF-IDF with pairs
+325,18,campuchia,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+326,18,từng sang giúp,YAKE
+327,18,trợ cấp,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+328,18,giúp,plain term frequency
+329,18,tối đa,underthesea TF-IDF (main)|pyvi
+330,18,trợ,syllables
+331,18,sang giúp,syllables and pairs|TF-IDF with pairs|YAKE
+332,18,lào,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+333,18,giúp lào,syllables and pairs|TF-IDF with pairs|YAKE
+334,18,đa,syllables
+335,18,sang giúp lào,YAKE
+336,18,cấp tối,syllables and pairs
+337,19,không chỉ,plain term frequency
+338,19,cơm giảm giá,TF-IDF with pairs|YAKE
+339,19,giảm giá,underthesea TF-IDF (main)|pyvi|plain term frequency
+340,19,cơm giảm,syllables and pairs
+341,19,chờ đợi,YAKE
+342,19,đĩa cơm,syllables and pairs|TF-IDF with pairs|YAKE
+343,19,đĩa cơm giảm,YAKE
+344,19,phở,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+345,19,phở đĩa,syllables and pairs|TF-IDF with pairs
+346,19,đợi,syllables
+347,19,bán hàng,YAKE
+348,19,tô,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+349,19,cơm,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+350,19,giảm giá không chỉ,TF-IDF with pairs
+351,19,tô phở,syllables and pairs
+352,19,đĩa,underthesea TF-IDF (main)|syllables|pyvi
+353,20,premier league,TF-IDF with pairs|YAKE
+354,20,lên tiếng,underthesea TF-IDF (main)|plain term frequency
+355,20,giận,syllables|syllables and pairs
+356,20,chối bàn thắng,YAKE
+357,20,btc premier league,YAKE
+358,20,btc,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+359,20,thắng,plain term frequency
+360,20,premier,syllables|syllables and pairs|pyvi
+361,20,nổi giận,underthesea TF-IDF (main)|pyvi
+362,20,từ chối,underthesea TF-IDF (main)|pyvi|TF-IDF with pairs
+363,20,haaland,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+364,20,btc premier,syllables and pairs|TF-IDF with pairs|YAKE
+365,20,haaland nổi giận,YAKE
+366,20,chối,syllables
+367,20,bàn,plain term frequency
+368,21,đất thu,syllables and pairs
+369,21,định giá đất,YAKE
+370,21,đỏ,syllables
+371,21,giá,plain term frequency
+372,21,thu hồi đất,YAKE
+373,21,thu,syllables
+374,21,thu hồi,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+375,21,cấp sổ đỏ,TF-IDF with pairs
+376,21,sổ đỏ,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+377,21,giá đất,syllables and pairs|TF-IDF with pairs
+378,21,quy định,underthesea TF-IDF (main)|pyvi
+379,21,sổ đỏ giá,TF-IDF with pairs
+380,21,đất,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+381,21,cấp,underthesea TF-IDF (main)|pyvi|plain term frequency
+382,21,xác định giá,YAKE
+383,21,hồi đất,YAKE
+384,21,sổ,syllables
+385,21,hồi,syllables
+386,21,cấp sổ,syllables and pairs
+387,22,dắt thăm,TF-IDF with pairs
+388,22,musk,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+389,22,jensen huang,YAKE
+390,22,elon musk,YAKE
+391,22,elon musk dắt,YAKE
+392,22,tỉ phú,underthesea TF-IDF (main)|pyvi
+393,22,elon,syllables|plain term frequency
+394,22,phú elon musk,YAKE
+395,22,phú elon,syllables and pairs|YAKE
+396,22,jensen,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+397,22,huang,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+398,22,thăm jensen,TF-IDF with pairs
+399,22,musk dắt,syllables and pairs|TF-IDF with pairs
+400,22,dắt,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+401,23,dịch vụ,pyvi|plain term frequency
+402,23,dịch vụ hành chính,TF-IDF with pairs
+403,23,người dân dịch vụ,TF-IDF with pairs
+404,23,công,underthesea TF-IDF (main)|pyvi|plain term frequency
+405,23,chính công,syllables and pairs|YAKE
+406,23,khảo,syllables
+407,23,dịch,syllables
+408,23,hài lòng người dân,TF-IDF with pairs
+409,23,sự hài,syllables and pairs
+410,23,sát sự,syllables and pairs
+411,23,khảo sát,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|YAKE
+412,23,hài lòng,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+413,23,khảo sát sự,TF-IDF with pairs
+414,23,hài,syllables
+415,23,sát,syllables
+416,23,vụ hành,syllables and pairs
+417,23,hành chính,underthesea TF-IDF (main)|pyvi|YAKE
+418,23,người dân,underthesea TF-IDF (main)|plain term frequency
+419,23,lòng,syllables
+420,23,hành chính công,TF-IDF with pairs|YAKE
+421,24,bình chủ,syllables and pairs
+422,24,nhà thay tướng,TF-IDF with pairs|YAKE
+423,24,clb đà,syllables and pairs
+424,24,clb ninh bình,TF-IDF with pairs|YAKE
+425,24,ninh,syllables|pyvi
+426,24,vận,pyvi
+427,24,nẵng,syllables
+428,24,clb,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+429,24,thay tướng đổi,YAKE
+430,24,đổi vận,underthesea TF-IDF (main)
+431,24,ninh bình,underthesea TF-IDF (main)|plain term frequency
+432,24,clb ninh,syllables and pairs
+433,24,kết quả,underthesea TF-IDF (main)|pyvi|plain term frequency
+434,24,tướng,pyvi
+435,24,nhà thay,syllables and pairs
+436,24,clb đà nẵng,TF-IDF with pairs
+437,24,kết quả clb,TF-IDF with pairs
+438,24,thay tướng,underthesea TF-IDF (main)
+439,24,đà nẵng,plain term frequency
+440,24,tướng đổi vận,YAKE
+441,24,chủ,plain term frequency
+442,24,đoán,syllables
+443,24,chủ nhà thay,YAKE
+444,24,đà,syllables
+445,25,bỉ,plain term frequency
+446,25,suýt,underthesea TF-IDF (main)|syllables|pyvi
+447,25,ngáng,underthesea TF-IDF (main)|syllables|pyvi|TF-IDF with pairs
+448,25,fvs thú,syllables and pairs
+449,25,chân bỉ,syllables and pairs|TF-IDF with pairs
+450,25,giúp,plain term frequency
+451,25,công nghệ fvs thú vị,TF-IDF with pairs
+452,25,chân,plain term frequency
+453,25,fvs,syllables|syllables and pairs|pyvi
+454,25,nghệ fvs,syllables and pairs|YAKE
+455,25,việt nam,plain term frequency|YAKE
+456,25,soi,underthesea TF-IDF (main)|syllables|pyvi
+457,25,var,underthesea TF-IDF (main)|syllables|pyvi
+458,25,ngáng chân,TF-IDF with pairs
+459,25,nam ngáng,syllables and pairs
+460,25,nam ngáng chân,YAKE
+461,25,việt nam ngáng,YAKE
+462,25,công nghệ fvs,underthesea TF-IDF (main)|plain term frequency|TF-IDF with pairs|YAKE
+463,26,dân,pyvi|YAKE
+464,26,tổ quốc,underthesea TF-IDF (main)|pyvi|plain term frequency
+465,26,xóa lõm sóng,YAKE
+466,26,vùng xa tổ quốc,TF-IDF with pairs
+467,26,người dân vùng xa,TF-IDF with pairs
+468,26,người dân,plain term frequency
+469,26,sóng,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+470,26,lõm sóng,syllables and pairs|YAKE
+471,26,sóng người dân,TF-IDF with pairs
+472,26,vùng,syllables
+473,26,vùng xa,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+474,26,lõm,underthesea TF-IDF (main)|syllables|syllables and pairs|plain term frequency
+475,26,xa,syllables
+476,26,xóa lõm,syllables and pairs|pyvi|TF-IDF with pairs|YAKE
+477,26,xóa,underthesea TF-IDF (main)|syllables
+478,26,trạm phát sóng,YAKE
+479,27,vtv9 open,syllables and pairs|TF-IDF with pairs
+480,27,đoạt cú,syllables and pairs|TF-IDF with pairs
+481,27,đúp vô địch,TF-IDF with pairs
+482,27,pickleball,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+483,27,quang dương,YAKE
+484,27,open,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+485,27,cú,plain term frequency
+486,27,hoàng nam thi,YAKE
+487,27,đúp,syllables|pyvi
+488,27,đoạt,underthesea TF-IDF (main)|syllables|pyvi
+489,27,vtv9,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|TF-IDF with pairs
+490,27,giải,plain term frequency
+491,27,gieo sầu,YAKE
+492,27,hoàng nam,underthesea TF-IDF (main)|plain term frequency|YAKE
+493,27,địch giải pickleball,YAKE
+494,27,pickleball vtv9,syllables and pairs|TF-IDF with pairs
+495,27,đúp vô,syllables and pairs
+496,28,biên chế tàu,YAKE
+497,28,nga biên chế,YAKE
+498,28,ngầm hạt nhân,TF-IDF with pairs|YAKE
+499,28,tàu ngầm hạt,YAKE
+500,28,đầu tiên trang bị,TF-IDF with pairs
+501,28,hạt nhân,underthesea TF-IDF (main)|pyvi|plain term frequency
+502,28,tàu,plain term frequency
+503,28,ngầm hạt,syllables and pairs
+504,28,nga,plain term frequency
+505,28,tên,syllables
+506,28,tên lửa,underthesea TF-IDF (main)|pyvi
+507,28,tiên trang,syllables and pairs
+508,28,hạt,syllables
+509,28,trang bị tên lửa,TF-IDF with pairs
+510,28,lửa,syllables
+511,28,tàu ngầm,syllables and pairs|pyvi|TF-IDF with pairs
+512,28,zircon,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi
+513,28,nga vladimir putin,YAKE
+514,28,ngầm,underthesea TF-IDF (main)|syllables|syllables and pairs|plain term frequency
+515,28,trang bị,underthesea TF-IDF (main)|pyvi|plain term frequency|TF-IDF with pairs
+516,29,cáo bộ,syllables and pairs
+517,29,biên chế giai đoạn,TF-IDF with pairs
+518,29,báo cáo bộ,TF-IDF with pairs
+519,29,bộ,plain term frequency
+520,29,chính trị phương,YAKE
+521,29,báo cáo,underthesea TF-IDF (main)|pyvi|plain term frequency
+522,29,cáo bộ chính,YAKE
+523,29,biên,syllables
+524,29,phạm thị thanh,YAKE
+525,29,chế giai,syllables and pairs
+526,29,trị phương,syllables and pairs
+527,29,giai,syllables
+528,29,án biên,syllables and pairs
+529,29,đoạn,syllables
+530,29,đầu báo cáo,TF-IDF with pairs
+531,29,phương án,underthesea TF-IDF (main)|pyvi
+532,29,biên chế giai,YAKE
+533,29,biên chế,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+534,29,cáo,syllables
+535,29,giai đoạn,underthesea TF-IDF (main)|pyvi|plain term frequency
+536,29,chế,syllables
+537,29,phương án biên chế,TF-IDF with pairs
+538,29,chính trị,underthesea TF-IDF (main)|pyvi|plain term frequency
+539,29,chế giai đoạn,YAKE
+540,30,doanh nghiệp xuất,YAKE
+541,30,quán,underthesea TF-IDF (main)|syllables|pyvi
+542,30,quán nóng,TF-IDF with pairs
+543,30,sân,syllables
+544,30,khẩu cà,syllables and pairs
+545,30,xuất khẩu cà phê,TF-IDF with pairs
+546,30,nóng,underthesea TF-IDF (main)|pyvi
+547,30,doanh nghiệp xuất khẩu,TF-IDF with pairs
+548,30,sân nhà,underthesea TF-IDF (main)|pyvi
+549,30,cuộc,plain term frequency
+550,30,cà phê,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+551,30,cà phê đổ,TF-IDF with pairs
+552,30,cà,syllables|syllables and pairs
+553,30,doanh nghiệp,plain term frequency
+554,30,mở,plain term frequency
+555,30,xuất khẩu,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+556,30,nghiệp xuất khẩu,YAKE
+557,30,cuộc đua,YAKE
+558,30,phê,syllables|syllables and pairs
+559,30,khẩu,syllables
+560,30,nghiệp xuất,syllables and pairs|YAKE
+561,31,nội bắt,syllables and pairs
+562,31,tổng thống,underthesea TF-IDF (main)|pyvi|plain term frequency
+563,31,chính thức việt,YAKE
+564,31,bắt đầu,underthesea TF-IDF (main)|pyvi
+565,31,thống,syllables
+566,31,azerbaijan,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+567,31,phu nhân,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+568,31,đầu thăm,syllables and pairs
+569,31,thăm,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+570,31,việt nam,plain term frequency|YAKE
+571,31,thăm việt nam,YAKE
+572,31,hà nội bắt đầu,TF-IDF with pairs
+573,31,phu,syllables|syllables and pairs
+574,31,azerbaijan phu nhân,TF-IDF with pairs
+575,31,việt,syllables
+576,31,bắt đầu thăm,TF-IDF with pairs|YAKE
+577,31,thức việt nam,YAKE
+578,32,thấp,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs|YAKE
+579,32,miếng thấp,TF-IDF with pairs
+580,32,giá,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+581,32,quanh,syllables|pyvi
+582,32,giá vàng,syllables and pairs
+583,32,nhất tính,underthesea TF-IDF (main)
+584,32,vàng miếng,syllables and pairs|TF-IDF with pairs|YAKE
+585,32,miếng,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+586,32,giá vàng miếng,YAKE
+587,32,miếng quanh,YAKE
+588,32,vàng miếng quanh,YAKE
+589,32,vàng,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+590,32,bán,plain term frequency
+591,33,cụm,syllables
+592,33,mép,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+593,33,thị vải,syllables and pairs|TF-IDF with pairs|YAKE
+594,33,tập đoàn,pyvi|plain term frequency
+595,33,biển cái mép,YAKE
+596,33,thị,underthesea TF-IDF (main)|plain term frequency|TF-IDF with pairs
+597,33,vải,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+598,33,cảng,syllables|pyvi
+599,33,cái mép,syllables and pairs|TF-IDF with pairs|YAKE
+600,33,hãng tàu hàng,YAKE
+601,33,cái,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+602,33,siêu cảng,underthesea TF-IDF (main)
+603,33,cảng cái mép,YAKE
+604,33,mép thị,syllables and pairs|TF-IDF with pairs
+605,34,hà nội thua,TF-IDF with pairs
+606,34,cup clb đông,YAKE
+607,34,ngược,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+608,34,an hà,syllables and pairs
+609,34,clb mạnh,syllables and pairs|TF-IDF with pairs
+610,34,johor darul tazim,YAKE
+611,34,thua ngược,syllables and pairs|TF-IDF with pairs
+612,34,ngược clb,syllables and pairs
+613,34,ngược clb mạnh,YAKE
+614,34,hà,syllables
+615,34,malaysia công an,TF-IDF with pairs
+616,34,malaysia,underthesea TF-IDF (main)|syllables|pyvi
+617,34,clb,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+618,34,nội thua,syllables and pairs
+619,34,thua,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+620,34,mạnh nhất malaysia,YAKE
+621,34,clb đông nam,YAKE
+622,34,hà nội,plain term frequency
+623,34,công an,underthesea TF-IDF (main)|pyvi|plain term frequency
+624,34,mạnh malaysia,TF-IDF with pairs
+625,35,học,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+626,35,luyện,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency|TF-IDF with pairs
+627,35,buổi biến,TF-IDF with pairs
+628,35,biến thành,syllables and pairs|YAKE
+629,35,biến,underthesea TF-IDF (main)|pyvi|plain term frequency
+630,35,buổi,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+631,35,thi,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+632,35,dạy,syllables|syllables and pairs
+633,35,biến thành luyện,YAKE
+634,35,chủ tịch quốc,YAKE
+635,35,thành luyện,syllables and pairs|TF-IDF with pairs|YAKE
+636,35,thi học,syllables and pairs|TF-IDF with pairs
+637,35,luyện thi,syllables and pairs|TF-IDF with pairs
+638,35,thành luyện thi,YAKE
+639,36,khoán khởi,syllables and pairs
+640,36,trần,underthesea TF-IDF (main)
+641,36,phiếu dầu khí,YAKE
+642,36,phiếu,syllables
+643,36,cổ phiếu,underthesea TF-IDF (main)|pyvi|plain term frequency
+644,36,loạt cổ,syllables and pairs
+645,36,khoán,syllables
+646,36,khởi sắc dịp,YAKE
+647,36,dịp kỷ niệm,TF-IDF with pairs|YAKE
+648,36,dầu khí,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+649,36,cổ phiếu dầu khí,TF-IDF with pairs
+650,36,chứng,syllables
+651,36,khí tăng,syllables and pairs
+652,36,khoán khởi sắc,YAKE
+653,36,dầu khí tăng,TF-IDF with pairs
+654,36,dầu,syllables
+655,36,khởi sắc,underthesea TF-IDF (main)|pyvi|plain term frequency
+656,36,chứng khoán,pyvi|plain term frequency
+657,36,khí tăng trần,YAKE
+658,36,chứng khoán khởi sắc,TF-IDF with pairs
+659,36,cổ,syllables
+660,36,kỷ niệm,underthesea TF-IDF (main)|pyvi
+661,36,phiếu dầu,syllables and pairs
+662,36,dịp,plain term frequency
+663,37,bemes,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+664,37,di dời cư dân,TF-IDF with pairs
+665,37,dân mong,syllables and pairs
+666,37,cư dân mong,TF-IDF with pairs
+667,37,cư,syllables
+668,37,dân mong sớm,YAKE
+669,37,dời,syllables
+670,37,ct6 kiến,syllables and pairs
+671,37,cuộc sống,plain term frequency|YAKE
+672,37,định cuộc sống,YAKE
+673,37,di dời,plain term frequency
+674,37,mong,underthesea TF-IDF (main)|syllables|pyvi
+675,37,kiến hưng bemes,TF-IDF with pairs
+676,37,ct6,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+677,37,kiến,pyvi
+678,37,kiến hưng,underthesea TF-IDF (main)|YAKE
+679,37,đoàn mường thanh,YAKE
+680,37,hưng bemes,syllables and pairs
+681,37,cư dân,underthesea TF-IDF (main)|pyvi|plain term frequency
+682,38,gái tuổi,TF-IDF with pairs
+683,38,mất tích tắm,TF-IDF with pairs
+684,38,bé gái,syllables and pairs|TF-IDF with pairs
+685,38,tắm biển,syllables and pairs
+686,38,mất tích,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+687,38,thể bé gái,YAKE
+688,38,gái,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+689,38,mất,syllables
+690,38,thi thể,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|YAKE
+691,38,bé,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+692,38,tìm,syllables
+693,38,thi thể bé,TF-IDF with pairs
+694,38,biển,plain term frequency
+695,38,tuổi mất tích,YAKE
+696,38,thể bé,syllables and pairs
+697,38,tắm,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|TF-IDF with pairs
+698,38,tích khi tắm,YAKE
+699,39,sân bay long,YAKE
+700,39,dời sang,syllables and pairs|TF-IDF with pairs
+701,39,thành,plain term frequency
+702,39,chi phí tăng,TF-IDF with pairs|YAKE
+703,39,sang sân bay,TF-IDF with pairs
+704,39,sân bay,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+705,39,hiệp hội logistics,TF-IDF with pairs|YAKE
+706,39,long thành,YAKE
+707,39,sân,syllables
+708,39,long,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+709,39,sang sân,syllables and pairs
+710,39,sang,syllables|plain term frequency
+711,39,logistics,underthesea TF-IDF (main)|syllables|pyvi
+712,39,lo chi,syllables and pairs
+713,39,bay long thành,YAKE
+714,39,bay,syllables
+715,39,chi phí,plain term frequency
+716,39,hội logistics,syllables and pairs
+717,39,dời,underthesea TF-IDF (main)|pyvi
+718,39,hiệp hội,underthesea TF-IDF (main)|pyvi
+719,40,nơi,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+720,40,quảng ngãi di dời,TF-IDF with pairs
+721,40,dời dân,syllables and pairs
+722,40,bờ nơi,TF-IDF with pairs
+723,40,đường ngập,syllables and pairs
+724,40,ngập,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+725,40,di dời,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+726,40,quảng ngãi,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+727,40,bờ,underthesea TF-IDF (main)|pyvi|plain term frequency
+728,40,quảng ngãi ngập,YAKE
+729,40,ngãi,syllables
+730,40,nơi quảng ngãi,TF-IDF with pairs
+731,40,nước sông tràn,YAKE
+732,40,dời,syllables|syllables and pairs
+733,40,nước sông,YAKE
+734,40,ngãi ngập sâu,YAKE
+735,40,sông tràn,syllables and pairs|TF-IDF with pairs
+736,40,di,syllables
+737,41,tăng,syllables
+738,41,hướng tuần,TF-IDF with pairs
+739,41,ipo anthropic,TF-IDF with pairs
+740,41,tuần tăng,syllables and pairs
+741,41,tuần,syllables
+742,41,thứ,plain term frequency
+743,41,hướng tới tuần,YAKE
+744,41,ipo của anthropic,YAKE
+745,41,thương vụ ipo,TF-IDF with pairs|YAKE
+746,41,anthropic,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency|YAKE
+747,41,tư,underthesea TF-IDF (main)|pyvi
+748,41,ipo,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+749,41,thương vụ,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+750,41,vụ ipo,syllables and pairs
+751,41,hướng,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+752,41,thứ tư,syllables and pairs|TF-IDF with pairs
+753,41,tuần tăng thứ,YAKE
+754,42,jerusalem,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+755,42,quang liêm ra quân,TF-IDF with pairs
+756,42,liêm,syllables|syllables and pairs|pyvi
+757,42,masters,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+758,42,giải,underthesea TF-IDF (main)|plain term frequency
+759,42,quang liêm,underthesea TF-IDF (main)|syllables and pairs|plain term frequency|TF-IDF with pairs|YAKE
+760,42,quân,syllables
+761,42,ra quân,underthesea TF-IDF (main)|pyvi|plain term frequency
+762,42,giải jerusalem masters,YAKE
+763,42,quang,syllables|pyvi
+764,42,quang liêm tiếp,YAKE
+765,42,giải jerusalem,TF-IDF with pairs
+766,42,jerusalem masters,syllables and pairs|YAKE
+767,42,quân giải jerusalem,YAKE
+768,43,trừ sâu,syllables and pairs|pyvi|YAKE
+769,43,chứa,underthesea TF-IDF (main)|plain term frequency
+770,43,thuốc trừ sâu phép,TF-IDF with pairs
+771,43,chứa thuốc trừ,YAKE
+772,43,thuốc trừ,syllables and pairs
+773,43,trừ,syllables
+774,43,dâu,syllables|syllables and pairs
+775,43,nhập khẩu chứa,YAKE
+776,43,lô dâu,syllables and pairs
+777,43,khẩu,syllables
+778,43,thuốc,syllables|pyvi
+779,43,khẩu chứa thuốc,YAKE
+780,43,lô dâu tây,TF-IDF with pairs
+781,43,thuốc trừ sâu,underthesea TF-IDF (main)|plain term frequency|TF-IDF with pairs|YAKE
+782,43,dâu tây,underthesea TF-IDF (main)|pyvi|plain term frequency|TF-IDF with pairs
+783,43,lô,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+784,43,nhập khẩu,underthesea TF-IDF (main)|pyvi|plain term frequency
+785,44,xem,underthesea TF-IDF (main)|syllables|pyvi
+786,44,gặp,plain term frequency
+787,44,tuyển việt nam,YAKE
+788,44,nam gặp kyrgyzstan,YAKE
+789,44,việt nam gặp,YAKE
+790,44,kyrgyzstan,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+791,44,đấu tuyển việt nam,TF-IDF with pairs
+792,44,tiếp trận,syllables and pairs
+793,44,đấu tuyển,underthesea TF-IDF (main)|syllables and pairs|TF-IDF with pairs
+794,44,trận đấu tuyển,TF-IDF with pairs
+795,44,trận,underthesea TF-IDF (main)|plain term frequency
+796,44,tuyển,syllables|pyvi
+797,44,việt nam,plain term frequency|YAKE
+798,44,tuyển việt,YAKE
+799,44,trận đấu,pyvi
+800,44,trực tiếp,underthesea TF-IDF (main)|pyvi|plain term frequency
+801,44,gặp kyrgyzstan,syllables and pairs|TF-IDF with pairs
+802,44,trực,syllables
+803,44,đấu,syllables
+804,44,xem trực,syllables and pairs
+805,45,hầu bao,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+806,45,giới trung lưu,TF-IDF with pairs|YAKE
+807,45,áo,syllables
+808,45,lông,syllables
+809,45,giới,plain term frequency
+810,45,trung lưu,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+811,45,hầu,syllables
+812,45,lông vũ cao cấp,TF-IDF with pairs
+813,45,lưu trung quốc,YAKE
+814,45,lông vũ,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency
+815,45,giới trung,syllables and pairs
+816,45,thắt hầu bao,YAKE
+817,45,trung,syllables
+818,45,thắt,underthesea TF-IDF (main)|pyvi
+819,45,bao quay,syllables and pairs
+820,45,quốc thắt hầu,YAKE
+821,45,cao cấp,plain term frequency
+822,45,lưng,underthesea TF-IDF (main)|syllables|pyvi
+823,45,trung quốc thắt,YAKE
+824,45,hầu bao quay,TF-IDF with pairs
+825,46,km tổng,syllables and pairs
+826,46,cao tốc xây,TF-IDF with pairs
+827,46,tuyến,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+828,46,tây,syllables|syllables and pairs|pyvi
+829,46,chủ trương,pyvi|plain term frequency
+830,46,dài,plain term frequency
+831,46,xây ba tuyến,YAKE
+832,46,vực tây bắc,YAKE
+833,46,cao tốc,underthesea TF-IDF (main)|pyvi|plain term frequency|TF-IDF with pairs
+834,46,tây bắc,underthesea TF-IDF (main)|YAKE
+835,46,km,syllables
+836,46,xây,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+837,46,xây tuyến,TF-IDF with pairs
+838,46,tốc,syllables|syllables and pairs
+839,46,tuyến cao tốc,TF-IDF with pairs|YAKE
+840,46,tây nguyên,underthesea TF-IDF (main)|YAKE
+841,47,chú ý,plain term frequency
+842,47,nhờ one,syllables and pairs|TF-IDF with pairs
+843,47,tính năng,underthesea TF-IDF (main)|pyvi
+844,47,galaxy nhờ,syllables and pairs|TF-IDF with pairs
+845,47,loạt tính năng,YAKE
+846,47,galaxy,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+847,47,năng đáng chú,YAKE
+848,47,one ui,syllables and pairs|TF-IDF with pairs
+849,47,galaxy nhờ one,YAKE
+850,47,samsung,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+851,47,năng đáng,syllables and pairs
+852,47,samsung galaxy nhờ,YAKE
+853,47,tính năng đáng,TF-IDF with pairs|YAKE
+854,47,ui,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+855,47,one,underthesea TF-IDF (main)|syllables|pyvi|plain term frequency
+856,47,nhờ,syllables
+857,48,csgt quảng ninh,YAKE
+858,48,quảng ninh phát,YAKE
+859,48,phát hiện xe tải,TF-IDF with pairs
+860,48,quảng ninh,underthesea TF-IDF (main)|pyvi|plain term frequency|YAKE
+861,48,xích,syllables
+862,48,ninh phát hiện,YAKE
+863,48,tải chở,syllables and pairs|YAKE
+864,48,chở,syllables|plain term frequency
+865,48,chở kg,TF-IDF with pairs
+866,48,525kg xúc,syllables and pairs
+867,48,phát hiện,plain term frequency
+868,48,xe tải chở,TF-IDF with pairs
+869,48,xúc xích,underthesea TF-IDF (main)|pyvi|TF-IDF with pairs
+870,48,kg xúc xích,TF-IDF with pairs
+871,48,chở 525kg,syllables and pairs
+872,48,quảng,syllables
+873,48,nguồn gốc,underthesea TF-IDF (main)|pyvi|plain term frequency
+874,48,gốc,syllables
+875,48,kg,underthesea TF-IDF (main)|plain term frequency
+876,48,525kg,syllables|syllables and pairs|pyvi
+877,48,hiện xe,syllables and pairs
+878,48,xe tải,underthesea TF-IDF (main)|pyvi
+879,49,cãi,syllables
+880,49,tranh cãi,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency
+881,49,tranh,syllables
+882,49,sindarov gây tranh,YAKE
+883,49,kết cờ,syllables and pairs
+884,49,chung kết cờ,TF-IDF with pairs
+885,49,thế giới gây,TF-IDF with pairs
+886,49,cờ,underthesea TF-IDF (main)|syllables|plain term frequency
+887,49,giới gây,syllables and pairs
+888,49,điện thoại,underthesea TF-IDF (main)|pyvi|plain term frequency
+889,49,gây tranh cãi,YAKE
+890,49,javokhir sindarov gây,YAKE
+891,49,thoại,syllables
+892,49,vua,underthesea TF-IDF (main)|syllables|syllables and pairs|plain term frequency|TF-IDF with pairs
+893,49,vua thế giới,TF-IDF with pairs
+894,49,chung kết,pyvi|YAKE
+895,49,gây,underthesea TF-IDF (main)|pyvi|plain term frequency
+896,49,cờ vua,pyvi
+897,49,giới gây tranh,YAKE
+898,49,gây tranh,syllables and pairs
+899,49,tranh cãi điện thoại,TF-IDF with pairs
+900,50,luật đấu giá,YAKE
+901,50,đặt cọc,underthesea TF-IDF (main)|pyvi|plain term frequency
+902,50,đấu,syllables
+903,50,đặt,syllables
+904,50,khởi,syllables
+905,50,giá,underthesea TF-IDF (main)|syllables|syllables and pairs|pyvi|plain term frequency
+906,50,giá khởi điểm,TF-IDF with pairs|YAKE
+907,50,đấu giá đất,TF-IDF with pairs|YAKE
+908,50,khởi điểm,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs|YAKE
+909,50,giá khởi,syllables and pairs
+910,50,đất,underthesea TF-IDF (main)|pyvi|plain term frequency
+911,50,đặt cọc 20-50,YAKE
+912,50,đất đặt cọc,TF-IDF with pairs
+913,50,đấu giá,underthesea TF-IDF (main)|syllables and pairs|pyvi|plain term frequency|TF-IDF with pairs
+914,50,cọc,syllables|syllables and pairs
