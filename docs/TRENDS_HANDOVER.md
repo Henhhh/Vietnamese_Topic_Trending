@@ -71,7 +71,7 @@ Every run adds rows, so `topic_scores` is the score history. Nothing reads the h
 
 ## Known weak points
 
-1. **The weights and the status thresholds are guesses.** No experiment shows that this ranking is better than counting articles (P5-7 is not done).
+1. **The weights and the status thresholds are guesses.** Two raters preferred the score's top 10 to the article-count top 10 ([P5-7 results](labels/README.md#results-14-december-2026): precision@10 0.78 against 0.72, and 0.68 against 0.50), but no experiment shows that these weights are the best ones.
 2. **Few topics have a percentage**, so growth, the heaviest part of the score, is 0 for most of them.
 3. **"New" is generous.** A story that runs longer than 48 hours continues as a new topic and is called new again (71 of 178 on 9 December).
 4. **No time-of-day correction.** News volume differs between day and night; only the 6-hour range compares like hours.
@@ -79,4 +79,4 @@ Every run adds rows, so `topic_scores` is the score history. Nothing reads the h
 
 ## Not done
 
-The comparison with a count-only ranking (P5-7) and the other methods in [METHOD_COMPARISON.md](METHOD_COMPARISON.md): moving average, smoothed ratio, z-score, time decay.
+The other methods in [METHOD_COMPARISON.md](METHOD_COMPARISON.md): moving average, smoothed ratio, z-score, time decay.

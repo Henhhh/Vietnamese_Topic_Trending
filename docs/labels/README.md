@@ -79,3 +79,18 @@ The question for each row: **would you put this on a "trending now" list that ev
 
 The measure is precision@10 per method: the share of its top 10 labelled `1`, averaged over the five evenings.
 
+### Results (14 December 2026)
+
+Two raters, 70 rows each: `trend_rating_rater1.xlsx` and `trend_rating_rater2.xlsx`. Rater 1 asked the AI assistant about the auction rule and item 55 while rating.
+
+| precision@10 | Trend score | Article count only |
+|---|---|---|
+| Rater 1 | 0.78 (39/50) | 0.72 (36/50) |
+| Rater 2 | 0.68 (34/50) | 0.50 (25/50) |
+| Both said `1` | 0.62 (31/50) | 0.46 (23/50) |
+
+- The score is ahead for both raters. For rater 2 it is at least as good on all five evenings; for rater 1 it is better on three, equal on one and worse on one.
+- The raters agree on 49 of the 68 rows both labelled `0` or `1` (72%), Cohen's kappa 0.37 (fair). 17 of the 19 other rows are `1` for rater 1 and `0` for rater 2, so rater 2 was stricter.
+- Looking only at the topics that one method picked and the other did not (20 each; this split was chosen after rating): labelled `1` by the score's against the count's: rater 1 19 and 16 (Fisher p = 0.34), rater 2 16 and 7 (p = 0.01).
+- Limits: two raters, five evenings, and the rows are not independent, so the p values are only a guide. The result compares the two rankings; it does not show that the weights of the score are the best ones.
+
