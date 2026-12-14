@@ -107,6 +107,20 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 - Bigrams and HDBSCAN find far fewer of the labelled same-event pairs at about the same precision.
 - Agglomerative with average linkage is the one worth labelling: it groups more articles at a similar precision. It breaks the 48-hour rule, and it is a batch method, while the app adds articles run by run and keeps `topic_id`; adopting it would need a new way of matching topics between runs.
 
+**New pairs for four of these settings, labelled on 14 December** (rater 1, `labels/method_pairs.xlsx`, made by `python -m backend.experiments.make_method_pairs`; 50 pairs drawn uniformly from all same-topic pairs of each, labelled without knowing the method):
+
+| Method (setting) | Same-topic pairs that are one event | Recall (pre-screen) | Articles in topics (pre-screen) |
+|---|---|---|---|
+| **single-pass, join 0.40 (in use, sheet of 9 December)** | **86%** (43 of 50, 74-93%) | 0.48 | 54% |
+| TF-IDF with bigrams, join 0.40 | 88% (44 of 50, 76-94%) | 0.26 | 46% |
+| HDBSCAN eom | 86% (43 of 50, 74-93%) | 0.24 | 67% |
+| agglomerative average, distance 0.8 | 84% (42 of 50, 71-92%) | 0.58 | 83% |
+| agglomerative complete, distance 0.8 | 78% (39 of 50, 65-87%) | 0.31 | 82% |
+
+- All four reach the 75% minimum (the lower bound of agglomerative complete does not). The intervals overlap, so none can be told apart from the method in use on precision.
+- Agglomerative average is the strongest alternative: about the same precision, more labelled same-event pairs found and more articles in topics, on recall figures that favour single-pass. Its longest topic is 84 hours and it regroups everything at once, so the app keeps single-pass, which adds articles run by run and keeps `topic_id`.
+- Bigrams and HDBSCAN eom keep the precision but find about half as many of the same-event pairs.
+
 **Embeddings (P4-7).** `python -m backend.experiments.compare_embeddings` replaces only the article vectors with those of `keepitreal/vietnamese-sbert` ([labels/compare_embeddings_results.csv](labels/compare_embeddings_results.csv)); the same warning about the labelled pairs applies.
 
 | Method (setting) | Precision | Recall | Articles in topics | Longest topic |
