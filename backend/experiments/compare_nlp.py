@@ -121,6 +121,8 @@ def keyword_figures(keywords: list[list[str]], base: list[list[str]], texts: lis
 
 def main() -> None:
     """Run every variant and write the table."""
+    from backend.experiments.keyword_methods import keybert_terms, textrank_terms  # needs torch
+
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
     when = lambda a: datetime.fromisoformat(a["published_at"] or a["first_seen_at"])
     articles.sort(key=when)
@@ -167,6 +169,14 @@ def main() -> None:
             results.append({"step": "keywords", "method": "YAKE", "seconds": round(time.perf_counter() - start, 1),
                             **keyword_figures(found, base_keywords, texts)})
             print(*results[-1].values(), flush=True)
+            for label, extract in (("TextRank", lambda: textrank_terms(docs)),
+                                   ("KeyBERT-style", lambda: keybert_terms(articles, docs))):
+                start = time.perf_counter()
+                found = extract()
+                results.append({"step": "keywords", "method": label,
+                                "seconds": round(time.perf_counter() - start, 1),
+                                **keyword_figures(found, base_keywords, texts)})
+                print(*results[-1].values(), flush=True)
 
     with OUT.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(results[0]), restval="")

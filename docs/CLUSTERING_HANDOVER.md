@@ -121,6 +121,21 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 - Agglomerative average is the strongest alternative: about the same precision, more labelled same-event pairs found and more articles in topics, on recall figures that favour single-pass. Its longest topic is 84 hours and it regroups everything at once, so the app keeps single-pass, which adds articles run by run and keeps `topic_id`.
 - Bigrams and HDBSCAN eom keep the precision but find about half as many of the same-event pairs.
 
+**DBSCAN and KMeans (pre-screen, 14 December).** Two widely used methods, run by the same script on the same pairs. DBSCAN takes the same distances as agglomerative; `eps` is its radius. KMeans cannot hold a time limit, so it runs separately on consecutive 48-hour blocks, with the number of clusters set to the articles in the block divided by `size`; an event that crosses a block edge is split.
+
+| Method (setting) | Precision | Recall | Articles in topics | Longest topic | Largest topic |
+|---|---|---|---|---|---|
+| **single-pass, join 0.40 (in use)** | 0.86 | 0.48 | 54% | 48 h | 49 |
+| DBSCAN, eps 0.4 | 0.91 | 0.22 | 28% | 166 h | 33 |
+| DBSCAN, eps 0.5 | 0.82 | 0.56 | 42% | 238 h | 151 |
+| DBSCAN, eps 0.6 | 0.72 | 0.77 | 58% | 285 h | 267 |
+| KMeans, size 3 | 0.89 | 0.27 | 94% | 48 h | 20 |
+| KMeans, size 8 | 0.84 | 0.36 | 100% | 48 h | 44 |
+
+- DBSCAN chains: from eps 0.5 up, one article links to the next and topics run for days past the 48-hour rule.
+- KMeans puts almost every article in a topic, because it has no notion of noise, and `K` has to be chosen in advance.
+- The pairs favour single-pass, so these rows do not decide anything yet. `labels/common_pairs.xlsx` (made by `python -m backend.experiments.make_common_pairs`) holds 50 uniform pairs each for DBSCAN eps 0.5 and KMeans size 8, the settings with the most recall at 0.80 precision or more. **Not labelled yet.** Label `1` = same event, `0` = different, `u` = unsure; do not open `common_pairs_key.csv` first.
+
 **Embeddings (P4-7).** `python -m backend.experiments.compare_embeddings` replaces only the article vectors with those of `keepitreal/vietnamese-sbert` ([labels/compare_embeddings_results.csv](labels/compare_embeddings_results.csv)); the same warning about the labelled pairs applies.
 
 | Method (setting) | Precision | Recall | Articles in topics | Longest topic |

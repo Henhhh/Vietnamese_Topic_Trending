@@ -66,7 +66,7 @@ python -m backend.pipeline.clustering.pipeline --db          # topics, topic_art
 
 ## Method comparison: pre-screen (14 December 2026)
 
-`python -m backend.experiments.compare_nlp` (needs `pip install pyvi==0.1.1 yake==0.7.3`) changes one step at a time on the 4,833 trial articles ([labels/compare_nlp_results.csv](labels/compare_nlp_results.csv)). Precision and recall are those of single-pass clustering on the variant's tokens, measured on 839 labelled pairs. The pairs were drawn from groupings built on underthesea tokens, so they favour the main method. A fixed join threshold means something different for each variant, so compare rows with about the same precision.
+`python -m backend.experiments.compare_nlp` (needs `pip install pyvi==0.1.1 yake==0.7.3`, and torch with sentence-transformers for the KeyBERT-style method) changes one step at a time on the 4,833 trial articles ([labels/compare_nlp_results.csv](labels/compare_nlp_results.csv)). Precision and recall are those of single-pass clustering on the variant's tokens, measured on 839 labelled pairs. The pairs were drawn from groupings built on underthesea tokens, so they favour the main method. A fixed join threshold means something different for each variant, so compare rows with about the same precision.
 
 | Variant | Join | Precision | Recall | Preprocessing |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ python -m backend.pipeline.clustering.pipeline --db          # topics, topic_art
 | numbers kept | 0.40 | 0.89 | 0.49 | 7 s |
 
 - **For clustering the steps matter little.** pyvi, and no segmentation at all, give the same result as underthesea at about the same precision; without segmentation the step is far faster. Times are from one machine while it was also collecting, so only their rough ratio counts. Stopwords and numbers change the figures by a few points at most.
-- **For keywords they matter, but that is not measured yet.** Syllables make shorter, broader keywords (35% are in more than 2% of the articles, against 21% for the main method, and 38% for plain term frequency). YAKE gives mostly long phrases (9% common) that barely overlap with the main method's (0.07). This share is only a stand-in: longer phrases are rarer by nature. The hand check is `labels/keywords.xlsx` (criteria in [labels/README.md](labels/README.md#checking-keywords-p3)).
+- **For keywords they matter, but that is not measured yet.** Syllables make shorter, broader keywords (35% are in more than 2% of the articles, against 21% for the main method, and 38% for plain term frequency). YAKE gives mostly long phrases (9% common) that barely overlap with the main method's (0.07). TextRank (38% common) is close to plain term frequency (overlap 0.62 with the main method); the KeyBERT-style ranking, which orders the article's own words by the closeness of their `vietnamese-sbert` embedding to the article's, is as generic as the main method (22%) but picks different words (0.27) and takes about 450 s against seconds. It is a reimplementation of the KeyBERT idea, not the `keybert` package. This share is only a stand-in: longer phrases are rarer by nature. The hand check is `labels/keywords.xlsx` (criteria in [labels/README.md](labels/README.md#checking-keywords-p3)).
 - Not tried: VnCoreNLP, an own news stopword list, cluster-label methods. Keywords need a hand check (Precision@5) before any method is preferred.
 
 ## Full text: not collected (P3-6)

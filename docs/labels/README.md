@@ -65,9 +65,9 @@ What was tried: a sweep of both cosine thresholds ([sweep_results.csv](sweep_res
 
 ## Checking keywords (P3)
 
-Which keyword method names an article best? Written before any labelling (14 December 2026).
+Which keyword method names an article best? Written before any labelling (14 December 2026). TextRank and the KeyBERT-style method were added the same day, still before any labelling.
 
-`keywords.xlsx` (made by `python -m backend.experiments.make_keyword_sheet`) holds 50 random trial articles. Under each are the top 5 keywords of seven methods, merged and shuffled. Label every keyword in column `label`. Do **not** open `keywords_key.csv` until you have finished.
+`keywords.xlsx` (made by `python -m backend.experiments.make_keyword_sheet`) holds 50 random trial articles. Under each are the top 5 keywords of nine methods, merged and shuffled. Label every keyword in column `label`. Do **not** open `keywords_key.csv` until you have finished.
 
 The question for each row: **does this keyword help a reader see what the article is about?**
 

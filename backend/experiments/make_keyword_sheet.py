@@ -1,6 +1,6 @@
-"""Blind sheet to check keywords by hand: Precision@5 of seven keyword methods (P3).
+"""Blind sheet to check keywords by hand: Precision@5 of nine keyword methods (P3).
 
-    pip install pyvi==0.1.1 yake==0.7.3
+    pip install pyvi==0.1.1 yake==0.7.3 sentence-transformers     # and torch, see compare_embeddings
     python -m backend.experiments.make_keyword_sheet
 
 50 trial articles drawn at random. For each, the top 5 keywords of every method are merged, so a keyword is
@@ -18,6 +18,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, PatternFill, Side
 
 from backend.experiments.compare_nlp import docs_for, pyvi_split, syllables, top_terms, yake_terms
+from backend.experiments.keyword_methods import keybert_terms, textrank_terms
 from backend.experiments.sweep_thresholds import SAMPLE
 from backend.pipeline.nlp.keywords import extract_keywords
 
@@ -28,7 +29,7 @@ KEY = Path("docs/labels/keywords_key.csv")
 
 
 def main() -> None:
-    """Extract keywords seven ways, draw the articles and write the sheet and the key."""
+    """Extract keywords nine ways, draw the articles and write the sheet and the key."""
     if SHEET.exists():
         raise SystemExit(f"{SHEET} exists: delete it first if you really want to start over.")
     articles = list(csv.DictReader(SAMPLE.open(encoding="utf-8")))
@@ -42,6 +43,8 @@ def main() -> None:
         "plain term frequency": top_terms(base, "tf"),
         "TF-IDF with pairs": top_terms(base, "pairs"),
         "YAKE": yake_terms(articles),
+        "TextRank": textrank_terms(base),
+        "KeyBERT-style": keybert_terms(articles, base),
     }
 
     rng = random.Random(SEED)
