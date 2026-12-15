@@ -134,7 +134,19 @@ python -m backend.experiments.try_time_window     # labels/window_results.csv
 
 - DBSCAN chains: from eps 0.5 up, one article links to the next and topics run for days past the 48-hour rule.
 - KMeans puts almost every article in a topic, because it has no notion of noise, and `K` has to be chosen in advance.
-- The pairs favour single-pass, so these rows do not decide anything yet. `labels/common_pairs.xlsx` (made by `python -m backend.experiments.make_common_pairs`) holds 50 uniform pairs each for DBSCAN eps 0.5 and KMeans size 8, the settings with the most recall at 0.80 precision or more. **Not labelled yet.** Label `1` = same event, `0` = different, `u` = unsure; do not open `common_pairs_key.csv` first.
+- The pairs favour single-pass, so the rows above only say what deserves new labels. `labels/common_pairs.xlsx` (made by `python -m backend.experiments.make_common_pairs`) holds 50 uniform pairs each for DBSCAN eps 0.5 and KMeans size 8, the settings with the most recall at 0.80 precision or more.
+
+**New pairs, labelled on 15 December** (rater 1, on the laptop, without knowing the method):
+
+| Method (setting) | Same-topic pairs that are one event | Recall (pre-screen) | Articles in topics (pre-screen) |
+|---|---|---|---|
+| **single-pass, join 0.40 (in use)** | **86%** (43 of 50, 74-93%) | 0.48 | 54% |
+| DBSCAN, eps 0.5 | 54% (27 of 50, 40-67%) | 0.56 | 42% |
+| KMeans, size 8 | 16% (8 of 50, 8-29%) | 0.36 | 100% |
+
+- **Both are below the 75% minimum, and clearly so:** the upper bounds (67% and 29%) do not reach it. Their pre-screen precision (0.82 and 0.84) was far too high, because the old pairs were drawn from single-pass groupings and say little about groupings that are very different from it.
+- DBSCAN chains articles into very large topics (151 articles, 238 hours), and most random pairs fall inside them. KMeans has to put every article somewhere and cuts at fixed block edges, so most of its pairs are unrelated articles.
+- These two are therefore not alternatives to the method in use. Only agglomerative average (84%) remains a candidate, and the app keeps single-pass for the reasons above.
 
 **Embeddings (P4-7).** `python -m backend.experiments.compare_embeddings` replaces only the article vectors with those of `keepitreal/vietnamese-sbert` ([labels/compare_embeddings_results.csv](labels/compare_embeddings_results.csv)); the same warning about the labelled pairs applies.
 
