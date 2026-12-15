@@ -1,2 +1,5 @@
 # Office lock files, created while a document is open
 ~$*
+
+# Python virtual environments, at any depth
+.venv/

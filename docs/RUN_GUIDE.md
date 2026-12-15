@@ -95,7 +95,7 @@ Answers to have ready:
 
 | Question | Short answer | Details |
 |---|---|---|
-| How accurate are the topics? | About 68% of article pairs in one topic are one event (50 hand-labelled pairs, one rater) | [CLUSTERING_HANDOVER.md](CLUSTERING_HANDOVER.md) |
+| How accurate are the topics? | 92% of article pairs in one topic are one event on the app's own topics (45 of 49 hand-labelled pairs, 95% CI 81-97%, one rater; 86% on the trial week) | [CLUSTERING_HANDOVER.md](CLUSTERING_HANDOVER.md) |
 | How is the score computed? | Growth, article count, number of sources and novelty; the weights are not validated | [TRENDS_HANDOVER.md](TRENDS_HANDOVER.md) |
 | Why no full article text? | Title and RSS description only, by decision | [NLP_HANDOVER.md](NLP_HANDOVER.md) |
 | What if a feed fails? | The run is "partial" and uses the other feeds | `backend/pipeline/tests/test_full_flow.py` |
