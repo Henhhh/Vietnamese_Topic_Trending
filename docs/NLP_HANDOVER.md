@@ -79,8 +79,29 @@ python -m backend.pipeline.clustering.pipeline --db          # topics, topic_art
 | numbers kept | 0.40 | 0.89 | 0.49 | 7 s |
 
 - **For clustering the steps matter little.** pyvi, and no segmentation at all, give the same result as underthesea at about the same precision; without segmentation the step is far faster. Times are from one machine while it was also collecting, so only their rough ratio counts. Stopwords and numbers change the figures by a few points at most.
-- **For keywords they matter, but that is not measured yet.** Syllables make shorter, broader keywords (35% are in more than 2% of the articles, against 21% for the main method, and 38% for plain term frequency). YAKE gives mostly long phrases (9% common) that barely overlap with the main method's (0.07). TextRank (38% common) is close to plain term frequency (overlap 0.62 with the main method); the KeyBERT-style ranking, which orders the article's own words by the closeness of their `vietnamese-sbert` embedding to the article's, is as generic as the main method (22%) but picks different words (0.27) and takes about 450 s against seconds. It is a reimplementation of the KeyBERT idea, not the `keybert` package. This share is only a stand-in: longer phrases are rarer by nature. The hand check is `labels/keywords.xlsx` (criteria in [labels/README.md](labels/README.md#checking-keywords-p3)).
-- Not tried: VnCoreNLP, an own news stopword list, cluster-label methods. Keywords need a hand check (Precision@5) before any method is preferred.
+- **For keywords they matter** (measured by hand below). Syllables make shorter, broader keywords (35% are in more than 2% of the articles, against 21% for the main method, and 38% for plain term frequency). YAKE gives mostly long phrases (9% common) that barely overlap with the main method's (0.07). TextRank (38% common) is close to plain term frequency (overlap 0.62 with the main method); the KeyBERT-style ranking, which orders the article's own words by the closeness of their `vietnamese-sbert` embedding to the article's, is as generic as the main method (22%) but picks different words (0.27) and takes about 450 s against seconds. It is a reimplementation of the KeyBERT idea, not the `keybert` package. This share is only a stand-in: longer phrases are rarer by nature. The hand check is below.
+- Not tried: VnCoreNLP, an own news stopword list, cluster-label methods.
+
+### Keywords checked by hand (20 December)
+
+Rater 1 labelled the 1,047 keywords of `labels/keywords.xlsx` without knowing which method chose them (50 random trial articles, top 5 of nine methods). Precision@5 is the share of a method's keywords that help a reader see what the article is about. The intervals are 95% bootstrap intervals over articles (10,000 draws), because the keywords of one article are not independent; "difference" is paired, against the method in use.
+
+| Method | Precision@5 | 95% CI | Difference |
+|---|---|---|---|
+| KeyBERT-style | 72% (181 of 250) | 66-78% | +6 points (0 to +12) |
+| TF-IDF with pairs | 68% (169 of 250) | 62-73% | +2 (-4 to +8) |
+| plain term frequency | 66% (166 of 250) | 61-72% | 0 (-4 to +5) |
+| TextRank | 66% (166 of 250) | 61-71% | 0 (-4 to +4) |
+| **underthesea TF-IDF (in use)** | **66%** (165 of 250) | 60-72% | |
+| pyvi | 65% (163 of 250) | 58-72% | -1 (-5 to +3) |
+| YAKE | 58% (145 of 250) | 53-64% | -8 (-16 to 0) |
+| syllables and syllable pairs | 44% (110 of 250) | 38-51% | -22 (-30 to -14) |
+| no segmentation (syllables) | 34% (86 of 250) | 27-42% | -32 (-39 to -24) |
+
+- **Word segmentation is what matters.** Without it precision falls by 22 to 32 points, although clustering did not get worse (see the table above). underthesea and pyvi are level.
+- **The KeyBERT-style ranking scores highest**, but its advantage is only just above zero, with eight methods compared against one and one rater. It takes about 450 s against seconds and needs torch, so the app keeps TF-IDF.
+- Plain term frequency and TextRank are level with TF-IDF, so IDF adds little to a list of five keywords per article here.
+- Limits: one rater; a few keywords were discussed with the AI assistant first ([labels/README.md](labels/README.md#checking-keywords-p3)); joined phrases count when their words are whole, which is lenient to the methods that build phrases.
 
 ## Full text: not collected (P3-6)
 
@@ -94,4 +115,4 @@ Not tested: no clustering was run on full text, and recall is not reliably known
 
 ## Not done
 
-An own news stopword list and c-TF-IDF labels; the labels of `keywords.xlsx` (Precision@5 on 50 articles).
+An own news stopword list and c-TF-IDF labels; a second rater for the keywords.

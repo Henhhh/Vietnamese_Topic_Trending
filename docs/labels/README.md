@@ -81,6 +81,8 @@ The question for each row: **does this keyword help a reader see what the articl
 
 Judge each keyword on its own, also when a similar one is in the same block ("thuế" and "thuế bổ sung" can both be `1`). The measure is precision@5 per method: the share of its keywords labelled `1`.
 
+**Labelled on 20 December 2026** (rater 1; results in [NLP_HANDOVER.md](../NLP_HANDOVER.md#keywords-checked-by-hand-20-december)). 524 keywords are `1`, 523 `0`, none `u` (row 341 was blank in the file sent back and the rater then gave it `0`). A multi-word keyword counts as `1` when its words are whole, it reads as naming something, and that is central to the article. Before labelling, the rater asked the AI assistant about six keywords of article 1 ("cup kịch", "mấy tốp", "hạng", "việt nam", "world cup", "thứ") and about "mỹ việt nam" of article 2, and was told how it would label them.
+
 ## Rating trend rankings (P5-7)
 
 Does the trend score pick better topics than counting articles? Written before any rating (12 December 2026).
