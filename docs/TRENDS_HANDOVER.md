@@ -57,6 +57,24 @@ Data as of 03:00, after the topics were regrouped. Every listed topic's article 
 
 On 11 December 2026, 7 days: 1,138 keywords had at least 5 articles; the highest growth was pickleball (+700%), fed (+550%) and quốc phòng (+417%). Weak points: generic words ("dàn", "ưu tiên", "chặn") can rank high on a small count, "tphcm" and "tp.hcm" are counted separately, and no stopword list is applied to the ranking. Not checked by hand, and it is not part of the score.
 
+## Ablation: one part left out (21 December 2026)
+
+`python -m backend.experiments.ablate_trend` (reads the database, [labels/ablation_results.csv](labels/ablation_results.csv)) scores the topics at 20:00 on the 13 evenings between 24 November and 21 December whose previous 48 hours were collected without a break longer than 2 hours.
+
+| Variant | Of the full score's top 10, still in the top 10 | Rank correlation over all active topics (Spearman) |
+|---|---|---|
+| without growth | 9.7 | 1.00 |
+| without article count | 8.8 | 0.94 |
+| without sources | 8.2 | 0.96 |
+| without novelty | 7.2 | 0.85 |
+| equal weights (0.25 each) | 8.6 | 0.95 |
+
+- **Growth has the largest weight and the smallest effect.** Only about 1% of the topics active on an evening have growth above 0 (59% are new, and most others have fewer than 3 articles in the previous period), so for nearly every topic the part is 0.
+- Novelty moves the ranking most, then sources, then article count.
+- Equal weights keep about 9 of the 10 topics, so the list does not hang on the exact weights.
+- **This says which parts matter, not which weights are best.** The ratings of P5-7 cannot settle that: each variant puts some never-rated topics in its top 10, and on the rated ones the variants differ by only a few topics (see the CSV). The topics have also changed a little since the rating: 44 of the 50 rated top-10 entries of the score come out the same.
+- The app keeps the weights.
+
 ## Run it again
 
 ```powershell

@@ -1,0 +1,7 @@
+variant,overlap_top10,spearman,unrated,rater1,rater2
+full score,10,1.0,6,34/42,32/44
+without growth,9.7,1.0,6,35/42,32/44
+without count,8.8,0.94,9,32/39,28/41
+without sources,8.2,0.96,10,31/38,27/40
+without novelty,7.2,0.85,6,33/43,27/44
+equal weights,8.6,0.95,10,33/38,28/40
