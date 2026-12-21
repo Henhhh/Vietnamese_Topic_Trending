@@ -30,7 +30,7 @@ export default function TopBar({ openMenu }) {
     return () => {
       stale = true
     }
-  }, [])
+  }, [pathname]) // read again on every page change
 
   const done = status?.last_completed_run
   return (

@@ -359,11 +359,12 @@ def topic_detail(session: Session, topic: Topic, range_code: str, run: Run, limi
     by_code = {s.code: s for s in sources}
     item = load_stats(session, window, None, [topic.topic_id]).get(topic.topic_id) or Stats([0] * len(window.starts))
 
-    latest = session.execute(
-        select(TopicScore.score, TopicScore.status).where(TopicScore.topic_id == topic.topic_id)
-        .order_by(TopicScore.run_id.desc()).limit(1)
+    # Only the published run counts: a topic that cooled down has no score, as on the Overview.
+    published = session.execute(
+        select(TopicScore.score, TopicScore.status)
+        .where(TopicScore.topic_id == topic.topic_id, TopicScore.run_id == run.run_id)
     ).first()
-    score, status = (latest[0], latest[1]) if latest else (None, None)
+    score, status = (published[0], published[1]) if published else (None, None)
 
     in_window = [
         TopicArticle.topic_id == topic.topic_id,

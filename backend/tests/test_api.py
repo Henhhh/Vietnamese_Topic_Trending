@@ -311,7 +311,7 @@ def test_topic_detail_range_and_baseline_label(client):
 
 def test_cooled_topic_still_opens(client):
     body = client.get(f"/api/topics/{client.ids['cooled']}").json()
-    assert body["topic"]["status"] == "falling" and body["topic"]["score"] == 48
+    assert body["topic"]["status"] is None and body["topic"]["score"] is None  # its old score is not shown
     assert body["topic"]["article_count"] == 0 and body["representative_article"] is None
 
 

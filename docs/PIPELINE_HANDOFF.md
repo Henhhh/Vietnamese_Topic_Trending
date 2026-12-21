@@ -31,7 +31,7 @@ One row per topic per run: `(topic_id, run_id, score, status)`.
 - `status`: `rising`, `new`, `stable` or `falling`.
 - Write a row only for topics that should be ranked. A topic with no row for the published run is not listed.
 - Do **not** store `growth_pct`; the API works it out from article counts. What you decide is the minimum baseline count: change `MIN_BASELINE` in `backend/app/config.py` (currently 3, see [TRENDS_HANDOVER.md](TRENDS_HANDOVER.md)).
-- Keep older rows; they are the score history, and Topic Detail falls back to the latest row of a topic that cooled down.
+- Keep older rows; they are the score history, but the API shows only the score of the published run: a topic that cooled down has none.
 
 ## Hồng Anh — Orchestration: `runs`, `run_steps`
 

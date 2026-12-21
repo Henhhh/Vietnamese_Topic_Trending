@@ -31,7 +31,7 @@ Base path `/api`. Read-only. Run it with `uvicorn backend.app.main:app` (see [ba
 
 Returns `data_as_of`, `range`, `summary` (`article_count` is all articles in the range, not only those in topics), `sources` (always all four), `total`, `limit`, `offset`, and `topics`. `rank` is the position in the filtered list, so page 2 with `limit=10` starts at 11.
 
-Every topic with at least one article in the range is listed. A topic with no article in the latest 24 hours has no score in the published run: `score` and `status` are `null`, and under `sort=score` it comes after the scored topics, busiest first. The detail page shows its last score.
+Every topic with at least one article in the range is listed. A topic with no article in the latest 24 hours has no score in the published run: `score` and `status` are `null`, and under `sort=score` it comes after the scored topics, busiest first. The detail page returns `null` for both as well.
 
 ## `GET /api/topics/{topic_id}` — Topic Detail
 
@@ -40,7 +40,7 @@ Parameter: `range`. Returns `topic`, `timeline`, `representative_article` (may b
 - `timeline.bucket` is `1h` (6h), `2h` (24h) or `1d` (7d), giving 6, 12 or 7 points. Buckets start on round Vietnam clock times, so the last one is cut off at `data_as_of` and has `"complete": false`.
 - `score` is one 24-hour score and does not change with `range`. `article_count`, `source_count`, `growth_pct`, the timeline, keywords and sources follow `range`.
 - `growth_pct` compares with a baseline named in `growth_baseline`: `same_hours_yesterday` for `6h`, `previous_period` (the period of equal length just before) for `24h` and `7d`. It is `null` when the topic is `new` or the baseline has fewer than `MIN_BASELINE` articles (3 in `backend/app/config.py`; see [TRENDS_HANDOVER.md](TRENDS_HANDOVER.md)).
-- A topic that has never been scored returns `status: null` and `score: null`.
+- A topic without a score in the published run (cooled down, or never scored) returns `status: null` and `score: null`.
 
 ## `GET /api/topics/{topic_id}/articles`
 

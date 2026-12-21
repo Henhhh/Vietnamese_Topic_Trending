@@ -118,7 +118,7 @@ export default function TopicDetailPage() {
                 {k}
               </span>
             ))}
-            <StatusBadge status={topic.status} />
+            {topic.status && <StatusBadge status={topic.status} />}
           </div>
         </div>
         <div className="detail-side-head">
@@ -151,8 +151,8 @@ export default function TopicDetailPage() {
         <Metric
           label="Điểm xu hướng"
           tooltip={SCORE_TIP}
-          value={`${topic.score} / 100`}
-          helper="Chỉ số tương đối · tính trên 24 giờ gần nhất"
+          value={topic.score == null ? '—' : `${topic.score} / 100`}
+          helper={topic.score == null ? 'Không có bài mới trong 24 giờ qua' : 'Chỉ số tương đối · tính trên 24 giờ gần nhất'}
         />
         <Metric label="Số bài viết" value={formatNumber(topic.article_count)} helper={`Trong ${RANGES[range]} gần nhất`} />
         <Metric label="Số nguồn" value={topic.source_count} helper={`Trong ${topic.source_total} nguồn theo dõi`} />
