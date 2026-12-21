@@ -239,9 +239,13 @@ def test_no_scored_run_gives_empty_list_with_a_time(session):
         app.dependency_overrides.clear()
 
 
-def test_cooled_topic_is_not_ranked(client):
-    ids = [x["topic_id"] for x in client.get("/api/topics?range=7d&limit=50").json()["topics"]]
-    assert client.ids["cooled"] not in ids
+def test_cooled_topic_is_listed_last_without_a_score(client, session):
+    World(session).article(client.ids["cooled"], "11-12 06:00", "dantri")
+    session.commit()
+    topics = client.get("/api/topics?range=7d&limit=50").json()["topics"]
+    last = topics[-1]
+    assert (last["topic_id"], last["score"], last["status"]) == (client.ids["cooled"], None, None)
+    assert client.ids["cooled"] not in [x["topic_id"] for x in client.get("/api/topics").json()["topics"]]
 
 
 @pytest.mark.parametrize("query", [

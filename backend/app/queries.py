@@ -200,7 +200,9 @@ def overview(session: Session, range_code: str, source: str | None, sort: str, q
             select(TopicScore.topic_id, TopicScore.score, TopicScore.status).where(TopicScore.run_id == run.run_id)
         )
     }
-    topic_stmt = select(Topic).where(Topic.topic_id.in_(list(scored)))
+    # Every topic with an article in the range; one with nothing in the latest 24 hours has no score.
+    stats = load_stats(session, window, source, None)
+    topic_stmt = select(Topic).where(Topic.topic_id.in_([i for i, item in stats.items() if item.count]))
     if q and q.strip():
         pattern = func.unaccent(literal(like_pattern(q.strip())))
         topic_stmt = topic_stmt.where(
@@ -210,19 +212,20 @@ def overview(session: Session, range_code: str, source: str | None, sort: str, q
             )
         )
     topics = {t.topic_id: t for t in session.scalars(topic_stmt)}
-    stats = load_stats(session, window, source, list(topics))
 
     rows = []
     for topic_id, item in stats.items():
         if item.count == 0 or topic_id not in topics:
             continue
-        score, status = scored[topic_id]
-        rows.append((topics[topic_id], item, float(score), status, growth_pct(item, status)))
+        score, status = scored.get(topic_id, (None, None))
+        score = None if score is None else float(score)
+        rows.append((topics[topic_id], item, score, status, growth_pct(item, status)))
 
     keys = {
-        "score": lambda r: (-r[2], r[0].topic_id),
-        "articles": lambda r: (-r[1].count, -r[2], r[0].topic_id),
-        "growth": lambda r: (r[4] is None, -(r[4] or 0), -r[2], r[0].topic_id),
+        # Unscored topics go after scored ones, the busiest first.
+        "score": lambda r: (r[2] is None, -(r[2] or 0), -r[1].count, r[0].topic_id),
+        "articles": lambda r: (-r[1].count, -(r[2] or 0), r[0].topic_id),
+        "growth": lambda r: (r[4] is None, -(r[4] or 0), -(r[2] or 0), -r[1].count, r[0].topic_id),
     }
     rows.sort(key=keys[sort])
 
@@ -251,7 +254,7 @@ def overview(session: Session, range_code: str, source: str | None, sort: str, q
                 "title": topic.title,
                 "keywords": list(topic.keywords),
                 "status": status,
-                "score": round_half_up(score),
+                "score": None if score is None else round_half_up(score),
                 "article_count": item.count,
                 "source_count": len(item.sources),
                 "growth_pct": growth,

@@ -31,7 +31,7 @@ Base path `/api`. Read-only. Run it with `uvicorn backend.app.main:app` (see [ba
 
 Returns `data_as_of`, `range`, `summary` (`article_count` is all articles in the range, not only those in topics), `sources` (always all four), `total`, `limit`, `offset`, and `topics`. `rank` is the position in the filtered list, so page 2 with `limit=10` starts at 11.
 
-Only topics with a score in the published run and at least one article in the range are listed. A topic that cooled down is left out here but still opens in the detail page.
+Every topic with at least one article in the range is listed. A topic with no article in the latest 24 hours has no score in the published run: `score` and `status` are `null`, and under `sort=score` it comes after the scored topics, busiest first. The detail page shows its last score.
 
 ## `GET /api/topics/{topic_id}` — Topic Detail
 

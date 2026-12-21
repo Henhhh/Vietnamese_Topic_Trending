@@ -26,12 +26,18 @@ export default function TopicRow({ topic, range }) {
               {k}
             </span>
           ))}
-          <StatusBadge status={topic.status} />
+          {topic.status && <StatusBadge status={topic.status} />}
         </div>
       </td>
       <td className="cell-score" data-label="Điểm">
-        <strong className="score-number">{topic.score}</strong>
-        <span className="score-denom"> / 100</span>
+        {topic.score == null ? (
+          <span className="growth-unknown" title="Không có bài mới trong 24 giờ qua">—</span>
+        ) : (
+          <>
+            <strong className="score-number">{topic.score}</strong>
+            <span className="score-denom"> / 100</span>
+          </>
+        )}
       </td>
       <td className="cell-articles" data-label="Bài viết">
         <strong>{formatNumber(topic.article_count)}</strong>
