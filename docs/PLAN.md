@@ -2,42 +2,38 @@
 
 **Report submission:** 13 January 2027 · **Defense:** 20 January 2027
 
-Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked · Last updated: 30 November 2026
+Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked · Last updated: 22 December 2026
+
+Task-level status is in [TASKS.md](TASKS.md).
 
 ## Pipeline roles (Thành, Giang, Vinh, Tuệ Anh)
 
 | Milestone | Thành — Data | Giang — NLP | Vinh — Topic Detection | Tuệ Anh — Trend Analysis |
 |---|---|---|---|---|
-| **1. Common foundation** | ✅ RSS direction set; 4 sources × 5 categories (20 feeds) finalized | 🟡 Vietnamese processing approach finalized | 🟡 TF-IDF + cosine proposed as baseline | 🟡 Scoring factors identified; formula not finalized |
-| **2. Sample outputs** | ✅ Final export of the 4,833 trial articles shared through a private Drive folder on 30 Nov (not in the repo, see [FEED_TRIAL.md](FEED_TRIAL.md)); the 24 Nov interim sample of 2,396 articles is in [samples](samples/) | 🟡 Sample cleaned text and keywords on first-day articles in progress | ⬜ Sample cluster with `topic_id` and article list | ⬜ Sample score, growth rate and article-count time series |
-| **3. Core features** | ✅ Read RSS, normalize, deduplicate: built in [collector](../collector/README.md) (20 feeds, 15-minute polling, SQLite) | ⬜ Segment words, extract keywords, label clusters | ⬜ Group articles on the same event; keep cluster IDs across runs | ⬜ Rank topics, handle new topics, store score history |
-| **4. Integration** | 🟡 Feed normalized articles into the pipeline: the collector normalizes and deduplicates, and the backend can import its database ([backend README](../backend/README.md)); how polls become pipeline runs is not decided | ⬜ Return keywords and topic labels | ⬜ Return clusters and representative articles | ⬜ Return ranking table and chart data |
-| **5. Testing** | ✅ Collector tests cover broken feeds, missing dates, duplicates (38 tests) | ⬜ Check for overly generic or out-of-context keywords | ⬜ Check for wrongly merged or wrongly split events | ⬜ Compare against ranking by article count only |
-| **6. Git / handover** | ✅ Collector and guide for adding sources are in the [collector README](../collector/README.md) | ⬜ NLP module with input/output examples | ⬜ Clustering module and evaluation results | ⬜ Formula, experiment results and how to re-run |
+| **1. Common foundation** | ✅ 4 sources × 5 categories (20 feeds) | ✅ underthesea segmentation and TF-IDF on title + RSS description | ✅ TF-IDF + cosine baseline, then single-pass clustering | ✅ Score from growth, article count, sources and novelty |
+| **2. Sample outputs** | ✅ Trial articles exported; samples in [samples](samples/) | ✅ Sample keywords in [samples](samples/) | ✅ Sample topics in [samples](samples/) | ✅ Sample score, growth and time series |
+| **3. Core features** | ✅ Read RSS, normalize, deduplicate ([collector](../collector/README.md)) | ✅ Segment words, extract keywords, label topics | ✅ Group articles on one event; topic IDs stay the same across runs | ✅ Rank topics, handle new topics, store score history |
+| **4. Integration** | ✅ The pipeline imports the collector database every 15 minutes | ✅ Keywords and topic labels in the pipeline | ✅ Topics and representative articles in the API | ✅ Ranking and chart data in the API |
+| **5. Testing** | ✅ Collector tests: broken feeds, missing dates, duplicates (38 tests) | ✅ Nine keyword methods checked by hand ([NLP handover](NLP_HANDOVER.md)) | ✅ Clustering methods compared on hand-labelled pairs ([clustering handover](CLUSTERING_HANDOVER.md)) | ✅ Compared with ranking by article count, rated by hand; one-part-left-out test ([trends handover](TRENDS_HANDOVER.md)) |
+| **6. Git / handover** | ✅ [Collector README](../collector/README.md) | ✅ [NLP handover](NLP_HANDOVER.md) | ✅ [Clustering handover](CLUSTERING_HANDOVER.md) | ✅ [Trends handover](TRENDS_HANDOVER.md) |
 
 ## Lead, backend and frontend (Hồng Anh, Hoàng, Hiếu)
 
 | Milestone | Hồng Anh — Lead & Integration | Hoàng — Backend & Database | Hiếu — Frontend |
 |---|---|---|---|
-| **1. Common foundation** | ✅ Finalized Vietnamese scope, 3 MVP pages and 7 roles | ✅ FastAPI + PostgreSQL; database schema v1 written in [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md) (29 Nov) | ✅ Figma Make has all 3 desktop pages |
-| **2. Sample outputs** | ⬜ Finalize one shared sample dataset | ✅ Sample JSON for the 3 pages in [api-samples](api-samples/); the 3 open questions were answered (17–19 Nov) and Hoàng confirmed the contract unchanged (29 Nov, [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md)) | ✅ Frontend data layer ([api.js](../frontend/src/api.js), [labels.js](../frontend/src/labels.js)) reads the sample JSON and filters it (sample mode); the article list follows the agreed `range` contract |
-| **3. Core features** | ⬜ Write the orchestration flow for the processing steps | 🟡 Database, migration, collector import and the 4 API endpoints are in [backend](../backend/README.md) (merged 30 Nov); article counts per hour are not written yet; the 29 Nov review findings are not fixed (see the notes in [TASKS.xlsx](TASKS.xlsx)) | 🟡 All 3 pages, the shared top bar and the sidebar are built on sample data in the team repo; not yet connected to the real API |
-| **4. Integration** | ⬜ Trial run from RSS to dashboard | ⛔ Replace the sample API with real data: waits for topics and scores (P5-6); with real data the topic list is still empty | ⬜ Connect the API; returning to the list keeps the filters |
-| **5. Testing** | ⬜ Test the full flow, including when one source fails | ✅ Tests for filters, pagination and error responses on hand-built data: 43 pass with the database in UTC (Docker, 30 Nov); 1 fails with a Vietnam time zone; not yet run on real topics | 🟡 Vitest tests are in (`npm --prefix frontend test`, 69 tests): the data layer, the loading/empty/error states of every page and the original-article links; all 3 pages checked at 375 px and 768 px in the browser emulator and fixed; still to check: real devices |
-| **6. Git / handover** | ⬜ Finalize the demo and the shared run guide | 🟡 [API.md](API.md), [SCHEMA_REVIEW.md](SCHEMA_REVIEW.md), [PIPELINE_HANDOFF.md](PIPELINE_HANDOFF.md) and the backend README are written; the Docker database steps ran on a second machine (30 Nov); README, port setting and outdated figures still to fix | 🟡 Handover and demo script drafted in [FRONTEND_HANDOVER.md](FRONTEND_HANDOVER.md); API config waits for the real API |
+| **1. Common foundation** | ✅ Vietnamese scope, 3 MVP pages and 7 roles | ✅ FastAPI + PostgreSQL; [schema v1](SCHEMA_REVIEW.md) | ✅ Figma Make has all 3 desktop pages |
+| **2. Sample outputs** | ✅ Shared sample dataset | ✅ Sample JSON in [api-samples](api-samples/) | ✅ Data layer and pages on sample data |
+| **3. Core features** | ✅ One command runs the four processing steps | ✅ Database, migration, collector import, hourly counts and the API ([API.md](API.md)) | ✅ 3 pages, top bar and sidebar |
+| **4. Integration** | ✅ Runs from RSS to the dashboard | ✅ Real data in place of the sample API | ✅ Connected to the real API; going back keeps the filters |
+| **5. Testing** | ✅ Full-flow test, including a failed feed | ✅ Backend tests (78 on 22 December, pipeline included) | ✅ Frontend tests (81); pages checked on real data and at phone width in the browser; not checked on a real phone or tablet |
+| **6. Git / handover** | ✅ [Run and demo guide](RUN_GUIDE.md) | ✅ API, pipeline and database documents | ✅ [Handover and demo script](FRONTEND_HANDOVER.md) |
 
-## Follow-up tasks from design decisions
+## Still open
 
-Added on 16 November 2026 after the source list and the prototype inconsistencies were settled. Details are in [UI_STRUCTURE.md](UI_STRUCTURE.md) (section "Inconsistencies in the prototype") and [FEED_TRIAL.md](FEED_TRIAL.md).
+| Item | Due | Status |
+|---|---|---|
+| Feature freeze (P1-6) | 27 December 2026 | 🟡 Testing before the freeze |
+| Report (P1-8) | Draft 3 January, submit 13 January 2027 | ⬜ |
+| Defense rehearsal | Before 20 January 2027 | ⬜ |
 
-| Person | Tasks |
-|---|---|
-| **1 — Lead & Integration** | ⬜ Orchestration keeps running when a feed fails and records the run as "Hoàn thành một phần" |
-| **2 — Data** | ✅ Run the 7-day trial on all 20 feeds: 21–28 Nov, complete for all 20 feeds, average coverage 95.4% ([results](FEED_TRIAL.md))<br>✅ Map each source's category names to the 5 shared categories |
-| **3 — NLP** | ⬜ Process title + RSS description as the input text (no full article text unless the trial shows it is needed) |
-| **4 — Topic Detection** | ⬜ Keep `topic_id` stable across runs (required by the URL scheme)<br>⬜ Hand-check clustering on title + description after the trial |
-| **5 — Trend Analysis** | ⬜ One trend score per topic, computed over the latest 24 hours<br>⬜ Growth for 6 giờ compares with the same hours on the previous day<br>⬜ Set the minimum baseline count below which no percentage is shown |
-| **6 — Backend & Database** | ⬜ Store article counts per hour (the table exists; nothing writes to it yet)<br>✅ Store start time, end time and status for each run<br>✅ API accepts `range`, `source`, `sort`, `q` |
-| **7 — Frontend** | ✅ Pages match the decisions in [UI_STRUCTURE.md](UI_STRUCTURE.md) (Figma is not updated; the docs are the reference); shared top bar and sidebar (note card, footer, drawer on small screens) are in; visual design restyled to the Figma export<br>✅ React Router: 3 routes, not-found page, and filters in the URL (Overview filters, Topic Detail range)<br>✅ Sample-mode API layer and Vietnamese labels (swap to `fetch()` at integration)<br>✅ Last, incomplete chart bucket is drawn as a dashed line (chart and sparkline) |
-
-Thresholds waiting for trial data: description too short, clustering error rate too high, minimum baseline count. The trial summary (P2-5) was added on 30 November; the thresholds are to be set in week 3.
+Known limits to state in the report: a topic lasts at most 48 hours, so the 7-day range rarely has a growth percentage; some topics group related but different events; the score weights are not validated; most hand labelling had one rater.

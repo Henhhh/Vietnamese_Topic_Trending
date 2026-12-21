@@ -85,9 +85,9 @@ The day before:
 
 On the day:
 
-- Run the pipeline once, then start the backend and the frontend.
+- If the pipeline is not already running with `--every`, run it once; then start the backend and the frontend. Restart a backend that was started before the last `git pull`.
 - Without internet the dashboard still works from the database (the font is bundled), but "Đọc bài gốc" cannot open the original articles, and a pipeline run adds nothing new.
-- Show growth on the 24-hour range. The 7-day range has mostly "Chưa đủ dữ liệu".
+- Show growth on the 24-hour range. The 7-day range has mostly "Chưa đủ dữ liệu", and "—" as the score of topics with nothing new in the latest 24 hours.
 
 Follow the [demo script](FRONTEND_HANDOVER.md#demo-script-real-data-about-3-minutes) (about 3 minutes).
 
@@ -108,6 +108,6 @@ Answers to have ready:
 | `ForeignKeyViolation ... articles_source_code_fkey` on import | The reference rows are missing: `python -m backend.app.seed` |
 | `No module named 'underthesea'` | The environment is not activated, or it was made with Python 3.14 |
 | `no finished collection in the database` | Give `--collector-db`, after the collector has finished one poll |
-| Top bar time does not move | The collector or the pipeline stopped; check their terminals |
+| Top bar time does not move | Reload the page first; if it is still old, the collector or the pipeline stopped: check their terminals |
 | Port 8000 or 5173 already in use | An earlier backend or frontend is still running |
 | A topic link says "Không tìm thấy chủ đề" | The topic was merged into another, or the topics were regrouped |

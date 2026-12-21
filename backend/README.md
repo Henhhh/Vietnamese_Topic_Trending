@@ -72,11 +72,11 @@ Full reference: [docs/API.md](../docs/API.md). What Hồng Anh, Giang, Vinh, Tu�
 
 How the numbers are worked out:
 
-- Everything counts back from `data_as_of` of the latest `completed` or `partial` run **that has topic scores**. A run that only collected articles, or one still `running`, never replaces it in the rankings; `/api/status` still lists them.
+- Everything counts back from `data_as_of` of the latest `completed` or `partial` run **that has topic scores**. A run that only collected articles, or one still `running`, never replaces it in the rankings. The run log on `/api/status` leaves out polls imported from the collector (see [docs/API.md](../docs/API.md)).
 - Counts are read from `articles` and `topic_articles`. `topic_hourly_counts` (articles per topic, source and hour) is rebuilt by the clustering step as a stored time series; the API does not read it.
-- Overview ranks the topics that have a score in that latest run and at least one article in the range.
+- Overview lists every topic with at least one article in the range. Those with a score in that latest run come first when sorted by score.
 - `growth_pct` is `null` when the topic is `new` or the baseline period has fewer than `MIN_BASELINE` articles (`backend/app/config.py`, currently 3).
-- A topic without a score row at all returns `status: null` and `score: null` in Topic Detail.
+- A topic without a score in that latest run (nothing new in the latest 24 hours) returns `status: null` and `score: null`; the dashboard shows "—".
 - CORS allows `http://localhost:5173`; set `ALLOWED_ORIGINS` (comma-separated) for other origins.
 
 ## What the import does
