@@ -495,8 +495,13 @@ def _run_dict(run: Run) -> dict:
 def status(session: Session) -> dict:
     """The System Status page: feed states, the latest run with its steps, and recent runs."""
     done = latest_done_run(session)
-    latest = session.scalars(select(Run).order_by(Run.started_at.desc()).limit(1)).first()
-    recent = session.scalars(select(Run).order_by(Run.started_at.desc()).limit(5))
+    # A poll imported from the collector has only the "collect" step. The log leaves it out: the pipeline
+    # run that imported it repeats its counts. A run that failed at "collect" has a message and stays.
+    imported = select(RunStep.run_id).group_by(RunStep.run_id).having(func.count().filter(RunStep.step != "collect") == 0)
+    logged = select(Run).where(or_(Run.run_id.not_in(imported), Run.error_message.is_not(None))).order_by(Run.started_at.desc())
+    latest = session.scalars(logged.limit(1)).first()
+    completed = session.scalars(logged.where(Run.status.in_(DONE), Run.data_as_of.is_not(None)).limit(1)).first()
+    recent = session.scalars(logged.limit(5))
     latest_dict = None
     if latest:
         steps = {s.step: s for s in session.scalars(select(RunStep).where(RunStep.run_id == latest.run_id))}
@@ -516,6 +521,6 @@ def status(session: Session) -> dict:
         "data_as_of": iso(done.data_as_of) if done else None,
         **feed_statuses(session),
         "latest_run": latest_dict,
-        "last_completed_run": _run_dict(done) if done else None,
+        "last_completed_run": _run_dict(completed) if completed else None,
         "recent_runs": [_run_dict(r) for r in recent],
     }

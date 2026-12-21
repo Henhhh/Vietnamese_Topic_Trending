@@ -363,3 +363,18 @@ def test_status(client):
     ]
     assert body["last_completed_run"]["status"] == "completed" and "steps" not in body["last_completed_run"]
     assert [r["status"] for r in body["recent_runs"]] == ["running", "completed", "partial", "completed"]
+
+
+def test_status_log_leaves_out_imported_collector_polls(client, session):
+    before = client.get("/api/status").json()
+    poll = Run(started_at=t("11-16 08:45"), finished_at=t("11-16 08:46"), status="completed", data_as_of=t("11-16 08:45"),
+               new_article_count=3, duplicate_count=1)
+    session.add(poll)
+    session.flush()
+    session.add(RunStep(run_id=poll.run_id, step="collect", status="completed", started_at=poll.started_at))
+    session.commit()
+    after = client.get("/api/status").json()
+    assert after["data_as_of"] == "2026-11-16T08:45:00+07:00"  # the data is newer
+    assert [after[k] for k in ("latest_run", "last_completed_run", "recent_runs")] == [
+        before[k] for k in ("latest_run", "last_completed_run", "recent_runs")
+    ]
