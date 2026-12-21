@@ -16,6 +16,7 @@ from backend.app.main import app
 from backend.app.models import (
     Article, ArticleKeyword, FeedRunResult, Run, RunStep, Topic, TopicArticle, TopicScore,
 )
+from backend.app.queries import status
 from backend.tests.conftest import URL
 
 SAMPLES = Path(__file__).resolve().parents[2] / "docs" / "api-samples"
@@ -363,6 +364,17 @@ def test_status(client):
     ]
     assert body["last_completed_run"]["status"] == "completed" and "steps" not in body["last_completed_run"]
     assert [r["status"] for r in body["recent_runs"]] == ["running", "completed", "partial", "completed"]
+
+
+def test_status_with_only_imported_polls_still_shows_them(session):
+    poll = Run(started_at=t("11-16 08:45"), finished_at=t("11-16 08:46"), status="completed", data_as_of=t("11-16 08:45"))
+    session.add(poll)
+    session.flush()
+    session.add(RunStep(run_id=poll.run_id, step="collect", status="completed", started_at=poll.started_at))
+    session.commit()
+    body = status(session)
+    assert body["latest_run"]["run_id"] == body["last_completed_run"]["run_id"] == poll.run_id
+    assert [r["run_id"] for r in body["recent_runs"]] == [poll.run_id]
 
 
 def test_status_log_leaves_out_imported_collector_polls(client, session):

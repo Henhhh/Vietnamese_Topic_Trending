@@ -499,8 +499,10 @@ def status(session: Session) -> dict:
     # run that imported it repeats its counts. A run that failed at "collect" has a message and stays.
     imported = select(RunStep.run_id).group_by(RunStep.run_id).having(func.count().filter(RunStep.step != "collect") == 0)
     logged = select(Run).where(or_(Run.run_id.not_in(imported), Run.error_message.is_not(None))).order_by(Run.started_at.desc())
-    latest = session.scalars(logged.limit(1)).first()
     completed = session.scalars(logged.where(Run.status.in_(DONE), Run.data_as_of.is_not(None)).limit(1)).first()
+    if completed is None:  # no finished pipeline run yet (only imported polls): show every record
+        logged, completed = select(Run).order_by(Run.started_at.desc()), done
+    latest = session.scalars(logged.limit(1)).first()
     recent = session.scalars(logged.limit(5))
     latest_dict = None
     if latest:
