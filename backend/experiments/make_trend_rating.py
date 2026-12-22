@@ -44,7 +44,7 @@ def recent_titles(session, topic_id: int, as_of: datetime) -> list[str]:
     ))
 
 
-def write_sheet(rows: list[list]) -> None:
+def write_sheet(rows: list[list], path: Path = SHEET) -> None:
     """The rating sheet: label and note next to the item number, then the evening and the titles."""
     wb = Workbook()
     ws = wb.active
@@ -65,7 +65,7 @@ def write_sheet(rows: list[list]) -> None:
     check = DataValidation(type="list", formula1='"1,0,u"', allow_blank=True, showErrorMessage=True)
     ws.add_data_validation(check)
     check.add(f"B2:B{len(rows) + 1}")
-    wb.save(SHEET)
+    wb.save(path)
 
 
 def main() -> None:
