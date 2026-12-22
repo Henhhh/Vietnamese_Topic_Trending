@@ -6,7 +6,7 @@ A web-based system that collects Vietnamese online news, groups articles into to
 
 | Milestone | Date |
 |---|---|
-| Report submission | 13 January 2027 |
+| Report submission | 17 January 2027 |
 | Defense | 20 January 2027 |
 
 ## Scope

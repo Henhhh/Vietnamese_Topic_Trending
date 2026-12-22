@@ -2,7 +2,7 @@
 
 One list of work per person, taken from [PLAN.md](PLAN.md) and [FEED_TRIAL.md](FEED_TRIAL.md). Each task has an ID so it can be copied into a GitHub Issue as it is (title = ID + task). **Start** is the week to begin; **Due** is the week it must be done. The same list, with a status drop-down and per-person totals, is in [TASKS.xlsx](TASKS.xlsx) (Vietnamese). Track status in one place only: the sheet or the issues, not both.
 
-**Dates are proposed**, not agreed: they come from a week-by-week schedule worked back from the report (13 January 2027) and the defense (20 January 2027). Adjust them in the first sync meeting.
+**Dates are proposed**, not agreed: they come from a week-by-week schedule worked back from the report (17 January 2027) and the defense (20 January 2027). Adjust them in the first sync meeting.
 
 Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 
@@ -16,7 +16,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | W6 | 21–27 Dec | Fixes; feature freeze on 27 Dec |
 | W7 | 28 Dec–3 Jan | Handover; report draft |
 | W8 | 4–10 Jan | Bug fixes only; report final |
-| W9 | 11–13 Jan | Report submitted on 13 Jan |
+| W9 | 11–17 Jan | Report submitted on 17 Jan |
 | W10 | 14–20 Jan | Defense rehearsal; defense on 20 Jan |
 
 ## Thành — Data collection
@@ -97,7 +97,7 @@ Legend: ⬜ not started · 🟡 in progress · ✅ done · ⛔ blocked.
 | P1-5 | Full-flow test, including when one source fails | W5 | W5 | P1-4 | ✅ |
 | P1-6 | Feature freeze | W6 | W6 (27 Dec) | — | ⬜ |
 | P1-7 | Demo and shared run guide finalized | W7 | W7 | P1-5 | ✅ |
-| P1-8 | Report: draft W7, final W8, submit 13 Jan | W7 | W9 | — | ⬜ |
+| P1-8 | Report: draft W7, final W8, submit 17 Jan | W7 | W9 | — | ⬜ |
 
 ## Hiếu — Frontend
 

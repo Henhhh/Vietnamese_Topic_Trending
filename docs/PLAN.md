@@ -1,6 +1,6 @@
 # Progress plan
 
-**Report submission:** 13 January 2027 · **Defense:** 20 January 2027
+**Report submission:** 17 January 2027 · **Defense:** 20 January 2027
 
 Legend: ✅ done · 🟡 in progress · ⬜ not started · ⛔ blocked · Last updated: 22 December 2026
 
@@ -33,7 +33,7 @@ Task-level status is in [TASKS.md](TASKS.md).
 | Item | Due | Status |
 |---|---|---|
 | Feature freeze (P1-6) | 27 December 2026 | 🟡 Testing before the freeze |
-| Report (P1-8) | Draft 3 January, submit 13 January 2027 | ⬜ |
+| Report (P1-8) | Draft 3 January, submit 17 January 2027 | ⬜ |
 | Defense rehearsal | Before 20 January 2027 | ⬜ |
 
 Known limits to state in the report: a topic lasts at most 48 hours, so the 7-day range rarely has a growth percentage; some topics group related but different events; the score weights are not validated; most hand labelling had one rater.

@@ -1,6 +1,6 @@
 # Dàn ý báo cáo (P1-8)
 
-Bản nháp ngày 22/12/2026, chưa theo mẫu của khoa. Hạn: nháp 3/1, nộp 13/1/2027. Cột "Nguồn" là file trong repo chứa nội dung và số liệu cho mục đó.
+Bản nháp ngày 22/12/2026, chưa theo mẫu của khoa. Hạn: nháp 3/1, nộp 17/1/2027. Cột "Nguồn" là file trong repo chứa nội dung và số liệu cho mục đó.
 
 **Tên đề tài:** Development of an Intelligent Web-Based System for Detecting and Analyzing Emerging Topics in Vietnamese Online News
 
